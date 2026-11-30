@@ -1,9 +1,16 @@
 # Changelog
 
+## Aktueller Quellstand: 0.6.7 (unveröffentlicht)
+
+- Native Emotes werden unmittelbar beim Aufruf ausgeführt, nicht in einem Timer. Ungültige Eingaben oder fehlende Emote-API werden ignoriert. RP-Textchance und Cooldown bleiben unabhängig von der Animation.
+- Der nicht unterstützte Buff-Dank-Listener ist auch bei direktem Aufruf inaktiv und registriert kein geschütztes Kampflog-Ereignis. Vorhandene Dankestexte bleiben erhalten.
+- Regressionstests und TOC-Versionsverträge aktualisiert; Ingame-Abnahme ausstehend.
+
+
 Aenderungen an RPChatMod. Fuer nicht dokumentierte Zwischenversionen
 werden keine Eintraege oder Datierungen rekonstruiert.
 
-## Aktueller Quellstand: 0.6.1 (unveröffentlicht)
+## Historischer Quellstand: 0.6.1 (unveröffentlicht)
 
 - Chefkoch-Emote-Liste (175 Einträge) abgeglichen: 172 zuvor abgedeckt, die
   Kurzformen `CURT`, `SHIV` und `YAY` als zusätzliche Aliasse ergänzt.
