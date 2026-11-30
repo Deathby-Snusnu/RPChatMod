@@ -197,17 +197,9 @@ function addon.ProcessBuffThanks(subevent, sourceGUID, sourceName, sourceFlags,
     return true
 end
 
+-- Forever restricts the combat-log event. Keep the compatibility entry point
+-- inert even if another module calls it directly; never register a listener.
 function addon.StartBuffThanksListener()
-    if addon.buffThanksFrame or type(CreateFrame) ~= "function" then return end
-    local frame = CreateFrame("Frame")
-    frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
-    frame:SetScript("OnEvent", function()
-        if not addon.db or not addon.db.buffThanksEnabled then return end
-        if type(CombatLogGetCurrentEventInfo) ~= "function" then return end
-        local _, subevent, _, sourceGUID, sourceName, sourceFlags, _,
-              destGUID, _, _, _, _, spellName, _, auraType = CombatLogGetCurrentEventInfo()
-        addon.ProcessBuffThanks(subevent, sourceGUID, sourceName, sourceFlags,
-                                destGUID, spellName, auraType)
-    end)
-    addon.buffThanksFrame = frame
+    if addon.db then addon.db.buffThanksEnabled = false end
+    return false
 end
