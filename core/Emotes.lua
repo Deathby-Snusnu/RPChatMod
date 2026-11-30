@@ -32,12 +32,11 @@ local NATIVE_EMOTE_ALIASES = {
 }
 
 function addon.PlayEmote(emote)
-    if not emote then
+    if type(emote) ~= "string" or emote == "" or type(DoEmote) ~= "function" then
         return
     end
-    C_Timer.After(addon.defaults.emoteDelay, function()
-        DoEmote(emote)
-    end)
+    -- Execute only within the caller's action; never defer a native emote to a timer.
+    DoEmote(emote)
 end
 
 local function IsTextAllowed()

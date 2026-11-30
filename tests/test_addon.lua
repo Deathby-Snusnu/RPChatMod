@@ -199,19 +199,17 @@ Test("Sofortiger erster Text und globale Cooldown-Wrapper", function()
     Equal(addon.GetRemainingCooldown(), 0)
 end)
 
-Test("Animation immer, Cooldown vor Chance, Animation verzögert", function()
+Test("Animation sofort, Cooldown vor Chance, kein Timer", function()
     local addon, _, state = LoadAddon({ textChance = 100, cooldown = 20 })
     state.time = 0
     Equal(addon.TryText("WAVE"), true)
-    state.timers, state.sent, state.randomCalls = {}, {}, 0
+    state.timers, state.sent, state.animations, state.randomCalls = {}, {}, {}, 0
     addon.HandleCommand("wave")
-    Equal(#state.timers, 1)
-    Equal(state.timers[1][1], 0.3)
-    Equal(#state.animations, 0)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 1)
     Equal(state.randomCalls, 0)
     Equal(#state.sent, 0)
     Equal(state.errors[1][1], "RP-Text auf Abklingzeit. Noch 20.0s.")
-    state.timers[1][2]()
     Equal(state.animations[1], "WAVE")
 end)
 
@@ -226,19 +224,22 @@ Test("Chancegrenze und Cooldown nach normal zurückkehrendem Versand", function(
     addon.HandleCommand("wave")
     Equal(#state.sent, 1)
     Equal(addon.CooldownReady(), false)
-    Equal(#state.timers, 2)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 2)
 end)
 
 Test("Chance 0/100 und fehlender Pool unterdrücken niemals die Animation", function()
     local addon, _, state = LoadAddon({ textChance = 0, cooldown = 0 })
     addon.HandleCommand("wave")
     Equal(#state.sent, 0)
-    Equal(#state.timers, 1)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 1)
     addon.HandleCommand("chance 100")
     state.roll = 100
     addon.HandleCommand("unbekannt")
     Equal(#state.sent, 0)
-    Equal(#state.timers, 2)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 2)
     Equal(addon.CooldownReady(), true)
     Equal(state.messages[#state.messages],
         "|cffff0000RP Chat Mod:|r Kein Text für UNBEKANNT vorhanden.")
@@ -251,7 +252,8 @@ Test("Sendefehler aktualisiert Cooldown nicht", function()
     state.sendError = true
     Equal(pcall(addon.HandleCommand, "wave"), false)
     Equal(addon.CooldownReady(), true)
-    Equal(#state.timers, 1)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 1)
 end)
 
 Test("Explizite Kanäle ohne SAY-Fallback in allen Gruppenkombinationen", function()
@@ -435,6 +437,11 @@ Test("Gespeicherter Buff-Dank bleibt gesperrt", function()
     Equal(addon.db.buffThanksEnabled, false)
     addon.HandleCommand("buffthanks on")
     Equal(addon.db.buffThanksEnabled, false)
+    addon.db.buffThanksEnabled = true
+    local before = #state.frames
+    Equal(addon.StartBuffThanksListener(), false)
+    Equal(addon.db.buffThanksEnabled, false)
+    Equal(#state.frames, before)
     for _, frame in ipairs(state.frames) do
         Equal(frame.events.COMBAT_LOG_EVENT_UNFILTERED, nil,
             "Buff-Dank darf geschütztes Kampflog-Ereignis nicht registrieren")
@@ -448,7 +455,8 @@ Test("Fehlende Chat-API startet keinen Cooldown und verhindert keine Animation",
     Equal(addon.TryText("WAVE"), false)
     Equal(addon.CooldownReady(), true)
     Equal(addon.GetRemainingCooldown(), 0)
-    Equal(#state.timers, 1)
+    Equal(#state.timers, 0)
+    Equal(#state.animations, 1)
     Equal(addon.TryText({}), false)
 end)
 
@@ -482,8 +490,7 @@ Test("Vollständiges klassisches Emote-Sprachvokabular und keine doppelten /me",
         "targeted spoken line uses player-selected target")
     Equal(addon.DoEmote("INSULT"), true)
     Equal(state.sent[#state.sent][2], "SAY")
-    Equal(state.timers[#state.timers][1], 0.3)
-    state.timers[#state.timers][2]()
+    Equal(#state.timers, 0)
     Equal(state.animations[#state.animations], "INSULT")
     state.targetExists = false
     addon.localeData.deDE.raceTexts.UNKNOWN = {
@@ -512,6 +519,7 @@ Test("Ehemalige /me-Zeilen werden weder bei Emotes noch bei Bonustexten gesendet
     Equal(disabled.db.nativeEmotes, false)
     Equal(disabled.TryText("WAVE"), true)
     Equal(#disabledState.timers, 0)
+    Equal(#disabledState.animations, 0)
     Equal(disabledState.sent[1][2], "SAY")
 end)
 
@@ -529,8 +537,7 @@ Test("175 Chefkoch-Emotes mit nativen sicheren Aliasnamen", function()
         Equal(state.sent[#state.sent][2], "SAY")
         local spoken = state.sent[#state.sent][1]
         assert(spoken:sub(1,1) ~= "*" and spoken ~= "")
-        local timer = state.timers[#state.timers]
-        timer[2]()
+        Equal(#state.timers, 0)
         Equal(state.animations[#state.animations], canonical,
             "known native token for " .. shortcut)
     end
@@ -539,6 +546,7 @@ Test("175 Chefkoch-Emotes mit nativen sicheren Aliasnamen", function()
     })
     Equal(off.TryText("SHIV"), true)
     Equal(#stateOff.timers, 0, "saved native-emote-off is preserved")
+    Equal(#stateOff.animations, 0)
 end)
 
 local failures = 0
