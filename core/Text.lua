@@ -117,7 +117,10 @@ function addon.BuildText(emote)
                 specificPool = CombineStructured(specificPool, classPool)
             end
             local line = Try(specificPool)
-                or Try(classPool)
+            if not line and raceClassPool then
+                line = Try(racePool)
+            end
+            line = line or Try(classPool)
                 or Try(addon.GetLocalePoolExact(language, "generalTexts", emote))
             if line then return line end
         end

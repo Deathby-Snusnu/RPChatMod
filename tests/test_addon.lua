@@ -358,6 +358,14 @@ Test("Zieltexte, Gruppentexte und Fallback bei unbrauchbarem Spezialpool", funct
     Equal(addon.GetText("HELLO"), "Seid gegruesst, miteinander.")
 end)
 
+Test("Targetloser Race-Class-Text fällt auf die Rassensprache zurück", function()
+    local addon, _, state = LoadAddon()
+    state.race, state.class = "Dwarf", "PRIEST"
+    state.targetExists = false
+    addon.SetOutputLanguage("enUS")
+    Equal(addon.BuildText("HELLO"), "Stone, steel, and a proper greeting!")
+end)
+
 Test("Literale Platzhalterersetzung und Textgrenzen", function()
     local addon, _, state = LoadAddon()
     state.race = "UNKNOWN"
