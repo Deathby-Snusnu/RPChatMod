@@ -1,0 +1,171 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Explicit numeric mappings from Forever spellbook reference (beta 1.60.1.70170).
+-- Rank arrays are ordered from rank 1; an unranked/variant spell uses rank=false.
+-- This is an initial audited subset, not a complete or live-validated spellbook.
+local _, addon = ...
+local owners = {
+    PALADIN="PaladinRP", HUNTER="JaegerRP", DRUID="DruidenRP", WARLOCK="HexerRP",
+    MAGE="MagierRP", WARRIOR="KriegerRP", PRIEST="PriesterRP",
+}
+local byID, familyCounts, idCounts = {}, {}, {}
+local function add(class,key,ids,ranked)
+    familyCounts[class]=(familyCounts[class] or 0)+1
+    for i,id in ipairs(ids) do
+        assert(not byID[id], "duplicate spell registry ID "..id)
+        byID[id]={class=class,key=key,addon=owners[class],rank=ranked and i or nil}
+        idCounts[class]=(idCounts[class] or 0)+1
+    end
+end
+-- https://questing.wiki/wow-forever/spells/mage/
+add("MAGE","AMPLIFY_MAGIC",{1008,8455},true)
+add("MAGE","ARCANE_BLAST",{400574,1239696,1239697,1239699,1239700},true)
+add("MAGE","ARCANE_BRILLIANCE",{23028})
+add("MAGE","ARCANE_EXPLOSION",{1449,8437,8438,8439,10201,10202},true)
+add("MAGE","ARCANE_INTELLECT",{1459,1460,1461,10156,10157},true)
+add("MAGE","ARCANE_MISSILES",{5143,5144,5145,8416,8417,10211,10212,25345},true)
+add("MAGE","ARCANE_POWER",{12042})
+add("MAGE","BLAST_WAVE",{11113,13018,13019,13020,13021},true)
+add("MAGE","BLINK",{1953})
+add("MAGE","BLIZZARD",{10,6141,8427,10185,10186,10187},true)
+add("MAGE","COLD_SNAP",{12472})
+add("MAGE","COMBUSTION",{11129})
+add("MAGE","CONE_OF_COLD",{120,8492,10159,10160,10161},true)
+add("MAGE","CONJURE_FOOD",{587,597,990,6129,10144,10145,28612},true)
+add("MAGE","CONJURE_MANA_AGATE",{759})
+add("MAGE","CONJURE_MANA_CITRINE",{10053})
+add("MAGE","CONJURE_MANA_JADE",{3552})
+add("MAGE","CONJURE_MANA_RUBY",{10054})
+add("MAGE","CONJURE_WATER",{5504,5505,5506,6127,10138,10139,10140},true)
+add("MAGE","COUNTERSPELL",{2139})
+add("MAGE","DAMPEN_MAGIC",{604,8450,8451,10173,10174},true)
+add("MAGE","EVOCATION",{12051})
+add("MAGE","FIRE_BLAST",{2136,2137,2138,8412,8413,10197,10199},true)
+add("MAGE","FIRE_WARD",{543,8457,8458,10223,10225},true)
+add("MAGE","FIREBALL",{133,143,145,3140,8400,8401,8402,10148,10149,10150,10151,25306},true)
+add("MAGE","FLAMESTRIKE",{2120,2121,8422,8423,10215,10216},true)
+add("MAGE","FROST_ARMOR",{168,7300,7301},true)
+add("MAGE","FROST_NOVA",{122,865,6131,10230},true)
+add("MAGE","FROST_WARD",{6143,8461,8462,10177,28609},true)
+add("MAGE","FROSTBOLT",{116,205,837,7322,8406,8407,8408,10179,10180,10181,25304},true)
+add("MAGE","FROSTFIRE_BOLT",{401502,1237312,1237313},true)
+add("MAGE","ICE_ARMOR",{7302,7320,10219,10220},true)
+add("MAGE","ICE_BARRIER",{11426,13031,13032,13033},true)
+add("MAGE","ICE_BLOCK",{11958})
+add("MAGE","ICE_LANCE",{1312002,400640,1240044,1240045,1240046,1240047},true)
+add("MAGE","MAGE_ARMOR",{6117,22782,22783},true)
+add("MAGE","MANA_SHIELD",{1463,8494,8495,10191,10192,10193},true)
+add("MAGE","POLYMORPH",{118,12824,12825,12826},true)
+add("MAGE","PORTAL_DARNASSUS",{11419})
+add("MAGE","PORTAL_IRONFORGE",{11416})
+add("MAGE","PORTAL_ORGRIMMAR",{11417})
+add("MAGE","PORTAL_STORMWIND",{10059})
+add("MAGE","PORTAL_THUNDER_BLUFF",{11420})
+add("MAGE","PORTAL_UNDERCITY",{11418})
+add("MAGE","PRESENCE_OF_MIND",{12043})
+add("MAGE","PYROBLAST",{11366,12505,12522,12523,12524,12525,12526,18809},true)
+add("MAGE","REMOVE_LESSER_CURSE",{475})
+add("MAGE","SCORCH",{2948,8444,8445,8446,10205,10206,10207},true)
+add("MAGE","SLOW_FALL",{130})
+add("MAGE","TELEPORT_DALARAN",{1297659})
+add("MAGE","TELEPORT_DARNASSUS",{3565})
+add("MAGE","TELEPORT_IRONFORGE",{3562})
+add("MAGE","TELEPORT_ORGRIMMAR",{3567})
+add("MAGE","TELEPORT_STORMWIND",{3561})
+-- https://questing.wiki/wow-forever/spells/paladin/
+add("PALADIN","HOLY_LIGHT",{635,639,647,1026,1042,3472,10328,10329,25292},true)
+add("PALADIN","MIGHT",{19740,19834,19835,19836,19837,19838,25291},true)
+add("PALADIN","WISDOM",{19742,19850,19852,19853,19854,25290},true)
+add("PALADIN","FREEDOM",{1044})
+add("PALADIN","KINGS",{20217})
+add("PALADIN","PROTECTION",{1022,5599,10278},true)
+add("PALADIN","SACRIFICE",{6940,20729},true)
+add("PALADIN","GREATER_KINGS",{25898})
+add("PALADIN","GREATER_MIGHT",{25782,25916},true)
+add("PALADIN","GREATER_WISDOM",{25894,25918},true)
+add("PALADIN","JUDGEMENT",{20271})
+add("PALADIN","LAYONHANDS",{633,2800,10310},true)
+add("PALADIN","PURIFY",{1152})
+add("PALADIN","REDEMPTION",{7328,10322,10324,20772,20773},true)
+add("PALADIN","REPENTANCE",{20066})
+add("PALADIN","RETRIBUTION",{7294,10298,10299,10300,10301},true)
+add("PALADIN","RIGHTEOUS_FURY",{25780})
+add("PALADIN","HOLY_SHIELD",{20925,20927,20928},true)
+add("PALADIN","HOLY_SHOCK",{1311606,20473,20929,20930},true)
+add("PALADIN","HOLY_WRATH",{2812,10318},true)
+-- https://questing.wiki/wow-forever/spells/hunter/
+add("HUNTER","SERPENT_STING",{1978,13549,13550,13551,13552,13553,13554,13555,25295},true)
+add("HUNTER","ARCANE_SHOT",{3044,14281,14282,14283,14284,14285,14286,14287},true)
+add("HUNTER","RAPTOR_STRIKE",{2973,14260,14261,14262,14263,14264,14265,14266},true)
+add("HUNTER","HUNTERS_MARK",{1130,14323},true)
+add("HUNTER","SCORPID_STING",{3043})
+add("HUNTER","SNIPER_SHOT",{1310687,1310785,1310786},true)
+add("HUNTER","RAPID_FIRE",{3045})
+add("HUNTER","REVIVE_PET",{982})
+-- https://questing.wiki/wow-forever/spells/druid/
+add("DRUID","REJUVENATION",{774,1058,1430,2090,2091,3627,8910,9839,9840,9841,25299},true)
+add("DRUID","MOONFIRE",{8921,8924,8925,8926,8927,8928,8929,9833,9834,9835},true)
+add("DRUID","MARK",{1126,5232,6756,5234,8907,9884,9885},true)
+add("DRUID","INNERVATE",{29166})
+add("DRUID","INSECT_SWARM",{5570,24974,24975,24976,24977},true)
+add("DRUID","LACERATE",{414644,1235826,1235827},true)
+add("DRUID","AQUATIC",{1066})
+add("DRUID","MOONKIN",{24858})
+add("DRUID","BARKSKIN",{22812})
+add("DRUID","ABOLISH_POISON",{2893})
+add("DRUID","REMOVE_CURSE",{2782})
+add("DRUID","REVIVE",{437138,1237948,1237949,1237950,1237951},true)
+-- https://questing.wiki/wow-forever/spells/warlock/
+add("WARLOCK","SHADOW_BOLT",{686,695,705,1088,1106,7641,11659,11660,11661,25307},true)
+add("WARLOCK","CORRUPTION",{172,6222,6223,7648,11671,11672,25311},true)
+add("WARLOCK","DRAIN_MANA",{5138,6226,11703,11704},true)
+add("WARLOCK","DRAIN_SOUL",{1120,8288,8289,11675},true)
+add("WARLOCK","FEAR",{5782,6213,6215},true)
+add("WARLOCK","FEL_DOMINATION",{18708})
+add("WARLOCK","SENSE_DEMONS",{5500})
+add("WARLOCK","SHADOW_WARD",{6229,11739,11740,28610},true)
+add("WARLOCK","EYE_OF_KILROGG",{126})
+-- https://questing.wiki/wow-forever/spells/warrior/
+add("WARRIOR","HEROIC_STRIKE",{78,284,285,1608,11564,11565,11566,11567,25286},true)
+add("WARRIOR","CHARGE",{100,6178,11578},true)
+add("WARRIOR","HAMSTRING",{1715,7372,7373},true)
+add("WARRIOR","INTERCEPT",{20252,20616,20617},true)
+add("WARRIOR","INTIMIDATING_SHOUT",{5246})
+add("WARRIOR","LAST_STAND",{12975})
+add("WARRIOR","CHALLENGING_SHOUT",{1161})
+add("WARRIOR","RETALIATION",{20230})
+add("WARRIOR","REVENGE",{6572,6574,7379,11600,11601,25288},true)
+add("WARRIOR","SHIELD_BASH",{72,1671,1672},true)
+add("WARRIOR","SHIELD_BLOCK",{2565})
+add("WARRIOR","SHIELD_SLAM",{23922,23923,23924,23925},true)
+-- https://questing.wiki/wow-forever/spells/priest/
+add("PRIEST","POWER_WORD_FORTITUDE",{1243,1244,1245,2791,10937,10938},true)
+add("PRIEST","POWER_WORD_SHIELD",{17,592,600,3747,6065,6066,10898,10899,10900,10901},true)
+add("PRIEST","PRAYER_OF_FORTITUDE",{21562,21564},true)
+add("PRIEST","PRAYER_OF_HEALING",{596,996,10960,10961,25316},true)
+add("PRIEST","SHADOW_WORD_PAIN",{589,594,970,992,2767,10892,10893,10894},true)
+add("PRIEST","SHADOW_WORD_DEATH",{1309595,1309633,1309635,1309636},true)
+add("PRIEST","SHADOWFORM",{15473})
+add("PRIEST","SILENCE",{15487})
+add("PRIEST","POWER_INFUSION",{10060})
+add("PRIEST","ABOLISH_DISEASE",{552})
+add("PRIEST","LESSER_HEAL",{2050,2052,2053},true)
+add("PRIEST","LEVITATE",{1706})
+add("PRIEST","MANA_BURN",{8129,8131,10874,10875,10876},true)
+add("PRIEST","MIND_BLAST",{8092,8102,8103,8104,8105,8106,10945,10946,10947},true)
+-- Explicit profession categories, deliberately no class addon / RP key.
+-- https://www.wowhead.com/forever/spell=2580/find-minerals
+-- https://www.wowhead.com/forever/spell=7731/fishing
+add("PROFESSION","FIND_MINERALS",{2580,8388})
+add("PROFESSION","FISHING",{7620,7731,7732,18248})
+function addon.LookupSpellRegistry(id)
+    local entry=byID[id]
+    if not entry then return nil end
+    return {class=entry.class,key=entry.key,addon=entry.addon,rank=entry.rank}
+end
+function addon.GetSpellRegistryCounts()
+    local rows={}
+    for _,class in ipairs({"PALADIN","HUNTER","DRUID","WARLOCK","MAGE","WARRIOR","PRIEST","PROFESSION"}) do
+        rows[#rows+1]={class=class,keys=familyCounts[class] or 0,ids=idCounts[class] or 0}
+    end
+    return rows
+end

@@ -1,6 +1,14 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.8 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.9 (unveröffentlicht)
+
+Version `0.6.9` entspricht der TOC.
+
+- Expliziter initialer SpellRegistry-Katalog mit Rängen und Klassenfiltern, getrennte Berufsaktivitäten, keine Namensheuristik.
+- SpellResolver-Diagnose mit last/list/unknown/registry/resolve ID; begrenzte sitzungsbezogene Häufigkeitsstatistik.
+- Geschützte API-Werte werden nicht gelesen oder formatiert; keine Client-Lookups aus Events, kein Versand oder Dispatcher. Lua-Regressionen ergänzt, Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: 0.6.8 (unveröffentlicht)
 
 Version `0.6.8` entspricht der TOC.
 

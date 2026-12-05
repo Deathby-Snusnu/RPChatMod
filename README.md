@@ -1,6 +1,20 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.8` (experimentell)
+## Aktueller Quellstand: Version `0.6.9` (experimentell)
+
+SpellResolver ordnet explizite Zauber-IDs und Ränge den vorhandenen RP-Schlüsseln aller sieben Klassen zu. Initialer Teilkatalog aus den Forever-Klassenreferenzen (Beta-Build 1.60.1.70170), siehe `core/SpellRegistry.lua`; kein Anspruch auf vollständige Live-Zauberbuchabdeckung. Berufsaktivitäten bleiben separat, fremde Klassen und unbekannte IDs werden nicht an Klassen-Addons weitergeleitet. Lokalisierte Namen werden nur bei einer bewussten Diagnose aus `C_Spell.GetSpellName` / `C_Spell.GetSpellInfo` gelesen, wenn verfügbar und nicht geschützt. Kein Namensraten, kein RP-Dispatcher und kein automatischer Versand.
+
+Zusätzlich zu den bisherigen Spellprobe-Befehlen:
+- `/rc spellprobe last`: letzte lesbare ID mit Name, Rang (wenn im Katalog) und RP-Schlüssel.
+- `/rc spellprobe list`: bis zu 64 unterschiedliche beobachtete IDs mit Häufigkeit; weitere Ereignisse separat gezählt.
+- `/rc spellprobe unknown`: nur nicht zugeordnete bzw. nicht zur Klasse passende IDs.
+- `/rc spellprobe registry`: Umfang des Katalogs je Klasse.
+- `/rc spellprobe resolve 1460`: einzelne ID prüfen, auch ohne aktiven Beobachter.
+
+Die Statistik bleibt sitzungsbezogen und wird beim erneuten Einschalten oder clear geleert. Event-Handler verarbeitet weiterhin nur bereits lesbare Zahlen und ruft weder Zaubernamen-API noch Chat auf. Ingame-Abnahme des Resolvers steht aus.
+
+
+## Historischer Quellstand: Version `0.6.8` (experimentell)
 
 Passiver, standardmäßig inaktiver Zauberbeobachter für Forever 1.60.1. Kein Zauber- oder Chatversand, keine Hooks, keine Timer, keine Änderungen an SavedVariables. Aktivierung gilt nur bis zum Reload/Logout; ein erneutes Aktivieren startet mit leerer Statistik.
 

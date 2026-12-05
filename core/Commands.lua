@@ -133,7 +133,7 @@ local function ShowHelp()
     print("/rc grouplanguage on|off")
     print("/rc languagestatus")
     print("/rc langdebug")
-    print("/rc spellprobe on|off|status|clear (nur Diagnose)")
+    print("/rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID (nur Diagnose)")
 end
 
 local function SetChance(argument)
