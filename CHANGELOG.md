@@ -1,6 +1,14 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.9 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.10 (unveröffentlicht)
+
+Version `0.6.10` entspricht der TOC.
+
+- Live beobachtete Zauber 697, 755, 2383 und 20589 zugeordnet; Lebenslinie mit sieben referenzierten Rängen.
+- Volksfähigkeiten separat als RACIAL klassifiziert, ohne Klassenrouting.
+- Regression reproduziert die beobachtete Hexer-Sitzung. Kein neuer Event-Listener, keine Textausgabe, kein Dispatcher.
+
+## Historischer Quellstand: 0.6.9 (unveröffentlicht)
 
 Version `0.6.9` entspricht der TOC.
 
