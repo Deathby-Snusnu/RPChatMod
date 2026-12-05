@@ -7,10 +7,13 @@ local active, frame = false, nil
 local accepted, protected, invalid, foreign = 0, 0, 0, 0
 local recent = {}
 local limit = 12
+local unique, order, overflow = {}, {}, 0
+local uniqueLimit = 64
 
 local function clear()
     accepted, protected, invalid, foreign = 0, 0, 0, 0
     recent = {}
+    unique, order, overflow = {}, {}, 0
 end
 
 local function observe(_, receivedEvent, unit, _, spellID)
@@ -36,6 +39,11 @@ local function observe(_, receivedEvent, unit, _, spellID)
     accepted = accepted + 1
     if #recent >= limit then table.remove(recent, 1) end
     recent[#recent + 1] = spellID
+    if unique[spellID] then unique[spellID] = unique[spellID] + 1
+    elseif #order < uniqueLimit then
+        order[#order+1] = spellID
+        unique[spellID] = 1
+    else overflow = overflow + 1 end
 end
 
 local function stop()
@@ -81,13 +89,37 @@ local function status()
         (#ids > 0 and table.concat(ids, ", ") or "keine"))
 end
 
+local function list(unknownOnly)
+    local shown=0
+    for _,id in ipairs(order) do
+        local line,kind=addon.DescribeSpell(id)
+        if not unknownOnly or kind=="unknown" or kind=="other_class" then
+            addon.Notify(line.." | Anzahl: "..unique[id])
+            shown=shown+1
+        end
+    end
+    addon.Notify("Spellprobe: "..shown.." verschiedene IDs angezeigt | Limit: 64 | Weitere Ereignisse: "..overflow)
+end
+
 function addon.HandleSpellProbe(argument)
     local cmd = (argument or ""):lower()
     if cmd == "on" then start()
     elseif cmd == "off" then
         if active then stop() end
         addon.Notify("Spellprobe: aus. Statistik bleibt bis clear oder Neustart lesbar.")
+    elseif cmd == "last" then
+        if #recent==0 then addon.Notify("Spellprobe: keine Zauber-ID beobachtet.")
+        else addon.Notify(addon.DescribeSpell(recent[#recent])) end
+    elseif cmd == "list" then list(false)
+    elseif cmd == "unknown" then list(true)
+    elseif cmd == "registry" then
+        for _,row in ipairs(addon.GetSpellRegistryCounts()) do
+            addon.Notify(row.class..": "..row.keys.." Schluessel / "..row.ids.." IDs")
+        end
+    elseif cmd:match("^resolve%s+%d+$") then
+        local id=tonumber(cmd:match("^resolve%s+(%d+)$"))
+        addon.Notify(addon.DescribeSpell(id))
     elseif cmd == "clear" then clear(); status()
     elseif cmd == "" or cmd == "status" then status()
-    else addon.Notify("Benutzung: /rc spellprobe on|off|status|clear") end
+    else addon.Notify("Benutzung: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID") end
 end

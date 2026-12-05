@@ -51,6 +51,8 @@ local function newClient()
     local addon={ready=true,db={spellProbeEnabled=true},
         Notify=function(s) state.messages[#state.messages+1]=s end,
         DoEmote=forbidden,TryText=forbidden,SendText=forbidden}
+    loadModule("core/SpellRegistry.lua",env,addon)
+    loadModule("core/SpellResolver.lua",env,addon)
     loadModule("core/SpellProbe.lua",env,addon)
     loadModule("core/Commands.lua",env,addon)
     function state.command(s)
@@ -63,6 +65,14 @@ local function newClient()
         assert(state.callback)
         state.callback(nil,"UNIT_SPELLCAST_SUCCEEDED",unit,secret,id,secret)
     end
+    env.UnitClass=function() return "Mage","MAGE" end
+    env.C_Spell={GetSpellName=function(id)
+        state.nameCalls=(state.nameCalls or 0)+1
+        if id==133 then return "Feuerball" end
+        if id==999 then return secret end
+        if id==998 then error("API restricted") end
+        return nil
+    end}
     state.env,state.secret,state.addon=env,secret,addon
     return state
 end
@@ -90,6 +100,17 @@ s.cast("player",math.huge)
 s.cast("player",0/0)
 s.cast("player","133")
 assert(#s.messages==messagesBefore,"no local or public output from events")
+assert(s.nameCalls==nil,"no client name lookups from event")
+assert(s.command("last"):find("MagierRP:FIREBALL",1,true))
+assert(s.command("last"):find("Feuerball",1,true))
+assert(s.command("last"):find("Rang 1",1,true))
+assert(s.command("resolve 143"):find("MagierRP:FIREBALL",1,true))
+assert(s.command("resolve 143"):find("Rang 2",1,true))
+assert(s.command("resolve 635"):find("Andere/unklare Klasse: PALADIN",1,true))
+assert(s.command("resolve 7731"):find("Beruf/Aktivitaet: FISHING",1,true))
+assert(s.command("resolve 999"):find("Name nicht verfuegbar",1,true))
+assert(s.command("resolve 998"):find("Nicht zugeordnet",1,true))
+assert(s.command("registry"):find("PRIEST:",1,true))
 local out=s.command("status")
 assert(out:find("Lesbar: 1",1,true))
 assert(out:find("Geschuetzt: 2",1,true))
@@ -126,4 +147,32 @@ assert(denied.command("on"):find("abgelehnt",1,true))
 assert(not denied.registered and denied.callback==nil)
 assert(denied.command("status"):find("aus",1,true))
 assert(denied.forbidden==0 and noAPI.forbidden==0)
-print("RPChatMod passive spell observation: all checks passed")
+local history=newClient()
+history.command("on")
+history.cast("player",1460)
+history.cast("player",1460)
+history.cast("player",2580)
+history.cast("player",999)
+assert(history.command("list"):find("MagierRP:ARCANE_INTELLECT | Anzahl: 2",1,true))
+assert(history.command("list"):find("Beruf/Aktivitaet: FIND_MINERALS",1,true))
+local unknown=history.command("unknown")
+assert(unknown:find("999",1,true) and not unknown:find("1460",1,true) and not unknown:find("2580",1,true))
+for i=1,70 do history.cast("player",900000+i) end
+assert(history.command("list"):find("Limit: 64 | Weitere Ereignisse: 9",1,true))
+history.command("off")
+assert(history.command("unknown"):find("999",1,true))
+history.command("clear")
+assert(history.command("list"):find("0 verschiedene IDs",1,true))
+assert(history.forbidden==0)
+-- No secret conversion even when the name table/field itself is protected.
+local a=history.addon
+history.env.C_Spell={GetSpellInfo=function() return history.secret end}
+assert(a.ResolveSpell(133).key=="FIREBALL" and a.ResolveSpell(133).name==nil)
+history.env.C_Spell={GetSpellInfo=function() return {name=history.secret} end}
+assert(a.ResolveSpell(133).name==nil)
+assert(a.ResolveSpell(history.secret).status=="invalid")
+history.env.UnitClass=function() return "Mage",history.secret end
+assert(a.ResolveSpell(133).status=="other_class")
+history.env.issecretvalue=false
+assert(a.ResolveSpell(133).status=="invalid")
+print("RPChatMod passive spell observation and resolver: all checks passed")
