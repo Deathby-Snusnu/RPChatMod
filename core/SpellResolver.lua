@@ -41,6 +41,10 @@ function addon.ResolveSpell(id)
     if entry.class=="PROFESSION" then
         result.status="profession"
         result.activity=entry.key
+    elseif entry.class=="RACIAL" then
+        -- Classification only; no permission to dispatch and no race lookup.
+        result.status="racial"
+        result.activity=entry.key
     elseif entry.class==playerClass() then
         result.status="mapped"
         result.class=entry.class
@@ -59,6 +63,7 @@ function addon.DescribeSpell(id)
     if r.rank then line=line.." | Rang "..r.rank end
     if r.status=="mapped" then return line.." | "..r.addon..":"..r.key, r.status end
     if r.status=="profession" then return line.." | Beruf/Aktivitaet: "..r.activity, r.status end
+    if r.status=="racial" then return line.." | Volksfaehigkeit: "..r.activity, r.status end
     if r.status=="other_class" then return line.." | Andere/unklare Klasse: "..r.class, r.status end
     return line.." | Nicht zugeordnet",r.status
 end

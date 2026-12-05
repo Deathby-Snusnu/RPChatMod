@@ -175,4 +175,35 @@ history.env.UnitClass=function() return "Mage",history.secret end
 assert(a.ResolveSpell(133).status=="other_class")
 history.env.issecretvalue=false
 assert(a.ResolveSpell(133).status=="invalid")
+-- Reproduce the maintainer's live warlock sample. Racial/profession entries
+-- are classification metadata only and never provide class routing keys.
+local live=newClient()
+live.env.UnitClass=function() return "Warlock","WARLOCK" end
+live.env.C_Spell={GetSpellName=function(id)
+    return ({[1454]="Aderlass",[697]="Leerwandler beschwören",[755]="Lebenslinie",
+        [2383]="Kräutersuche",[20589]="Entfesselungskünstler"})[id]
+end}
+live.command("on")
+for _,id in ipairs({1454,1454,697,755,2383,20589}) do live.cast("player",id) end
+local listing=live.command("list")
+assert(listing:find("HexerRP:LIFE_TAP | Anzahl: 2",1,true))
+assert(listing:find("HexerRP:SUMMON_VOIDWALKER",1,true))
+assert(listing:find("Rang 1 | HexerRP:LIFE_FUNNEL",1,true))
+assert(listing:find("Beruf/Aktivitaet: FIND_HERBS",1,true))
+assert(listing:find("Volksfaehigkeit: ESCAPE_ARTIST",1,true))
+assert(live.command("unknown"):find("0 verschiedene IDs",1,true))
+for rank,id in ipairs({755,3698,3699,3700,11693,11694,11695}) do
+    local r=live.addon.ResolveSpell(id)
+    assert(r.status=="mapped" and r.addon=="HexerRP" and r.key=="LIFE_FUNNEL" and r.rank==rank)
+end
+for _,id in ipairs({2383,20589}) do
+    local r=live.addon.ResolveSpell(id)
+    assert(r.addon==nil and r.key==nil)
+end
+live.env.UnitClass=function() return "Mage","MAGE" end
+assert(live.addon.ResolveSpell(697).status=="other_class")
+assert(live.addon.ResolveSpell(755).status=="other_class")
+assert(live.addon.ResolveSpell(20589).status=="racial")
+live.command("off")
+assert(live.forbidden==0)
 print("RPChatMod passive spell observation and resolver: all checks passed")

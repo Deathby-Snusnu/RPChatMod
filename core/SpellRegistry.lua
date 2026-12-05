@@ -160,6 +160,10 @@ add("WARLOCK","SOULSTONE",{693,20752,20755,20756,20757},true)
 add("WARLOCK","CREATE_FIRESTONE",{6366,17951,17952,17953},true)
 add("WARLOCK","CREATE_SPELLSTONE",{2362,17727,17728},true)
 add("WARLOCK","CURSE_EXHAUSTION",{18223})
+-- Live maintainer observation 2026-12-05; Health Funnel ranks verified against
+-- https://questing.wiki/wow-forever/spells/755/
+add("WARLOCK","LIFE_FUNNEL",{755,3698,3699,3700,11693,11694,11695},true)
+add("WARLOCK","SUMMON_VOIDWALKER",{697})
 -- https://questing.wiki/wow-forever/spells/warrior/
 add("WARRIOR","HEROIC_STRIKE",{78,284,285,1608,11564,11565,11566,11567,25286},true)
 add("WARRIOR","CHARGE",{100,6178,11578},true)
@@ -201,6 +205,9 @@ add("PRIEST","PSYCHIC_SCREAM",{8122,8124,10888,10890},true)
 -- https://www.wowhead.com/forever/spell=7731/fishing
 add("PROFESSION","FIND_MINERALS",{2580,8388})
 add("PROFESSION","FISHING",{7620,7731,7732,18248})
+-- Live maintainer observation: Find Herbs and Gnome Escape Artist.
+add("PROFESSION","FIND_HERBS",{2383})
+add("RACIAL","ESCAPE_ARTIST",{20589})
 function addon.LookupSpellRegistry(id)
     if type(issecretvalue)~="function" or issecretvalue(id) then return nil end
     if type(id)~="number" or id~=id or id<=0 or id>=math.huge or id%1~=0 then return nil end
@@ -210,7 +217,7 @@ function addon.LookupSpellRegistry(id)
 end
 function addon.GetSpellRegistryCounts()
     local rows={}
-    for _,class in ipairs({"PALADIN","HUNTER","DRUID","WARLOCK","MAGE","WARRIOR","PRIEST","PROFESSION"}) do
+    for _,class in ipairs({"PALADIN","HUNTER","DRUID","WARLOCK","MAGE","WARRIOR","PRIEST","PROFESSION","RACIAL"}) do
         rows[#rows+1]={class=class,keys=familyCounts[class] or 0,ids=idCounts[class] or 0}
     end
     return rows

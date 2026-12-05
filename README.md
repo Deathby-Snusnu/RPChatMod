@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.9` (experimentell)
+## Aktueller Quellstand: Version `0.6.10` (experimentell)
+
+Live-Test Hexenmeisterin (2026-12-05): Aderlass korrekt zugeordnet; vier bislang unbekannte IDs ergänzt: 697 SUMMON_VOIDWALKER, 755 LIFE_FUNNEL (Rang 1, weitere sechs Ränge anhand der Forever-Referenz ergänzt), 2383 FIND_HERBS und 20589 ESCAPE_ARTIST. Volksfähigkeiten erhalten die eigene Kategorie RACIAL, ohne Klassenrouting oder automatische Ausgabe. 644 IDs insgesamt; weitere Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: Version `0.6.9` (experimentell)
 
 SpellResolver ordnet explizite Zauber-IDs und Ränge den vorhandenen RP-Schlüsseln aller sieben Klassen zu. Initialer Teilkatalog aus den Forever-Klassenreferenzen (Beta-Build 1.60.1.70170), siehe `core/SpellRegistry.lua`; kein Anspruch auf vollständige Live-Zauberbuchabdeckung. Berufsaktivitäten bleiben separat, fremde Klassen und unbekannte IDs werden nicht an Klassen-Addons weitergeleitet. Lokalisierte Namen werden nur bei einer bewussten Diagnose aus `C_Spell.GetSpellName` / `C_Spell.GetSpellInfo` gelesen, wenn verfügbar und nicht geschützt. Kein Namensraten, kein RP-Dispatcher und kein automatischer Versand.
 
