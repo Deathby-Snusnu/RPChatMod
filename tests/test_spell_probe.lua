@@ -1,0 +1,129 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Actual probe and slash dispatch; no WoW client or chat transport.
+local function loadModule(path, env, addon)
+    local chunk
+    if setfenv then
+        chunk=assert(loadfile(path))
+        setfenv(chunk,env)
+    else
+        chunk=assert(loadfile(path,"t",env))
+    end
+    chunk("RPChatMod",addon)
+end
+local function newClient()
+    local state={messages={},frames=0,register=0,unregister=0,forbidden=0}
+    local secret=setmetatable({},{
+        __tostring=function() error("secret tostring") end,
+        __index=function() error("secret indexing") end,
+        __eq=function() error("secret comparison") end,
+    })
+    local env=setmetatable({}, {__index=_G})
+    env._G=env
+    env.issecretvalue=function(v) return rawequal(v,secret) end
+    local function forbidden()
+        state.forbidden=state.forbidden+1
+        error("forbidden chat, emote or timer")
+    end
+    env.C_ChatInfo={SendChatMessage=forbidden,SendAddonMessage=forbidden}
+    env.SendChatMessage=forbidden
+    env.DoEmote=forbidden
+    env.C_Timer={After=forbidden}
+    env.CreateFrame=function()
+        state.frames=state.frames+1
+        return {
+            RegisterEvent=function(_,ev)
+                assert(ev=="UNIT_SPELLCAST_SUCCEEDED")
+                state.register=state.register+1
+                if state.reject then error("event unavailable") end
+                state.registered=true
+            end,
+            UnregisterEvent=function(_,ev)
+                assert(ev=="UNIT_SPELLCAST_SUCCEEDED")
+                state.unregister=state.unregister+1
+                state.registered=false
+            end,
+            SetScript=function(_,kind,fn)
+                assert(kind=="OnEvent")
+                state.callback=fn
+            end,
+        }
+    end
+    local addon={ready=true,db={spellProbeEnabled=true},
+        Notify=function(s) state.messages[#state.messages+1]=s end,
+        DoEmote=forbidden,TryText=forbidden,SendText=forbidden}
+    loadModule("core/SpellProbe.lua",env,addon)
+    loadModule("core/Commands.lua",env,addon)
+    function state.command(s)
+        state.messages={}
+        addon.HandleCommand("spellprobe "..s)
+        assert(#state.messages>0)
+        return table.concat(state.messages,"\n")
+    end
+    function state.cast(unit,id)
+        assert(state.callback)
+        state.callback(nil,"UNIT_SPELLCAST_SUCCEEDED",unit,secret,id,secret)
+    end
+    state.env,state.secret,state.addon=env,secret,addon
+    return state
+end
+local s=newClient()
+assert(s.frames==0 and s.register==0,"no default registration even with stale DB flag")
+assert(s.command("status"):find("aus",1,true))
+assert(s.frames==0)
+s.addon.ready=false
+assert(s.command("on"):find("PLAYER_LOGIN",1,true))
+assert(s.frames==0)
+s.addon.ready=true
+s.command("on")
+assert(s.frames==1 and s.register==1 and s.registered)
+s.command("on")
+assert(s.register==1,"idempotent start")
+local messagesBefore=#s.messages
+s.cast("player",133)
+s.cast("player",s.secret)
+s.cast(s.secret,133)
+s.cast("target",133)
+s.cast("player",nil)
+s.cast("player",-1)
+s.cast("player",1.5)
+s.cast("player",math.huge)
+s.cast("player",0/0)
+s.cast("player","133")
+assert(#s.messages==messagesBefore,"no local or public output from events")
+local out=s.command("status")
+assert(out:find("Lesbar: 1",1,true))
+assert(out:find("Geschuetzt: 2",1,true))
+assert(out:find("Ungueltig: 6",1,true))
+assert(out:find("Andere Units: 1",1,true))
+assert(out:find("max. 12): 133",1,true))
+for i=1,14 do s.cast("player",2000+i) end
+out=s.command("status")
+assert(out:find("Lesbar: 15",1,true))
+assert(out:find("max. 12): 2003, 2004",1,true))
+assert(not out:find("2002",1,true))
+local stale=s.callback
+s.command("off")
+assert(not s.registered and s.callback==nil and s.unregister==1)
+stale(nil,"UNIT_SPELLCAST_SUCCEEDED","player",s.secret,999)
+assert(s.command("status"):find("Lesbar: 15",1,true))
+s.command("off")
+assert(s.unregister==1)
+assert(s.command("clear"):find("Lesbar: 0",1,true))
+assert(s.command("status"):find("keine",1,true))
+s.command("on")
+assert(s.register==2 and s.frames==1)
+s.cast("player",17)
+assert(s.command("status"):find("Lesbar: 1",1,true))
+s.command("off")
+assert(s.forbidden==0)
+local noAPI=newClient()
+noAPI.env.issecretvalue=false
+assert(noAPI.command("on"):find("API fehlt",1,true))
+assert(noAPI.frames==0 and noAPI.register==0)
+local denied=newClient()
+denied.reject=true
+assert(denied.command("on"):find("abgelehnt",1,true))
+assert(not denied.registered and denied.callback==nil)
+assert(denied.command("status"):find("aus",1,true))
+assert(denied.forbidden==0 and noAPI.forbidden==0)
+print("RPChatMod passive spell observation: all checks passed")
