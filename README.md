@@ -1,5 +1,17 @@
 # RP Chat Mod
 
+## Aktueller Quellstand: Version `0.6.8` (experimentell)
+
+Passiver, standardmäßig inaktiver Zauberbeobachter für Forever 1.60.1. Kein Zauber- oder Chatversand, keine Hooks, keine Timer, keine Änderungen an SavedVariables. Aktivierung gilt nur bis zum Reload/Logout; ein erneutes Aktivieren startet mit leerer Statistik.
+
+- `/rc spellprobe on`: bewusst einschalten; registriert nur UNIT_SPELLCAST_SUCCEEDED.
+- `/rc spellprobe status`: lokal lesbare, geschützte und ungültige Ereigniswerte sowie andere Units zählen; maximal zwölf letzte lesbare eigene Zauber-IDs anzeigen.
+- `/rc spellprobe off`: Event abmelden; Statistik bleibt bis clear bzw. Neustart lesbar.
+- `/rc spellprobe clear`: Statistik zurücksetzen.
+
+Geschützte Werte werden niemals verglichen, formatiert oder gespeichert; ohne issecretvalue wird nicht aktiviert. Cast-GUID, Ziel und weitere Eventdaten werden nicht ausgewertet. Ein lesbarer Zauber beweist noch keinen zulässigen Chatversand. Ingame-Abnahme ausstehend.
+
+
 ## 0.6.6: Elf neue Volk-Klassen-Profile (Textwelle 4, Entwurf)
 
 Dieser Entwicklungsstand setzt die sprachliche Individualisierung **aller elf vorhandenen Völker und aller neun klassischen Klassen** fort. Elf zusätzliche *ausgewählte* Volk-Klassen-Kombinationen erhalten je einen neuen persönlichen Begrüßungs- und Dankessatz (`%s`) sowie einen neutralen Abschied in **deDE, enUS und frFR**:

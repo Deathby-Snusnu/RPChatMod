@@ -18,3 +18,7 @@ jobs:
         run: lua5.1 tests/test_addon.lua
       - name: Validate source in Lua 5.4
         run: lua5.4 tests/test_addon.lua
+      - name: Passive spell observation (Lua 5.1)
+        run: lua5.1 tests/test_spell_probe.lua
+      - name: Passive spell observation (Lua 5.4)
+        run: lua5.4 tests/test_spell_probe.lua

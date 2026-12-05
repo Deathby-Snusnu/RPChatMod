@@ -133,6 +133,7 @@ local function ShowHelp()
     print("/rc grouplanguage on|off")
     print("/rc languagestatus")
     print("/rc langdebug")
+    print("/rc spellprobe on|off|status|clear (nur Diagnose)")
 end
 
 local function SetChance(argument)
@@ -298,6 +299,7 @@ local commandHandlers = {
     channel = SetChannel,
     native = SetNativeEmotes,
     buffthanks = SetBuffThanks,
+    spellprobe = addon.HandleSpellProbe,
     racelanguage = SetRacialLanguage,
     racelang = SetRacialLanguage,
     racelangdebug = ShowRacialLanguageDebug,

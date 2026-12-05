@@ -1,6 +1,13 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.7 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.8 (unveröffentlicht)
+
+Version `0.6.8` entspricht der TOC.
+
+- Opt-in Spellprobe: ausschließlich passive Sitzungserkennung von UNIT_SPELLCAST_SUCCEEDED, Secret-Value-Filter, begrenzte ID-Statistik und lokale Abfrage. Keine automatische RP-Ausgabe.
+- Tests für deaktivierten Start, An-/Abmeldung, geschützte Werte, ungültige IDs, fremde Units und fehlende API. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: 0.6.7 (unveröffentlicht)
 
 - Native Emotes werden unmittelbar beim Aufruf ausgeführt, nicht in einem Timer. Ungültige Eingaben oder fehlende Emote-API werden ignoriert. RP-Textchance und Cooldown bleiben unabhängig von der Animation.
 - Der nicht unterstützte Buff-Dank-Listener ist auch bei direktem Aufruf inaktiv und registriert kein geschütztes Kampflog-Ereignis. Vorhandene Dankestexte bleiben erhalten.
