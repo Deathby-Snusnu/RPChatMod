@@ -110,6 +110,12 @@ function addon.HandleSpellProbe(argument)
     elseif cmd == "last" then
         if #recent==0 then addon.Notify("Spellprobe: keine Zauber-ID beobachtet.")
         else addon.Notify(addon.DescribeSpell(recent[#recent])) end
+    elseif cmd == "dispatch" or cmd == "preview"
+        or cmd:match("^dispatch%s+%d+$") or cmd:match("^preview%s+%d+$") then
+        local manualID=cmd:match("^%a+%s+(%d+)$")
+        local id=manualID and tonumber(manualID) or recent[#recent]
+        if not id then addon.Notify("Spellprobe: keine Zauber-ID beobachtet.")
+        else addon.DescribeDispatch(id,cmd:sub(1,7)=="preview",manualID~=nil) end
     elseif cmd == "list" then list(false)
     elseif cmd == "unknown" then list(true)
     elseif cmd == "registry" then
@@ -121,5 +127,5 @@ function addon.HandleSpellProbe(argument)
         addon.Notify(addon.DescribeSpell(id))
     elseif cmd == "clear" then clear(); status()
     elseif cmd == "" or cmd == "status" then status()
-    else addon.Notify("Benutzung: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID") end
+    else addon.Notify("Benutzung: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]") end
 end

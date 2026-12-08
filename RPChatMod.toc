@@ -2,7 +2,7 @@
 ## Title: RP Chat Mod
 ## Notes: Rassen- und klassenabhängige RP-Emotes
 ## Author: Hannes
-## Version: 0.6.10
+## Version: 0.6.11
 ## SavedVariablesPerCharacter: RPChatMod_CharacterDB
 
 config\Settings.lua
@@ -51,6 +51,7 @@ core\Text.lua
 core\Emotes.lua
 core\SpellRegistry.lua
 core\SpellResolver.lua
+core\RPDispatcher.lua
 core\SpellProbe.lua
 core\Commands.lua
 core\BuffThanks.lua

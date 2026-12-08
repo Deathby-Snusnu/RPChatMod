@@ -53,6 +53,7 @@ local function newClient()
         DoEmote=forbidden,TryText=forbidden,SendText=forbidden}
     loadModule("core/SpellRegistry.lua",env,addon)
     loadModule("core/SpellResolver.lua",env,addon)
+    loadModule("core/RPDispatcher.lua",env,addon)
     loadModule("core/SpellProbe.lua",env,addon)
     loadModule("core/Commands.lua",env,addon)
     function state.command(s)
@@ -206,4 +207,60 @@ assert(live.addon.ResolveSpell(755).status=="other_class")
 assert(live.addon.ResolveSpell(20589).status=="racial")
 live.command("off")
 assert(live.forbidden==0)
-print("RPChatMod passive spell observation and resolver: all checks passed")
+-- Dispatcher: actual slash commands; class action APIs fail if called.
+local d=newClient()
+local function forbiddenAction() error("dispatcher invoked class action or target API") end
+d.env.UnitName=forbiddenAction
+d.env.UnitExists=forbiddenAction
+d.env.UnitCanAttack=forbiddenAction
+d.env.UnitCanAssist=forbiddenAction
+d.env.UnitRace=function(unit) assert(unit=="player"); return "Gnom","Gnome" end
+d.env.math=setmetatable({random=function() return 1 end},{__index=math})
+assert(d.command("dispatch"):find("keine Zauber-ID",1,true))
+assert(d.command("dispatch 133"):find("nicht geladen",1,true))
+assert(d.command("dispatch 133"):find("Manuelle ID",1,true))
+local m={ready=false,db={outputLanguage="enUS",musicEnabled=true,musicChance=100,
+    racialTextChance=100,textChance=0,personalTexts={FIREBALL={ziel={"Wrong %s"},gruppe={"*adjusts goggles.*"}}}},
+    TryText=forbiddenAction,BuildText=forbiddenAction,SendText=forbiddenAction,
+    StartCooldown=forbiddenAction,FlushPendingAmbient=forbiddenAction,CooldownReady=forbiddenAction,
+    ChooseMusicText=forbiddenAction,
+    localeData={enUS={texts={FIREBALL={gruppe={"Standard"}}},racial={GNOME={FIREBALL={"Racial"}}}},
+        deDE={texts={FIREBALL={gruppe={"Fallback"}}}}},
+    musicRP={enUS={FIREBALL={"Music"}}}}
+d.env.MagierRP=m
+assert(d.command("dispatch 133"):find("noch nicht bereit",1,true))
+m.ready=true
+d.command("on")
+d.cast("player",133)
+assert(d.command("dispatch"):find("MagierRP:FIREBALL | Klassen-Addon bereit",1,true))
+assert(d.command("preview"):find("Vorschau [EMOTE]: adjusts goggles.",1,true))
+assert(d.command("preview"):find("personal",1,true))
+assert(m.db.textChance==0 and m.db.personalTexts.FIREBALL.gruppe[1]=="*adjusts goggles.*")
+m.db.personalTexts.FIREBALL={ziel={"Wrong target"}}
+assert(d.command("preview"):find("Vorschau [SPEECH]: Music",1,true))
+m.db.musicEnabled=false
+assert(d.command("preview"):find("Vorschau [SPEECH]: Racial",1,true))
+m.db.racialTextChance=0
+assert(d.command("preview"):find("Vorschau [SPEECH]: Standard",1,true))
+m.localeData.enUS.texts.FIREBALL.gruppe={"%s","%p","%d","|Hbad","/say bad","*broken",
+    string.rep("x",256),"\n",d.secret}
+assert(d.command("preview"):find("Vorschau [SPEECH]: Fallback",1,true))
+m.localeData.deDE.texts.FIREBALL.gruppe={"%p"}
+assert(d.command("preview"):find("Kein geeigneter zielneutraler Text",1,true))
+m.db.personalTexts.FIREBALL={"100%% warm!"}
+assert(d.command("preview"):find("100% warm!",1,true))
+d.cast("player",2383)
+assert(d.command("preview"):find("Berufsaktivitaet",1,true))
+d.cast("player",20589)
+assert(d.command("preview"):find("Volksfaehigkeit",1,true))
+d.cast("player",635)
+assert(d.command("preview"):find("Andere/unklare Klasse",1,true))
+d.cast("player",999)
+assert(d.command("preview"):find("Nicht zugeordnet",1,true))
+d.command("off")
+assert(d.command("preview"):find("Nicht zugeordnet",1,true))
+d.command("clear")
+assert(d.command("preview"):find("keine Zauber-ID",1,true))
+assert(d.forbidden==0)
+assert(d.addon.ResolveDispatch(d.secret).status=="invalid")
+print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

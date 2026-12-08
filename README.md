@@ -1,6 +1,16 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.10` (experimentell)
+## Aktueller Quellstand: Version `0.6.11` (experimentell)
+
+RPDispatcher ordnet eine bereits erkannte Zauber-ID dem geladenen, initialisierten Klassen-Addon zu. Es gibt keine automatische Weiterleitung an TryText, keine neue Ereignisregistrierung und keinen Chatversand. Die Diagnose verwendet die letzte lesbare ID, auch nach off; clear und erneutes on leeren die Historie.
+
+- `/rc spellprobe dispatch`: Routing für die letzte lesbare ID prüfen.
+- `/rc spellprobe preview`: eine lokale, zielneutrale Textprobe aus den vorhandenen Klassenpools anzeigen.
+- Beide Befehle akzeptieren optional eine numerische ID, z.B. `/rc spellprobe preview 1454`. Das ist eine manuelle Abfrage, kein Nachweis eines gewirkten Zaubers.
+
+Die Vorschau bevorzugt persönliche Texte, dann MusicRP und volkstypische Texte gemäß deren Chance, danach Standardtexte (DE-Fallback). Sie liest ausschließlich Datenpools und bildet die normale Klassenauswahl bewusst nicht exakt nach. Strukturierte ziel-Pools, ungelöste Platzhalter, unzulässige Steuerzeichen und Chat-Markup werden verworfen. Keine aktuelle Ziel-/Begleiterabfrage, kein Zugriff auf den tatsächlichen Zauberempfänger. Hartkodierte Namen in eigenen Texten werden nicht interpretiert. Emotes sind lokal als EMOTE gekennzeichnet; SPEECH ist noch kein Kanal. Kein Verbrauch von Textchance oder Cooldown, keine Änderung von SavedVariables/Ambient-Vormerkung; Zufallsauswahl nur beim manuellen Preview. Kein Versand, keine Sendeschlange, keine Tastenbelegung. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: Version `0.6.10` (experimentell)
 
 Live-Test Hexenmeisterin (2026-12-05): Aderlass korrekt zugeordnet; vier bislang unbekannte IDs ergänzt: 697 SUMMON_VOIDWALKER, 755 LIFE_FUNNEL (Rang 1, weitere sechs Ränge anhand der Forever-Referenz ergänzt), 2383 FIND_HERBS und 20589 ESCAPE_ARTIST. Volksfähigkeiten erhalten die eigene Kategorie RACIAL, ohne Klassenrouting oder automatische Ausgabe. 644 IDs insgesamt; weitere Ingame-Abnahme ausstehend.
 
