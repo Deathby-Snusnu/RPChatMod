@@ -263,4 +263,19 @@ d.command("clear")
 assert(d.command("preview"):find("keine Zauber-ID",1,true))
 assert(d.forbidden==0)
 assert(d.addon.ResolveDispatch(d.secret).status=="invalid")
+
+d.env.UnitClass=function() return "Paladin","PALADIN" end
+d.env.PaladinRP={ready=true,db={outputLanguage="enUS",racialTextChance=0},
+    TryText=forbiddenAction,BuildText=forbiddenAction,SendText=forbiddenAction,
+    StartCooldown=forbiddenAction,FlushPendingAmbient=forbiddenAction,CooldownReady=forbiddenAction,
+    ChooseMusicText=forbiddenAction,
+    localeData={enUS={Blessings={MIGHT={ziel={"Wrong %s"},gruppe={"Normal blessing"}}},
+        GreaterBlessings={MIGHT={ziel={"Wrong %s"},gruppe={"Greater blessing"}}}}}}
+local normal=d.command("preview 19740")
+assert(normal:find("PaladinRP:MIGHT | standard / enUS",1,true))
+assert(normal:find("Vorschau [SPEECH]: Normal blessing",1,true))
+local greater=d.command("preview 25782")
+assert(greater:find("PaladinRP:GREATER_MIGHT | standard / enUS",1,true))
+assert(greater:find("Vorschau [SPEECH]: Greater blessing",1,true))
+assert(d.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
