@@ -1,6 +1,12 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.12` (experimentell)
+## Aktueller Quellstand: Version `0.6.13` (experimentell)
+
+ChatProbe ist eine separate, standardmäßig inaktive, nicht persistente Diagnose. Nur in einer ausdrücklich abgesprochenen Testgruppe und außerhalb des Kampfes testen. `/rc chatprobe send SAY confirm` (auch YELL, EMOTE, PARTY, RAID, INSTANCE_CHAT) versucht eine feste OOC-Testnachricht unmittelbar im Slash-Handler. `/rc spellprobe on` und `/rc chatprobe arm PARTY confirm` (alternativ RAID oder INSTANCE_CHAT) erlauben einen einzigen Versuch beim nächsten lesbaren eigenen Zauber innerhalb von 15 Sekunden. Automatisches SAY/YELL/EMOTE bleibt verboten. `/rc chatprobe status` zeigt den letzten Versuch; `/rc chatprobe off`, spellprobe off/clear und Reload verwerfen die Freigabe. Lockdown, unlesbarer Status, Kampf (automatisch), falscher Gruppenkanal und geänderte Gruppengröße verhindern den Versuch. Keine Identitätsprüfung der Gruppenmitglieder; nur in stabiler, informierter Testgruppe einsetzen. Mindestabstand 5 Sekunden, kein Fallback, kein Retry, keine neuen Events oder Timer, keine Änderungen an SavedVariables. Der API-Aufruf bestätigt keine Zustellung; durch Mitspieler und Chatfenster prüfen. Bei blockierten Interface-Aktionen abbrechen und reloaden. Keine automatische RP-Ausgabe. Ingame-Abnahme ausstehend.
+
+API-Referenzen: https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes und https://warcraft.wiki.gg/wiki/API_C_ChatInfo.SendChatMessage.
+
+## Historischer Quellstand: Version `0.6.12` (experimentell)
 
 Live-Abgleich 2026-12-08: Zauber-ID 5697 (Unendlicher Atem / Unending Breath) wird dem vorhandenen HexerRP-Schlüssel `UNENDING_BREATH` zugeordnet. 645 IDs insgesamt. Die drei bestehenden Sprachpools werden unverändert verwendet. Kein neuer Versandpfad. Erneute Ingame-Abnahme ausstehend.
 

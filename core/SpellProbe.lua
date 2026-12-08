@@ -11,6 +11,7 @@ local unique, order, overflow = {}, {}, 0
 local uniqueLimit = 64
 
 local function clear()
+    if addon.CancelChatProbe then addon.CancelChatProbe() end
     accepted, protected, invalid, foreign = 0, 0, 0, 0
     recent = {}
     unique, order, overflow = {}, {}, 0
@@ -44,10 +45,12 @@ local function observe(_, receivedEvent, unit, _, spellID)
         order[#order+1] = spellID
         unique[spellID] = 1
     else overflow = overflow + 1 end
+    if addon.OnChatProbeSpell then addon.OnChatProbeSpell() end
 end
 
 local function stop()
     active = false
+    if addon.CancelChatProbe then addon.CancelChatProbe() end
     if frame then
         frame:UnregisterEvent(event)
         frame:SetScript("OnEvent", nil)
@@ -100,6 +103,8 @@ local function list(unknownOnly)
     end
     addon.Notify("Spellprobe: "..shown.." verschiedene IDs angezeigt | Limit: 64 | Weitere Ereignisse: "..overflow)
 end
+
+function addon.IsSpellProbeActive() return active end
 
 function addon.HandleSpellProbe(argument)
     local cmd = (argument or ""):lower()
