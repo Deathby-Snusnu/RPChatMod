@@ -1,6 +1,15 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.10 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.11 (unveröffentlicht)
+
+Version `0.6.11` entspricht der TOC.
+
+- Zentraler RPDispatcher für alle sieben Klassen, nur lesende Routing-Diagnose und manuelle zielneutrale Vorschau.
+- Verwendet vorhandene persönliche, MusicRP-, Rassen- und Standardpools; keine Aufrufe der regulären Klassen-Text-/Versandpfade. Keine Ziel-/Begleiterabfrage, keine Cooldown- oder Ambient-Änderung.
+- Unbekannte, fremde, Berufs- und Volksfähigkeiten bleiben ohne Klassenrouting. Fehlende/nicht bereite AddOns werden gemeldet.
+- Ingame-Abnahme ausstehend; kein automatischer Chatversand.
+
+## Historischer Quellstand: 0.6.10 (unveröffentlicht)
 
 Version `0.6.10` entspricht der TOC.
 
