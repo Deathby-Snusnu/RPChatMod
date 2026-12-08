@@ -164,6 +164,8 @@ add("WARLOCK","CURSE_EXHAUSTION",{18223})
 -- https://questing.wiki/wow-forever/spells/755/
 add("WARLOCK","LIFE_FUNNEL",{755,3698,3699,3700,11693,11694,11695},true)
 add("WARLOCK","SUMMON_VOIDWALKER",{697})
+-- Live observation 2026-12-08; https://db.icy-veins.com/wow-forever/spells/5697
+add("WARLOCK","UNENDING_BREATH",{5697})
 -- https://questing.wiki/wow-forever/spells/warrior/
 add("WARRIOR","HEROIC_STRIKE",{78,284,285,1608,11564,11565,11566,11567,25286},true)
 add("WARRIOR","CHARGE",{100,6178,11578},true)

@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.11` (experimentell)
+## Aktueller Quellstand: Version `0.6.12` (experimentell)
+
+Live-Abgleich 2026-12-08: Zauber-ID 5697 (Unendlicher Atem / Unending Breath) wird dem vorhandenen HexerRP-Schlüssel `UNENDING_BREATH` zugeordnet. 645 IDs insgesamt. Die drei bestehenden Sprachpools werden unverändert verwendet. Kein neuer Versandpfad. Erneute Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: Version `0.6.11` (experimentell)
 
 RPDispatcher ordnet eine bereits erkannte Zauber-ID dem geladenen, initialisierten Klassen-Addon zu. Es gibt keine automatische Weiterleitung an TryText, keine neue Ereignisregistrierung und keinen Chatversand. Die Diagnose verwendet die letzte lesbare ID, auch nach off; clear und erneutes on leeren die Historie.
 
