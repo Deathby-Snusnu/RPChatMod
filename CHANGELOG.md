@@ -1,6 +1,13 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.12 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.13 (unveröffentlicht)
+
+Version `0.6.13` entspricht der TOC.
+
+- Experimenteller ChatProbe: explizite einmalige manuelle oder auf verfügbare Gruppenkanäle begrenzte Ereignisdiagnose, 15s Verfall, Lockdown-/Kampf-/Gruppenprüfung, kein Retry oder Fallback.
+- Standardmäßig aus, keine zusätzliche Event-Registrierung, keine Timer oder SavedVariables. Keine automatische RP-Ausgabe; Zustellung und Taint-Freiheit noch nicht im Spiel bestätigt.
+
+## Historischer Quellstand: 0.6.12 (unveröffentlicht)
 
 Version `0.6.12` entspricht der TOC.
 
