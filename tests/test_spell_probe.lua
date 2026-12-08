@@ -278,4 +278,20 @@ local greater=d.command("preview 25782")
 assert(greater:find("PaladinRP:GREATER_MIGHT | standard / enUS",1,true))
 assert(greater:find("Vorschau [SPEECH]: Greater blessing",1,true))
 assert(d.forbidden==0)
+-- Reproduce the live Knisterix report: 5697 is now routed and previewed.
+local breath=newClient()
+breath.env.UnitClass=function() return "Warlock","WARLOCK" end
+breath.env.HexerRP={ready=true,db={outputLanguage="deDE",racialTextChance=0},
+    TryText=forbiddenAction,BuildText=forbiddenAction,SendText=forbiddenAction,
+    StartCooldown=forbiddenAction,FlushPendingAmbient=forbiddenAction,
+    localeData={deDE={texts={UNENDING_BREATH={gruppe={"Atmen ist erstaunlich optional."}}}}}}
+breath.command("on")
+breath.cast("player",5697)
+assert(breath.command("dispatch"):find("HexerRP:UNENDING_BREATH | Klassen-Addon bereit",1,true))
+assert(breath.command("preview"):find("Vorschau [SPEECH]: Atmen ist erstaunlich optional.",1,true))
+assert(breath.command("unknown"):find("0 verschiedene IDs",1,true))
+breath.env.UnitClass=function() return "Mage","MAGE" end
+assert(breath.addon.ResolveDispatch(5697).status=="other_class")
+breath.command("off")
+assert(breath.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

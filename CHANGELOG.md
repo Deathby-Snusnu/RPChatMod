@@ -1,6 +1,13 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.11 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.12 (unveröffentlicht)
+
+Version `0.6.12` entspricht der TOC.
+
+- Live beobachtete Zauber-ID 5697 als `WARLOCK:UNENDING_BREATH` registriert; Quelle: https://db.icy-veins.com/wow-forever/spells/5697.
+- Regression für Routing, lokale Vorschau, unknown-Liste und Klassenfilter. Keine Änderungen an Textpools oder Versandlogik.
+
+## Historischer Quellstand: 0.6.11 (unveröffentlicht)
 
 Version `0.6.11` entspricht der TOC.
 
