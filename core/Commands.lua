@@ -135,6 +135,7 @@ local function ShowHelp()
     print("/rc langdebug")
     print("/rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID] (nur Diagnose)")
     print("/rc chatprobe status|off|send KANAL confirm|arm GRUPPENKANAL confirm (Test)")
+    print("/rc output off|status|manual|party confirm; /rc speak")
 end
 
 local function SetChance(argument)
@@ -302,6 +303,8 @@ local commandHandlers = {
     buffthanks = SetBuffThanks,
     spellprobe = addon.HandleSpellProbe,
     chatprobe = addon.HandleChatProbe,
+    output = addon.HandleRPOutput,
+    speak = addon.HandleRPSpeak,
     racelanguage = SetRacialLanguage,
     racelang = SetRacialLanguage,
     racelangdebug = ShowRacialLanguageDebug,

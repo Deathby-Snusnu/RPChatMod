@@ -26,3 +26,7 @@ jobs:
         run: lua5.1 tests/test_chat_probe.lua
       - name: Explicit one-shot chat probe (Lua 5.4)
         run: lua5.4 tests/test_chat_probe.lua
+      - name: RP output controller (Lua 5.1)
+        run: lua5.1 tests/test_rp_output.lua
+      - name: RP output controller (Lua 5.4)
+        run: lua5.4 tests/test_rp_output.lua

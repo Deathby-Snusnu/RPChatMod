@@ -82,6 +82,9 @@ function addon.HandleChatProbe(argument)
     end
     local action,channel=cmd:match("^(%a+)%s+(%a+_?%a*)%s+confirm$")
     channel=channel and channel:upper()
+    if (action=="send" or action=="arm") and addon.IsRPOutputActive and addon.IsRPOutputActive() then
+        addon.Notify("Chatprobe: zuerst /rc output off"); return
+    end
     if action=="send" and manualChannels[channel] then
         addon.CancelChatProbe()
         send(channel,false)

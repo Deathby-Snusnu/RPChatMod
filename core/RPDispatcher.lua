@@ -15,8 +15,8 @@ local function get(value,key)
         if readable(v) then return v end
     end
 end
-local function route(id)
-    local result=addon.ResolveSpell(id)
+local function route(id,skipName)
+    local result=addon.ResolveSpell(id,skipName)
     if result.status~="mapped" then return result end
     if owners[result.class]~=result.addon or type(result.key)~="string"
         or not result.key:match("^[A-Z][A-Z0-9_]*$") then
@@ -34,8 +34,8 @@ local function route(id)
     end
     return result
 end
-function addon.ResolveDispatch(id)
-    local result=route(id)
+function addon.ResolveDispatch(id,skipName)
+    local result=route(id,skipName)
     return result
 end
 
@@ -126,8 +126,8 @@ local function musicPool(module,lang,key,race)
         end
     end
 end
-function addon.PreviewSpell(id)
-    local result,module=route(id)
+function addon.PreviewSpell(id,skipName)
+    local result,module=route(id,skipName)
     if not module then return result end
     local db=get(module,"db")
     local key=result.key

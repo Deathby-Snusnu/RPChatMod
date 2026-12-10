@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.13 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.14 (unveröffentlicht)
+
+Version `0.6.14` entspricht der TOC.
+
+- Experimenteller RPOutputController: manuelles speak und zeit-/mengenbegrenzte PARTY-Automatik; gemeinsame Klassen-Cooldowns, Textchance, zielneutrale Preview-Pools, strikte Kanal-/Lockdown-/Kampf-/Gruppenprüfung. Kein Name-Lookup im Event, kein Retry, keine zusätzlichen Events oder persistenten Einstellungen. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: 0.6.13 (unveröffentlicht)
 
 Version `0.6.13` entspricht der TOC.
 

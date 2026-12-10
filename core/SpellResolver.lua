@@ -32,10 +32,10 @@ local function playerClass()
     local ok,_,class=pcall(UnitClass,"player")
     if ok and readable(class) and type(class)=="string" then return class end
 end
-function addon.ResolveSpell(id)
+function addon.ResolveSpell(id,skipName)
     if not validID(id) then return {status="invalid"} end
     local entry=addon.LookupSpellRegistry(id)
-    local result={id=id,name=clientName(id),status="unknown"}
+    local result={id=id,name=not skipName and clientName(id) or nil,status="unknown"}
     if not entry then return result end
     result.rank=entry.rank
     if entry.class=="PROFESSION" then

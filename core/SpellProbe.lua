@@ -12,6 +12,7 @@ local uniqueLimit = 64
 
 local function clear()
     if addon.CancelChatProbe then addon.CancelChatProbe() end
+    if addon.CancelRPOutput then addon.CancelRPOutput() end
     accepted, protected, invalid, foreign = 0, 0, 0, 0
     recent = {}
     unique, order, overflow = {}, {}, 0
@@ -23,6 +24,7 @@ local function observe(_, receivedEvent, unit, _, spellID)
     -- castGUID and all trailing event arguments are intentionally ignored.
     if type(issecretvalue) ~= "function" then return end
     if issecretvalue(unit) then
+        if addon.DiscardRPOutputPending then addon.DiscardRPOutputPending() end
         protected = protected + 1
         return
     end
@@ -34,6 +36,7 @@ local function observe(_, receivedEvent, unit, _, spellID)
     end
     if type(spellID) ~= "number" or spellID ~= spellID
         or spellID <= 0 or spellID == math.huge or spellID % 1 ~= 0 then
+        if addon.DiscardRPOutputPending then addon.DiscardRPOutputPending() end
         invalid = invalid + 1
         return
     end
@@ -46,11 +49,13 @@ local function observe(_, receivedEvent, unit, _, spellID)
         unique[spellID] = 1
     else overflow = overflow + 1 end
     if addon.OnChatProbeSpell then addon.OnChatProbeSpell() end
+    if addon.OnRPOutputSpell then addon.OnRPOutputSpell(spellID) end
 end
 
 local function stop()
     active = false
     if addon.CancelChatProbe then addon.CancelChatProbe() end
+    if addon.CancelRPOutput then addon.CancelRPOutput() end
     if frame then
         frame:UnregisterEvent(event)
         frame:SetScript("OnEvent", nil)
