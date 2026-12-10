@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.14` (Katalogwelle 1)
+## Aktueller Quellstand: Version `0.6.15` (Katalogwelle 2)
+
+85 zusätzliche IDs, 874 insgesamt; Magier 56 RP-Schlüssel / 191 IDs, Hexenmeister 50 RP-Schlüssel / 167 IDs. Quelle: Questing.wiki / Talents Forever (2026-10-03, Build 1.60.1.70170, CC BY 4.0). Die Varianten Schwein und Schildkröte verwenden `POLYMORPH` ohne Rang. `OMEN_AGONY` ist der Einzelzielzauber; `CURSE_AGONY` bleibt separat. Offen: Amplify Curse (18288), Demon Skin (687/696), Summon Incubus (713) ohne eigene vorhandene RP-Schlüssel. Nicht belegte neuere Fähigkeiten bleiben offen. Dämonen-Aktions-IDs (z. B. Spell Lock, Firebolt) sind keine Spielerzauber. Keine Live-Vollständigkeitsbehauptung.
+
+### Vorherige Katalogwelle 1
 
 Makros bleiben der primäre Ausgabeweg; die experimentelle automatische Ausgabe aus PR #19 wird nicht übernommen. Die passive Registry wird für den zukünftigen RPTextStudio-Makrogenerator ausgebaut. 789 eindeutige IDs insgesamt. Paladin 48/52 und Jäger 57/58 vorhandene Spellbook-RP-Schlüssel zugeordnet. Quelle: Questing.wiki / Talents Forever Export (2026-10-03, Beta-Build 1.60.1.70170, CC BY 4.0), numerische Fakten aus den Klassenreferenzen. Die Sollkataloge der Klassen stammen aus dem neueren Clientstand 1.60.1.70790. Fehlende Paladin-IDs (HAMMER_OF_THE_RIGHTEOUS, OATH_OF_LIGHT, SUMMON_WARHORSE, SUMMON_CHARGER) und BEAST_TRAINING bleiben explizit offen; keine Vermutungen zu IDs. Begleiter-Aktions-IDs werden nicht als Spielerfähigkeiten registriert. Keine Änderung der Versandlogik, keine Live-Vollständigkeitsbehauptung.
 
