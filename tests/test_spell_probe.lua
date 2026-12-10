@@ -315,4 +315,28 @@ end
 assert(a.ResolveSpell(26573).status=="other_class")
 assert(a.ResolveSpell(17253).status=="unknown","pet Bite must not map to player action")
 assert(coverage.forbidden==0)
+-- Catalog wave 2: mage variants and warlock player routing, never pet actions.
+coverage.env.UnitClass=function() return "Mage","MAGE" end
+for _,case in ipairs({{118,1},{12826,4},{28272},{28271}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="MagierRP" and r.key=="POLYMORPH" and r.rank==case[2])
+end
+coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
+for _,case in ipairs({{980,"OMEN_AGONY",1},{11713,"OMEN_AGONY",6},
+    {603,"CURSE_DOOM"},{1225228,"BANE_OF_HAVOC"},{18932,"CONFLAGRATE",6},
+    {1311680,"CURSE_ELEMENTS",4},{688,"SUMMON_IMP"},{712,"SUMMON_SUCCUBUS"},
+    {691,"SUMMON_FELHUNTER"},{1122,"SUMMON_INFERNAL"},{1316697,"WRACK",1},
+    {1098,"ENSLAVE_DEMON",1},{11726,"ENSLAVE_DEMON",3},{698,"RITUAL_SUMMONING"}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="HexerRP" and r.key==case[2] and r.rank==case[3])
+end
+for _,id in ipairs({3110,19244,7812,6358,713,687,18288}) do
+    assert(a.ResolveSpell(id).status=="unknown","pet or unresolved ID must remain unmapped")
+end
+assert(a.ResolveSpell(28272).status=="other_class")
+local counts={}
+for _,row in ipairs(a.GetSpellRegistryCounts()) do counts[row.class]=row end
+assert(counts.MAGE.keys==56 and counts.MAGE.ids==191)
+assert(counts.WARLOCK.keys==50 and counts.WARLOCK.ids==167)
+assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
