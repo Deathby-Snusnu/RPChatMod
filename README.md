@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.13` (experimentell)
+## Aktueller Quellstand: Version `0.6.14` (Katalogwelle 1)
+
+Makros bleiben der primäre Ausgabeweg; die experimentelle automatische Ausgabe aus PR #19 wird nicht übernommen. Die passive Registry wird für den zukünftigen RPTextStudio-Makrogenerator ausgebaut. 789 eindeutige IDs insgesamt. Paladin 48/52 und Jäger 57/58 vorhandene Spellbook-RP-Schlüssel zugeordnet. Quelle: Questing.wiki / Talents Forever Export (2026-10-03, Beta-Build 1.60.1.70170, CC BY 4.0), numerische Fakten aus den Klassenreferenzen. Die Sollkataloge der Klassen stammen aus dem neueren Clientstand 1.60.1.70790. Fehlende Paladin-IDs (HAMMER_OF_THE_RIGHTEOUS, OATH_OF_LIGHT, SUMMON_WARHORSE, SUMMON_CHARGER) und BEAST_TRAINING bleiben explizit offen; keine Vermutungen zu IDs. Begleiter-Aktions-IDs werden nicht als Spielerfähigkeiten registriert. Keine Änderung der Versandlogik, keine Live-Vollständigkeitsbehauptung.
+
+## Historischer Quellstand: Version `0.6.13` (experimentell)
 
 ChatProbe ist eine separate, standardmäßig inaktive, nicht persistente Diagnose. Nur in einer ausdrücklich abgesprochenen Testgruppe und außerhalb des Kampfes testen. `/rc chatprobe send SAY confirm` (auch YELL, EMOTE, PARTY, RAID, INSTANCE_CHAT) versucht eine feste OOC-Testnachricht unmittelbar im Slash-Handler. `/rc spellprobe on` und `/rc chatprobe arm PARTY confirm` (alternativ RAID oder INSTANCE_CHAT) erlauben einen einzigen Versuch beim nächsten lesbaren eigenen Zauber innerhalb von 15 Sekunden. Automatisches SAY/YELL/EMOTE bleibt verboten. `/rc chatprobe status` zeigt den letzten Versuch; `/rc chatprobe off`, spellprobe off/clear und Reload verwerfen die Freigabe. Lockdown, unlesbarer Status, Kampf (automatisch), falscher Gruppenkanal und geänderte Gruppengröße verhindern den Versuch. Keine Identitätsprüfung der Gruppenmitglieder; nur in stabiler, informierter Testgruppe einsetzen. Mindestabstand 5 Sekunden, kein Fallback, kein Retry, keine neuen Events oder Timer, keine Änderungen an SavedVariables. Der API-Aufruf bestätigt keine Zustellung; durch Mitspieler und Chatfenster prüfen. Bei blockierten Interface-Aktionen abbrechen und reloaden. Keine automatische RP-Ausgabe. Ingame-Abnahme ausstehend.
 
