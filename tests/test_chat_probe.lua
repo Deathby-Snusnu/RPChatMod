@@ -105,4 +105,45 @@ s.locked=false
 s.env.C_ChatInfo.InChatMessagingLockdown=nil
 s.cmd("chatprobe send SAY confirm")
 assert(#s.sends==5)
+-- Event SAY: explicit one-shot inside five-player dungeon only.
+local d=client()
+d.party=true
+d.env.IsInInstance=function() return d.inside,d.kind end
+d.cmd("spellprobe on")
+d.inside=false; d.kind="none"
+assert(d.cmd("chatprobe arm SAY confirm"):find("Fuenfspielerinstanz",1,true))
+d.cast("player",133)
+assert(#d.sends==0)
+d.inside=true; d.kind="raid"
+d.cmd("chatprobe arm SAY confirm"); d.cast("player",133)
+assert(#d.sends==0)
+d.kind=d.secret
+d.cmd("chatprobe arm SAY confirm"); d.cast("player",133)
+assert(#d.sends==0)
+d.kind="party"
+d.cmd("chatprobe arm SAY confirm")
+d.inside=false; d.cast("player",133)
+d.inside=true; d.cast("player",133)
+assert(#d.sends==0,"leaving dungeon consumes attempt without sending")
+d.cmd("chatprobe arm SAY confirm"); d.combat=true
+d.cast("player",133); d.combat=false
+assert(#d.sends==0)
+d.cmd("chatprobe arm SAY confirm"); d.locked=true
+d.cast("player",133); d.locked=false
+assert(#d.sends==0)
+d.cmd("chatprobe arm SAY confirm"); d.count=3
+d.cast("player",133); d.count=2
+assert(#d.sends==0)
+d.cmd("chatprobe arm SAY confirm"); d.now=115
+d.cast("player",133)
+assert(#d.sends==0)
+d.cmd("chatprobe arm SAY confirm")
+d.cast("pet",133); d.cast("player",d.secret)
+assert(#d.sends==0)
+d.cast("player",133); d.cast("player",133)
+assert(#d.sends==1 and d.sends[1][2]=="SAY")
+assert(d.cmd("chatprobe status"):find("Event / SAY",1,true))
+d.now=121; d.env.IsInInstance=nil
+d.cmd("chatprobe arm SAY confirm"); d.cast("player",133)
+assert(#d.sends==1)
 print("ChatProbe one-shot and channel guards passed")

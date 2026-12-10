@@ -13,12 +13,26 @@ local function clock()
     local t=read(GetTime)
     if type(t)=="number" and t>=0 and t<math.huge then return t end
 end
+local function dungeon()
+    if type(issecretvalue)~="function" or type(IsInInstance)~="function" then return false end
+    local ok,inside,kind=pcall(IsInInstance)
+    if not ok or issecretvalue(inside) or issecretvalue(kind) then return false end
+    return inside==true and kind=="party"
+end
 local function check(channel,automatic)
     if type(C_ChatInfo)~="table" or type(C_ChatInfo.SendChatMessage)~="function" then return "Chat-API fehlt" end
     if read(C_ChatInfo.InChatMessagingLockdown)~=false then return "Chat-Lockdown oder Status unbekannt" end
-    if automatic and not groupChannels[channel] then return "Automatik nur in Gruppenkanälen" end
+    if automatic and channel=="SAY" and not dungeon() then return "SAY-Automatik nur in lesbarer Fuenfspielerinstanz" end
+    if automatic and channel~="SAY" and not groupChannels[channel] then return "Automatik nur in Gruppenkanälen oder SAY in Dungeon" end
     if automatic and (read(UnitAffectingCombat,"player")~=false or read(InCombatLockdown)~=false) then
         return "Kampf oder Kampfstatus unbekannt"
+    end
+    if automatic and channel=="SAY" then
+        -- Require an agreed dungeon group, not a solo or public-world test.
+        local count=read(GetNumGroupMembers)
+        if read(IsInGroup)~=true or read(IsInRaid)~=false or type(count)~="number"
+            or count<2 or count>5 or count%1~=0 then return "Dungeon-Gruppe nicht eindeutig" end
+        return nil,count
     end
     if groupChannels[channel] then
         local party=read(IsInGroup)
@@ -90,7 +104,7 @@ function addon.HandleChatProbe(argument)
         send(channel,false)
         addon.Notify("Chatprobe: "..last)
         return
-    elseif action=="arm" and groupChannels[channel] then
+    elseif action=="arm" and (groupChannels[channel] or channel=="SAY") then
         if armed then addon.Notify("Chatprobe: bereits bereit; zuerst off"); return end
         if type(addon.IsSpellProbeActive)~="function" or not addon.IsSpellProbeActive() then
             addon.Notify("Chatprobe: zuerst /rc spellprobe on"); return
@@ -103,5 +117,5 @@ function addon.HandleChatProbe(argument)
         addon.Notify("Chatprobe: EIN Test in "..channel.." beim naechsten lesbaren eigenen Zauber, 15s, nur ausserhalb Kampf.")
         return
     end
-    addon.Notify("Benutzung: /rc chatprobe status|off|send KANAL confirm|arm PARTY/RAID/INSTANCE_CHAT confirm")
+    addon.Notify("Benutzung: /rc chatprobe status|off|send KANAL confirm|arm PARTY/RAID/INSTANCE_CHAT/SAY(Dungeon) confirm")
 end
