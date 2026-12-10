@@ -294,4 +294,25 @@ breath.env.UnitClass=function() return "Mage","MAGE" end
 assert(breath.addon.ResolveDispatch(5697).status=="other_class")
 breath.command("off")
 assert(breath.forbidden==0)
+-- Catalog wave 1: representative ranks and class isolation.
+local coverage=newClient()
+local a=coverage.addon
+coverage.env.UnitClass=function() return "Paladin","PALADIN" end
+for _,case in ipairs({{26573,"CONSECRATION",1},{20924,"CONSECRATION",5},{10314,"EXORCISM",6},
+    {19750,"FLASH_OF_LIGHT",1},{19943,"FLASH_OF_LIGHT",6},{679,"HOLY_STRIKE",1},
+    {10333,"HOLY_STRIKE",8},{1311015,"TEMPLARS_BULWARK"},{20165,"LIGHT",1},
+    {1310911,"LIGHT_WATCH",1}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="PaladinRP" and r.key==case[2] and r.rank==case[3])
+end
+coverage.env.UnitClass=function() return "Hunter","HUNTER" end
+for _,case in ipairs({{1515,"TAME_BEAST"},{883,"CALL_PET"},{13544,"MEND_PET",7},
+    {2643,"MULTI_SHOT"},{1242634,"COUNTERATTACK",2},{1293527,"SUMMON_HAWK",4},
+    {1317257,"STRIDER_KICK",1},{1299332,"LACERATE",4},{19879,"TRACK_DRAGONKIN"}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="JaegerRP" and r.key==case[2] and r.rank==case[3])
+end
+assert(a.ResolveSpell(26573).status=="other_class")
+assert(a.ResolveSpell(17253).status=="unknown","pet Bite must not map to player action")
+assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

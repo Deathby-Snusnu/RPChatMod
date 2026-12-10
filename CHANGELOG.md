@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.13 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.14 (unveröffentlicht)
+
+Version `0.6.14` entspricht der TOC.
+
+- Katalogwelle 1: Paladin und Jäger mit 144 zusätzlichen dokumentierten IDs; 789 IDs insgesamt. Rang- und Klassenfilter-Regressionen. Kein OutputController und keine Änderung am Chatversand; PR #19 wurde ungemergt geschlossen.
+
+## Historischer Quellstand: 0.6.13 (unveröffentlicht)
 
 Version `0.6.13` entspricht der TOC.
 
