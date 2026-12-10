@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.14 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.15 (unveröffentlicht)
+
+Version `0.6.15` entspricht der TOC.
+
+- Katalogwelle 2: 85 zusätzliche IDs, 874 insgesamt; Magier 56 RP-Schlüssel / 191 IDs, Hexenmeister 50 RP-Schlüssel / 167 IDs. Verwandlung Schwein/Schildkröte als ranglose Varianten. Bestehende RP-Schlüssel in deDE/enUS/frFR. Offen: Amplify Curse (18288), Demon Skin (687/696), Summon Incubus (713) ohne eigene vorhandene RP-Schlüssel. Nicht belegte neuere Fähigkeiten bleiben offen. Dämonen-Aktions-IDs (z. B. Spell Lock, Firebolt) sind keine Spielerzauber. Keine Änderung an Chatversand, Makros oder Events.
+
+## Historischer Quellstand: 0.6.14 (unveröffentlicht)
 
 Version `0.6.14` entspricht der TOC.
 
