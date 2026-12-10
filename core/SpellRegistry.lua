@@ -10,13 +10,15 @@ local owners = {
     MAGE="MagierRP", WARRIOR="KriegerRP", PRIEST="PriesterRP",
 }
 local byID, familyCounts, idCounts = {}, {}, {}
-local function add(class,key,ids,ranked)
+local function add(class,key,ids,ranked,variants)
     familyCounts[class]=(familyCounts[class] or 0)+1
-    for i,id in ipairs(ids) do
+    local function register(id,rank)
         assert(not byID[id], "duplicate spell registry ID "..id)
-        byID[id]={class=class,key=key,addon=owners[class],rank=ranked and i or nil}
+        byID[id]={class=class,key=key,addon=owners[class],rank=rank}
         idCounts[class]=(idCounts[class] or 0)+1
     end
+    for i,id in ipairs(ids) do register(id,ranked and i or nil) end
+    for _,id in ipairs(variants or {}) do register(id,nil) end
 end
 -- https://questing.wiki/wow-forever/spells/mage/
 add("MAGE","AMPLIFY_MAGIC",{1008,8455,10169,10170},true)
@@ -56,7 +58,8 @@ add("MAGE","ICE_BLOCK",{11958})
 add("MAGE","ICE_LANCE",{1312002,400640,1240044,1240045,1240046,1240047},true)
 add("MAGE","MAGE_ARMOR",{6117,22782,22783},true)
 add("MAGE","MANA_SHIELD",{1463,8494,8495,10191,10192,10193},true)
-add("MAGE","POLYMORPH",{118,12824,12825,12826},true)
+-- Pig and turtle are variants, not ranks 5 and 6.
+add("MAGE","POLYMORPH",{118,12824,12825,12826},true,{28272,28271})
 add("MAGE","PORTAL_DARNASSUS",{11419})
 add("MAGE","PORTAL_IRONFORGE",{11416})
 add("MAGE","PORTAL_ORGRIMMAR",{11417})
@@ -227,6 +230,38 @@ add("WARLOCK","LIFE_FUNNEL",{755,3698,3699,3700,11693,11694,11695},true)
 add("WARLOCK","SUMMON_VOIDWALKER",{697})
 -- Live observation 2026-12-08; https://db.icy-veins.com/wow-forever/spells/5697
 add("WARLOCK","UNENDING_BREATH",{5697})
+-- Catalog coverage wave 2: player spells only, using existing trilingual RP keys.
+-- Bane of Agony is the single-target OMEN_AGONY, not the area CURSE_AGONY.
+-- Bane of Doom and Subjugate Demon retain their established RP keys.
+add("WARLOCK","OMEN_AGONY",{980,1014,6217,11711,11712,11713},true)
+add("WARLOCK","CURSE_DOOM",{603})
+add("WARLOCK","BANE_OF_HAVOC",{1225228})
+add("WARLOCK","BANISH",{710,18647},true)
+add("WARLOCK","CONFLAGRATE",{1293817,1293818,17962,18930,18931,18932},true)
+add("WARLOCK","CURSE_RECKLESSNESS",{704,7658,7659,11717},true)
+add("WARLOCK","CURSE_ELEMENTS",{440892,1311676,1311677,1311680},true)
+add("WARLOCK","CURSE_TONGUES",{1714,11719},true)
+add("WARLOCK","CURSE_WEAKNESS",{702,1108,6205,7646,11707,11708},true)
+add("WARLOCK","DEATH_COIL",{6789,17925,17926},true)
+add("WARLOCK","DEMON_ARMOR",{706,1086,11733,11734,11735},true)
+add("WARLOCK","DEMONIC_SACRIFICE",{18788})
+add("WARLOCK","DETECT_INVISIBILITY",{132,2970,11743},true)
+add("WARLOCK","HELLFIRE",{1949,11683,11684},true)
+add("WARLOCK","INCINERATE",{412758,1293812,1293813},true)
+add("WARLOCK","SUMMON_INFERNAL",{1122})
+add("WARLOCK","RAIN_OF_FIRE",{5740,6219,11677,11678},true)
+add("WARLOCK","RITUAL_DOOM",{18540})
+add("WARLOCK","RITUAL_SUMMONING",{698})
+add("WARLOCK","SEARING_PAIN",{5676,17919,17920,17921,17922,17923},true)
+add("WARLOCK","SHADOWBURN",{17877,18867,18868,18869,18870,18871},true)
+add("WARLOCK","SIPHON_LIFE",{18265,18879,18880,18881},true)
+add("WARLOCK","SOUL_FIRE",{6353,17924},true)
+add("WARLOCK","SOUL_LINK",{19028})
+add("WARLOCK","ENSLAVE_DEMON",{1098,11725,11726},true)
+add("WARLOCK","SUMMON_FELHUNTER",{691})
+add("WARLOCK","SUMMON_IMP",{688})
+add("WARLOCK","SUMMON_SUCCUBUS",{712})
+add("WARLOCK","WRACK",{1316697},true)
 -- https://questing.wiki/wow-forever/spells/warrior/
 add("WARRIOR","HEROIC_STRIKE",{78,284,285,1608,11564,11565,11566,11567,25286},true)
 add("WARRIOR","CHARGE",{100,6178,11578},true)
