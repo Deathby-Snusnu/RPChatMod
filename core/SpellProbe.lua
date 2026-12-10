@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: MPL-2.0
--- Opt-in, session-only observation. No casts, chat sends, hooks, timers,
--- target queries, protected-value conversion or automatic RP output.
+-- Opt-in, session-only observation. No casts, hooks, timers or target queries.
+-- Separately enabled output controllers may act only on readable own events.
 local _, addon = ...
 local event = "UNIT_SPELLCAST_SUCCEEDED"
 local active, frame = false, nil
@@ -22,15 +22,22 @@ local function observe(_, receivedEvent, unit, _, spellID)
     if not active or receivedEvent ~= event then return end
     -- Fail closed if the guard is missing. Never inspect a secret unit/ID.
     -- castGUID and all trailing event arguments are intentionally ignored.
-    if type(issecretvalue) ~= "function" then return end
+    if type(issecretvalue) ~= "function" then
+        if addon.CancelRPOutput then addon.CancelRPOutput() end
+        return
+    end
     if issecretvalue(unit) then
         if addon.DiscardRPOutputPending then addon.DiscardRPOutputPending() end
         protected = protected + 1
         return
     end
-    if type(unit) ~= "string" then invalid = invalid + 1; return end
+    if type(unit) ~= "string" then
+        if addon.DiscardRPOutputPending then addon.DiscardRPOutputPending() end
+        invalid = invalid + 1; return
+    end
     if unit ~= "player" then foreign = foreign + 1; return end
     if issecretvalue(spellID) then
+        if addon.DiscardRPOutputPending then addon.DiscardRPOutputPending() end
         protected = protected + 1
         return
     end

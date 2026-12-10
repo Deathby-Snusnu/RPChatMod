@@ -48,7 +48,9 @@ assert(#s.sends==1 and s.sends[1][1]=="Feuer!" and s.sends[1][2]=="SAY" and s.se
 s.t=106; cast(133); cmd("speak"); assert(#s.sends==1)
 s.t=111; cast(133); s.t=116; cmd("speak"); assert(#s.sends==1)
 cast(133); cast(999999); cmd("speak"); assert(#s.sends==1)
-cast(133); cast(secret); cmd("speak"); assert(#s.sends==1)
+cast(133); cast(secret); cmd("speak"); assert(#s.sends==1,"secret spell invalidates pending")
+cast(133); cast(133,secret); cmd("speak"); assert(#s.sends==1,"secret unit invalidates pending")
+cast(133); cast(0); cmd("speak"); assert(#s.sends==1,"invalid ID invalidates pending")
 cast(133); cmd("spellprobe clear"); cmd("speak"); assert(#s.sends==1)
 cmd("output manual"); mage.db.personalTexts.FIREBALL={"*winkt.*"}
 cast(133); cmd("speak"); assert(#s.sends==2 and s.sends[2][2]=="EMOTE")
