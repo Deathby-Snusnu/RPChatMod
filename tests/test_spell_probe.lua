@@ -385,6 +385,33 @@ for _,row in ipairs(a.GetSpellRegistryCounts()) do
     totalIDs=totalIDs+row.ids
     if row.class=="WARRIOR" then warriorCount=row end
 end
-assert(warriorCount.keys==41 and warriorCount.ids==116 and totalIDs==1061)
+assert(warriorCount.keys==41 and warriorCount.ids==116)
+assert(coverage.forbidden==0)
+-- Catalog wave 5: priest cast ranks, racial priest spells, and triggered effect exclusion.
+coverage.env.UnitClass=function() return "Priest","PRIEST" end
+for _,case in ipairs({{1277455,"CONFOUNDING_FLASH"},{1277640,"CONTINGENCY_PLAN",5},
+    {1277335,"CHASTISE",5},{1277378,"DIVINE_GRACE",7},{1277328,"DARK_SACRIFICE",5},
+    {402174,"PENANCE",1},{1316995,"PENANCE",4},{401859,"PRAYER_OF_MENDING",1},
+    {1240827,"PRAYER_OF_MENDING",3},{2061,"FLASH_HEAL",1},{10917,"FLASH_HEAL",7},
+    {25314,"GREATER_HEAL",5},{15261,"HOLY_FIRE",8},{27801,"HOLY_NOVA",6},
+    {6346,"FEAR_WARD"},{2651,"ELUNES_GRACE"},{19305,"STARSHARDS",7},
+    {19266,"TOUCH_OF_WEAKNESS",6},{27681,"PRAYER_OF_SPIRIT",1},
+    {724,"LIGHTWELL",1},{27870,"LIGHTWELL",2},{27871,"LIGHTWELL",3}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="PriesterRP" and r.key==case[2] and r.rank==case[3])
+end
+for _,id in ipairs({401937,1240770,1240771,1240772,1240773,1240774,7001,27874,1309957,6603}) do
+    assert(a.ResolveSpell(id).status=="unknown","unresolved key, triggered effect, passive or generic action")
+end
+assert(a.ResolveSpell(402927).status=="other_class")
+coverage.env.UnitClass=function() return "Warrior","WARRIOR" end
+assert(a.ResolveSpell(6346).status=="other_class")
+local priestCount
+totalIDs=0
+for _,row in ipairs(a.GetSpellRegistryCounts()) do
+    totalIDs=totalIDs+row.ids
+    if row.class=="PRIEST" then priestCount=row end
+end
+assert(priestCount.keys==55 and priestCount.ids==235 and totalIDs==1217)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
