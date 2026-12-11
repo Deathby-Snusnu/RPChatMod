@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.15 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.16 (unveröffentlicht)
+
+Version `0.6.16` entspricht der TOC.
+
+- Katalogwelle 3: 124 zusätzliche IDs; Druide 52 RP-Schlüssel / 197 IDs (vorher 17 / 73), Registry insgesamt 998 IDs. IDs aus Questing.wiki / Talents Forever (Build 1.60.1.70170, 2026-10-03, CC BY 4.0); Gegenprüfung des Zauberbuchs mit https://topbuilds.gg/wow-forever/druid/spellbook/ (Build 1.60.1.71346, 2026-12-09). Bär und Terrorbär nutzen BEAR ohne Rang. Bei LACERATE, FEROCIOUS_BITE und PRIMAL_BITE werden wegen abweichender Ranglisten keine numerischen Ränge behauptet. Neuere nicht belegte IDs sowie fehlende Textschlüssel (z. B. Cower, Ravage, Teleport: Moonglade, Berserk, Shifting Power, Track Humanoids) bleiben offen. Passive Fähigkeiten und generische Aktionen werden nicht ergänzt; historische RP-Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events.
+
+## Historischer Quellstand: 0.6.15 (unveröffentlicht)
 
 Version `0.6.15` entspricht der TOC.
 

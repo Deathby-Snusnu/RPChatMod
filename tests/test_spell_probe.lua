@@ -339,4 +339,28 @@ for _,row in ipairs(a.GetSpellRegistryCounts()) do counts[row.class]=row end
 assert(counts.MAGE.keys==56 and counts.MAGE.ids==191)
 assert(counts.WARLOCK.keys==50 and counts.WARLOCK.ids==167)
 assert(coverage.forbidden==0)
+-- Catalog wave 3: druid ranks, forms, and conservative mapping of changed rank lists.
+coverage.env.UnitClass=function() return "Druid","DRUID" end
+for _,case in ipairs({{5487,"BEAR"},{9634,"BEAR"},{768,"CAT"},{783,"TRAVEL"},
+    {339,"ROOTS",1},{9853,"ROOTS",6},{16689,"NATURES_GRASP",1},{17329,"NATURES_GRASP",6},
+    {8936,"REGROWTH",1},{9858,"REGROWTH",9},{20748,"REBIRTH",5},
+    {1238215,"WILD_GROWTH",3},{25298,"STARFIRE",7},{18562,"SWIFTMEND"},
+    {414644,"LACERATE"},{1235827,"LACERATE"},{22568,"FEROCIOUS_BITE"},{407995,"PRIMAL_BITE"}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="DruidenRP" and r.key==case[2] and r.rank==case[3])
+end
+for _,id in ipairs({20719,8998,6785,18960,417141,1322605,5225}) do
+    assert(a.ResolveSpell(id).status=="unknown","unmapped passive or missing RP key")
+end
+assert(a.ResolveSpell(688).status=="other_class")
+coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
+assert(a.ResolveSpell(5487).status=="other_class")
+local druidCount,totalIDs
+totalIDs=0
+for _,row in ipairs(a.GetSpellRegistryCounts()) do
+    totalIDs=totalIDs+row.ids
+    if row.class=="DRUID" then druidCount=row end
+end
+assert(druidCount.keys==52 and druidCount.ids==197 and totalIDs==998)
+assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

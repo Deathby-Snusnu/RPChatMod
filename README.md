@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.15` (Katalogwelle 2)
+## Aktueller Quellstand: Version `0.6.16` (Katalogwelle 3)
+
+124 zusätzliche IDs; Druide 52 RP-Schlüssel / 197 IDs (vorher 17 / 73), Registry insgesamt 998 IDs. IDs aus Questing.wiki / Talents Forever (Build 1.60.1.70170, 2026-10-03, CC BY 4.0); Gegenprüfung des Zauberbuchs mit https://topbuilds.gg/wow-forever/druid/spellbook/ (Build 1.60.1.71346, 2026-12-09). Bär und Terrorbär nutzen BEAR ohne Rang. Bei LACERATE, FEROCIOUS_BITE und PRIMAL_BITE werden wegen abweichender Ranglisten keine numerischen Ränge behauptet. Neuere nicht belegte IDs sowie fehlende Textschlüssel (z. B. Cower, Ravage, Teleport: Moonglade, Berserk, Shifting Power, Track Humanoids) bleiben offen. Passive Fähigkeiten und generische Aktionen werden nicht ergänzt; historische RP-Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events.
+
+### Vorherige Katalogwelle 2
 
 85 zusätzliche IDs, 874 insgesamt; Magier 56 RP-Schlüssel / 191 IDs, Hexenmeister 50 RP-Schlüssel / 167 IDs. Quelle: Questing.wiki / Talents Forever (2026-10-03, Build 1.60.1.70170, CC BY 4.0). Die Varianten Schwein und Schildkröte verwenden `POLYMORPH` ohne Rang. `OMEN_AGONY` ist der Einzelzielzauber; `CURSE_AGONY` bleibt separat. Offen: Amplify Curse (18288), Demon Skin (687/696), Summon Incubus (713) ohne eigene vorhandene RP-Schlüssel. Nicht belegte neuere Fähigkeiten bleiben offen. Dämonen-Aktions-IDs (z. B. Spell Lock, Firebolt) sind keine Spielerzauber. Keine Live-Vollständigkeitsbehauptung.
 
