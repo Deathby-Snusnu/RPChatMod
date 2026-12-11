@@ -361,6 +361,30 @@ for _,row in ipairs(a.GetSpellRegistryCounts()) do
     totalIDs=totalIDs+row.ids
     if row.class=="DRUID" then druidCount=row end
 end
-assert(druidCount.keys==52 and druidCount.ids==197 and totalIDs==998)
+assert(druidCount.keys==52 and druidCount.ids==197)
+assert(coverage.forbidden==0)
+-- Catalog wave 4: warrior active spells, stance isolation, changed Forever IDs.
+coverage.env.UnitClass=function() return "Warrior","WARRIOR" end
+for _,case in ipairs({{2457,"BATTLE_STANCE"},{71,"DEFENSIVE_STANCE"},{2458,"BERSERKER_STANCE"},
+    {6343,"THUNDER_CLAP",1},{11581,"THUNDER_CLAP",6},{5308,"EXECUTE",1},{20662,"EXECUTE",5},
+    {1240193,"SLAM",1},{1464,"SLAM",2},{11605,"SLAM",5},{1310222,"SPEARING_STRIKE"},
+    {402927,"VICTORY_RUSH"},{355,"TAUNT"},{871,"SHIELD_WALL"},{23894,"BLOODTHIRST",4},
+    {11597,"SUNDER_ARMOR",5},{12809,"CONCUSSION_BLOW"},{20560,"MOCKING_BLOW",5}}) do
+    local r=a.ResolveSpell(case[1])
+    assert(r.status=="mapped" and r.addon=="KriegerRP" and r.key==case[2] and r.rank==case[3])
+end
+for _,id in ipairs({1310185,1329555,1329554,6603,2764,20243}) do
+    assert(a.ResolveSpell(id).status=="unknown","passive, generic, triggered or unresolved spell")
+end
+assert(a.ResolveSpell(5487).status=="other_class")
+coverage.env.UnitClass=function() return "Druid","DRUID" end
+assert(a.ResolveSpell(402927).status=="other_class")
+local warriorCount,totalIDs
+totalIDs=0
+for _,row in ipairs(a.GetSpellRegistryCounts()) do
+    totalIDs=totalIDs+row.ids
+    if row.class=="WARRIOR" then warriorCount=row end
+end
+assert(warriorCount.keys==41 and warriorCount.ids==116 and totalIDs==1061)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
