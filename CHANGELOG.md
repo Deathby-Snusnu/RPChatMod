@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.16 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.17 (unveröffentlicht)
+
+Version `0.6.17` entspricht der TOC.
+
+- Katalogwelle 4: 63 zusätzliche IDs; Krieger 41 aktive RP-Schlüssel / 116 IDs (vorher 17 / 53), Registry insgesamt 1061 IDs. Alle 116 aktiven Einträge der älteren Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; neuere Zauberbuchübersicht https://topbuilds.gg/wow-forever/warrior/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Tactical Mastery (1310185) ist passiv und bleibt ohne Cast-Routing (https://db.icy-veins.com/wow-forever/spells/1310185). Reckless Swings (1329555) bleibt bis zu einem eigenen dreisprachigen RP-Textpool offen; 1329554 ist ein ausgelöster Effekt, kein Spielerzauber (https://db.icy-veins.com/wow-forever/spells/1329555). Devastate und allgemeine Aktionen werden nicht spekulativ registriert. Vorhandene Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events; keine Behauptung vollständiger Live-Abdeckung.
+
+## Historischer Quellstand: 0.6.16 (unveröffentlicht)
 
 Version `0.6.16` entspricht der TOC.
 
