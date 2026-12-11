@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.17` (Katalogwelle 4)
+## Aktueller Quellstand: Version `0.6.18` (Katalogwelle 5)
+
+156 zusätzliche IDs; Priester 55 aktive RP-Schlüssel / 235 IDs (vorher 17 / 79), Registry insgesamt 1217 IDs. 232 von 238 Einträgen der Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; die sechs Ränge von Binding Heal (401937, 1240770–1240774) benötigen einen eigenen dreisprachigen RP-Textpool. Drei Lichtbrunnen-Ränge (724, 27870, 27871) aus einem neueren Build ergänzt: https://db.icy-veins.com/wow-forever/spells/talent/priest/holy/. Lightwell Renew (z. B. 7001, 27874) bleibt als ausgelöster Effekt ohne Cast-Routing. Zauberbuchübersicht https://topbuilds.gg/wow-forever/priest/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Klassenabhängige Volkszauber bleiben PRIEST, allgemeine Volksfähigkeiten separat. Rangangaben beziehen sich auf die numerische Referenz, nicht auf live verifizierte Ränge. Passive und allgemeine Aktionen bleiben ausgeschlossen. Keine Änderungen an Chatversand, Makros oder Events.
+
+### Vorherige Katalogwelle 4
 
 63 zusätzliche IDs; Krieger 41 aktive RP-Schlüssel / 116 IDs (vorher 17 / 53), Registry insgesamt 1061 IDs. Alle 116 aktiven Einträge der älteren Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; neuere Zauberbuchübersicht https://topbuilds.gg/wow-forever/warrior/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Tactical Mastery (1310185) ist passiv und bleibt ohne Cast-Routing (https://db.icy-veins.com/wow-forever/spells/1310185). Reckless Swings (1329555) bleibt bis zu einem eigenen dreisprachigen RP-Textpool offen; 1329554 ist ein ausgelöster Effekt, kein Spielerzauber (https://db.icy-veins.com/wow-forever/spells/1329555). Devastate und allgemeine Aktionen werden nicht spekulativ registriert. Vorhandene Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events; keine Behauptung vollständiger Live-Abdeckung.
 
