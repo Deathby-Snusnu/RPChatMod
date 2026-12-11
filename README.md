@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.16` (Katalogwelle 3)
+## Aktueller Quellstand: Version `0.6.17` (Katalogwelle 4)
+
+63 zusätzliche IDs; Krieger 41 aktive RP-Schlüssel / 116 IDs (vorher 17 / 53), Registry insgesamt 1061 IDs. Alle 116 aktiven Einträge der älteren Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; neuere Zauberbuchübersicht https://topbuilds.gg/wow-forever/warrior/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Tactical Mastery (1310185) ist passiv und bleibt ohne Cast-Routing (https://db.icy-veins.com/wow-forever/spells/1310185). Reckless Swings (1329555) bleibt bis zu einem eigenen dreisprachigen RP-Textpool offen; 1329554 ist ein ausgelöster Effekt, kein Spielerzauber (https://db.icy-veins.com/wow-forever/spells/1329555). Devastate und allgemeine Aktionen werden nicht spekulativ registriert. Vorhandene Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events; keine Behauptung vollständiger Live-Abdeckung.
+
+### Vorherige Katalogwelle 3
 
 124 zusätzliche IDs; Druide 52 RP-Schlüssel / 197 IDs (vorher 17 / 73), Registry insgesamt 998 IDs. IDs aus Questing.wiki / Talents Forever (Build 1.60.1.70170, 2026-10-03, CC BY 4.0); Gegenprüfung des Zauberbuchs mit https://topbuilds.gg/wow-forever/druid/spellbook/ (Build 1.60.1.71346, 2026-12-09). Bär und Terrorbär nutzen BEAR ohne Rang. Bei LACERATE, FEROCIOUS_BITE und PRIMAL_BITE werden wegen abweichender Ranglisten keine numerischen Ränge behauptet. Neuere nicht belegte IDs sowie fehlende Textschlüssel (z. B. Cower, Ravage, Teleport: Moonglade, Berserk, Shifting Power, Track Humanoids) bleiben offen. Passive Fähigkeiten und generische Aktionen werden nicht ergänzt; historische RP-Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events.
 
