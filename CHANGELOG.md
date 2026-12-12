@@ -1,6 +1,12 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.18 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.19 (unveröffentlicht)
+
+Version `0.6.19` entspricht der TOC.
+
+- Katalogwelle 6: 278 zusätzliche IDs; Schurke 32 RP-Schlüssel / 98 IDs, Schamane 55 RP-Schlüssel / 180 IDs; Registry insgesamt 1495 IDs. Quellen: https://questing.wiki/wow-forever/spells/rogue/ und https://questing.wiki/wow-forever/spells/shaman/ (Build 1.60.1.70170, 2026-10-03, CC BY 4.0). Aktive Spielerzauber mit vorhandenen dreisprachigen RP-Schlüsseln; Rangangaben beziehen sich auf diese Beta-Referenz. Gifthandwerk, Schlossknacken, passive Fähigkeiten und nicht belegte neuere IDs bleiben manuell. Reincarnation (20608) bleibt passiv, TOTEMIC_CALL ohne separat belegte ID. Dispatcher erkennt beide Addons und deren Großbuchstaben-Rassenschlüssel inklusive Himmelsgeborene. Keine Änderung an Chatversand, Makros oder Events.
+
+## Historischer Quellstand: 0.6.18 (unveröffentlicht)
 
 Version `0.6.18` entspricht der TOC.
 

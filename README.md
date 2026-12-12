@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.6.18` (Katalogwelle 5)
+## Aktueller Quellstand: Version `0.6.19` (Katalogwelle 6)
+
+278 zusätzliche IDs; Schurke 32 RP-Schlüssel / 98 IDs, Schamane 55 RP-Schlüssel / 180 IDs; Registry insgesamt 1495 IDs. Quellen: https://questing.wiki/wow-forever/spells/rogue/ und https://questing.wiki/wow-forever/spells/shaman/ (Build 1.60.1.70170, 2026-10-03, CC BY 4.0). Aktive Spielerzauber mit vorhandenen dreisprachigen RP-Schlüsseln; Rangangaben beziehen sich auf diese Beta-Referenz. Gifthandwerk, Schlossknacken, passive Fähigkeiten und nicht belegte neuere IDs bleiben manuell. Reincarnation (20608) bleibt passiv, TOTEMIC_CALL ohne separat belegte ID. Dispatcher erkennt beide Addons und deren Großbuchstaben-Rassenschlüssel inklusive Himmelsgeborene. Keine Änderung an Chatversand, Makros oder Events.
+
+### Vorherige Katalogwelle 5
 
 156 zusätzliche IDs; Priester 55 aktive RP-Schlüssel / 235 IDs (vorher 17 / 79), Registry insgesamt 1217 IDs. 232 von 238 Einträgen der Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; die sechs Ränge von Binding Heal (401937, 1240770–1240774) benötigen einen eigenen dreisprachigen RP-Textpool. Drei Lichtbrunnen-Ränge (724, 27870, 27871) aus einem neueren Build ergänzt: https://db.icy-veins.com/wow-forever/spells/talent/priest/holy/. Lightwell Renew (z. B. 7001, 27874) bleibt als ausgelöster Effekt ohne Cast-Routing. Zauberbuchübersicht https://topbuilds.gg/wow-forever/priest/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Klassenabhängige Volkszauber bleiben PRIEST, allgemeine Volksfähigkeiten separat. Rangangaben beziehen sich auf die numerische Referenz, nicht auf live verifizierte Ränge. Passive und allgemeine Aktionen bleiben ausgeschlossen. Keine Änderungen an Chatversand, Makros oder Events.
 
@@ -106,7 +110,7 @@ Bis eigene Repositories `SchurkenRP` und `SchamanenRP` angelegt und mit Zauberer
 - Kein neues Event-Hooking, kein automatisches Zauber-RP, keine zusätzlichen `/me`-Duplikate und keine Wiederaktivierung des deaktivierten Buff-Listeners.
 - Der Test `tests/test_rogue_shaman_voices.py` sichert Schlüssel, Zielplatzhalter, drei Sprachen, Race/Class-Kombinationen und Ladeeintrag ab.
 
-**Fahrplan für eigenständige Klassen-AddOns:** Als Nächstes sollen `SchurkenRP` und `SchamanenRP` ihre eigenen Repositories und die aus anderen Klassen-AddOns bekannte Architektur erhalten. Diese beiden Repositories existieren derzeit noch nicht und wurden in diesem PR ausdrücklich nicht angelegt. Zauberkeys, Clientkompatibilität, RPTextStudio-Erkennung und sichere Eventbehandlung müssen vor einem Ingame-Release separat geprüft werden.
+**Fahrplan für eigenständige Klassen-AddOns:** Als Nächstes sollen `SchurkenRP` und `SchamanenRP` ihre eigenen Repositories und die aus anderen Klassen-AddOns bekannte Architektur erhalten. Historischer Hinweis: Beide Repositories wurden inzwischen als eigenständige Addons angelegt. Zauberkeys, Clientkompatibilität, RPTextStudio-Erkennung und sichere Eventbehandlung müssen vor einem Ingame-Release separat geprüft werden.
 
 
 ## 0.6.4: Alle 11 Völker und alle neun klassischen Klassen (zweite Textwelle)

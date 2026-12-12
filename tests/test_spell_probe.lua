@@ -412,6 +412,44 @@ for _,row in ipairs(a.GetSpellRegistryCounts()) do
     totalIDs=totalIDs+row.ids
     if row.class=="PRIEST" then priestCount=row end
 end
-assert(priestCount.keys==55 and priestCount.ids==235 and totalIDs==1217)
+assert(priestCount.keys==55 and priestCount.ids==235)
+assert(coverage.forbidden==0)
+-- Catalog wave 6: both new class owners and neutral preview.
+coverage.env.UnitClass=function() return "Rogue","ROGUE" end
+for _,case in ipairs({{1752,"SINISTER_STRIKE",1},{11294,"SINISTER_STRIKE",8},{1310707,"MUTILATE",1},{1241584,"MUTILATE",4},{1787,"STEALTH",4},{1310703,"VENOM"},{921,"PICK_POCKET"}}) do
+    local v=a.ResolveSpell(case[1])
+    assert(v.status=="mapped" and v.addon=="SchurkenRP" and v.key==case[2] and v.rank==case[3])
+end
+assert(a.ResolveDispatch(1752).status=="missing_addon")
+coverage.env.SchurkenRP={ready=false,db={}}
+assert(a.ResolveDispatch(1752).status=="not_ready")
+coverage.env.SchurkenRP.ready=true
+coverage.env.SchurkenRP.db={outputLanguage="deDE",racialTextChance=100}
+coverage.env.SchurkenRP.localeData={deDE={texts={STEALTH={gruppe={"Standard"}}},racial={DWARF={STEALTH={"Rogue racial"}}}}}
+coverage.env.UnitRace=function() return "Dwarf","Dwarf" end
+assert(a.PreviewSpell(1784).source=="racial")
+assert(a.PreviewSpell(1784).text=="Rogue racial")
+assert(a.ResolveSpell(403).status=="other_class")
+for _,id in ipairs({6510,3420,8681,2836,1860,1804}) do assert(a.ResolveSpell(id).status=="unknown") end
+coverage.env.UnitClass=function() return "Shaman","SHAMAN" end
+for _,case in ipairs({{403,"LIGHTNING_BOLT",1},{15208,"LIGHTNING_BOLT",10},{331,"HEALING_WAVE",1},{25357,"HEALING_WAVE",10},{437009,"TOTEMIC_PROJECTION"},{408345,"FIRE_NOVA",5},{66843,"CALL_OF_THE_ANCESTORS"},{408510,"WATER_SHIELD"}}) do
+    local v=a.ResolveSpell(case[1])
+    assert(v.status=="mapped" and v.addon=="SchamanenRP" and v.key==case[2] and v.rank==case[3])
+end
+assert(a.ResolveDispatch(403).status=="missing_addon")
+coverage.env.SchamanenRP={ready=true,db={outputLanguage="enUS",racialTextChance=100},
+    localeData={enUS={texts={LIGHTNING_BOLT={gruppe={"Standard"}}},racial={SKYBORNE={LIGHTNING_BOLT={"Skyborne racial"}}}}}}
+coverage.env.UnitRace=function() return "Skyborne","SkyborneWindshaper",96 end
+assert(a.PreviewSpell(403).source=="racial")
+assert(a.PreviewSpell(403).text=="Skyborne racial")
+coverage.env.UnitRace=function() return "Windshaper","Windshaper" end
+assert(a.PreviewSpell(403).text=="Skyborne racial")
+assert(a.ResolveSpell(1752).status=="other_class")
+assert(a.ResolveSpell(20608).status=="unknown")
+local wave6={}
+totalIDs=0
+for _,row in ipairs(a.GetSpellRegistryCounts()) do wave6[row.class]=row; totalIDs=totalIDs+row.ids end
+assert(wave6.ROGUE.keys==32 and wave6.ROGUE.ids==98)
+assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1495)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

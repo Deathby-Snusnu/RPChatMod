@@ -16,7 +16,7 @@ PROFILES = (
 class RaceClassWaveFourTests(unittest.TestCase):
     def test_toc_and_profiles(self):
         toc = (ROOT / "RPChatMod.toc").read_text(encoding="utf-8")
-        self.assertIn("## Version: 0.6.18", toc)
+        self.assertIn("## Version: 0.6.19", toc)
         for language in LANGUAGES:
             self.assertIn(f"locales\\{language}\\SocialVoices.lua", toc)
             source = (ROOT / "locales" / language / "SocialVoices.lua").read_text(
