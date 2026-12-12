@@ -8,6 +8,7 @@ local _, addon = ...
 local owners = {
     PALADIN="PaladinRP", HUNTER="JaegerRP", DRUID="DruidenRP", WARLOCK="HexerRP",
     MAGE="MagierRP", WARRIOR="KriegerRP", PRIEST="PriesterRP",
+    ROGUE="SchurkenRP", SHAMAN="SchamanenRP",
 }
 local byID, familyCounts, idCounts = {}, {}, {}
 local function add(class,key,ids,ranked,variants)
@@ -410,6 +411,98 @@ add("PRIEST","VAMPIRIC_EMBRACE",{15286})
 -- Lightwell was added in a later build. Do not map the triggered Lightwell Renew effects.
 -- https://db.icy-veins.com/wow-forever/spells/talent/priest/holy/
 add("PRIEST","LIGHTWELL",{724,27870,27871},true)
+-- Catalog wave 6: active casts from the dated beta spellbook references.
+-- https://questing.wiki/wow-forever/spells/rogue/
+-- Poison crafting, passive skills and unverified newer IDs remain manual.
+add("ROGUE","ADRENALINE_RUSH",{13750})
+add("ROGUE","AMBUSH",{8676,8724,8725,11267,11268,11269},true)
+add("ROGUE","BACKSTAB",{53,2589,2590,2591,8721,11279,11280,11281,25300},true)
+add("ROGUE","BLADE_FLURRY",{13877})
+add("ROGUE","BLIND",{2094})
+add("ROGUE","CHEAP_SHOT",{1833})
+add("ROGUE","COLD_BLOOD",{14177})
+add("ROGUE","DISARM_TRAP",{1842})
+add("ROGUE","DISTRACT",{1725})
+add("ROGUE","EVASION",{5277})
+add("ROGUE","EVISCERATE",{2098,6760,6761,6762,8623,8624,11299,11300,31016},true)
+add("ROGUE","EXPOSE_ARMOR",{8647,8649,8650,11197,11198},true)
+add("ROGUE","FEINT",{1966,6768,8637,11303,25302},true)
+add("ROGUE","GARROTE",{703,8631,8632,8633,11289,11290},true)
+add("ROGUE","GHOSTLY_STRIKE",{14278})
+add("ROGUE","GOUGE",{1776,1777,8629,11285,11286},true)
+add("ROGUE","HEMORRHAGE",{16511})
+add("ROGUE","KICK",{1766,1767,1768,1769},true)
+add("ROGUE","KIDNEY_SHOT",{408,8643},true)
+add("ROGUE","MUTILATE",{1310707,399956,1241582,1241584},true)
+add("ROGUE","PICK_POCKET",{921})
+add("ROGUE","PREMEDITATION",{14183})
+add("ROGUE","PREPARATION",{14185})
+add("ROGUE","RIPOSTE",{14251})
+add("ROGUE","RUPTURE",{1943,8639,8640,11273,11274,11275},true)
+add("ROGUE","SAP",{6770,2070,11297},true)
+add("ROGUE","SINISTER_STRIKE",{1752,1757,1758,1759,1760,8621,11293,11294},true)
+add("ROGUE","SLICE_AND_DICE",{5171,6774},true)
+add("ROGUE","SPRINT",{2983,8696,11305},true)
+add("ROGUE","STEALTH",{1784,1785,1786,1787},true)
+add("ROGUE","VANISH",{1856,1857},true)
+add("ROGUE","VENOM",{1310703})
+-- https://questing.wiki/wow-forever/spells/shaman/
+-- Reincarnation is passive; TOTEMIC_CALL has no independently verified ID.
+add("SHAMAN","ANCESTRAL_SPIRIT",{2008,20609,20610,20776,20777},true)
+add("SHAMAN","ASTRAL_RECALL",{556})
+add("SHAMAN","CALL_OF_THE_ANCESTORS",{66843})
+add("SHAMAN","CALL_OF_THE_ELEMENTS",{66842})
+add("SHAMAN","CALL_OF_THE_SPIRITS",{66844})
+add("SHAMAN","CHAIN_HEAL",{1064,10622,10623},true)
+add("SHAMAN","CHAIN_LIGHTNING",{421,930,2860,10605},true)
+add("SHAMAN","CURE_DISEASE",{2870})
+add("SHAMAN","CURE_POISON",{526})
+add("SHAMAN","DISEASE_CLEANSING_TOTEM",{8170})
+add("SHAMAN","EARTH_SHOCK",{8042,8044,8045,8046,10412,10413,10414},true)
+add("SHAMAN","EARTHBIND_TOTEM",{2484})
+add("SHAMAN","FAR_SIGHT",{6196})
+add("SHAMAN","FIRE_NOVA",{408341,408342,408343,408344,408345},true)
+add("SHAMAN","FIRE_RESISTANCE_TOTEM",{8184,10537,10538},true)
+add("SHAMAN","FLAME_SHOCK",{8050,8052,8053,10447,10448,29228},true)
+add("SHAMAN","FLAMETONGUE_TOTEM",{8227,8249,10526,16387},true)
+add("SHAMAN","FLAMETONGUE_WEAPON",{8024,8027,8030,16339,16341,16342},true)
+add("SHAMAN","FROST_RESISTANCE_TOTEM",{8181,10478,10479},true)
+add("SHAMAN","FROST_SHOCK",{8056,8058,10472,10473},true)
+add("SHAMAN","FROSTBRAND_WEAPON",{8033,8038,10456,16355,16356},true)
+add("SHAMAN","GHOST_WOLF",{2645})
+add("SHAMAN","GRACE_OF_AIR_TOTEM",{8835,10627,25359},true)
+add("SHAMAN","GROUNDING_TOTEM",{8177})
+add("SHAMAN","HEALING_STREAM_TOTEM",{5394,6375,6377,10462,10463},true)
+add("SHAMAN","HEALING_WAVE",{331,332,547,913,939,959,8005,10395,10396,25357},true)
+add("SHAMAN","LAVA_BURST",{408490,1238299,1238300},true)
+add("SHAMAN","LESSER_HEALING_WAVE",{8004,8008,8010,10466,10467,10468},true)
+add("SHAMAN","LIGHTNING_BOLT",{403,529,548,915,943,6041,10391,10392,15207,15208},true)
+add("SHAMAN","LIGHTNING_SHIELD",{324,325,905,945,8134,10431,10432},true)
+add("SHAMAN","MAGMA_TOTEM",{8190,10585,10586,10587},true)
+add("SHAMAN","MANA_SPRING_TOTEM",{5675,10495,10496,10497},true)
+add("SHAMAN","MANA_TIDE_TOTEM",{16190,17354,17359},true)
+add("SHAMAN","NATURE_RESISTANCE_TOTEM",{10595,10600,10601},true)
+add("SHAMAN","NATURES_SWIFTNESS",{16188})
+add("SHAMAN","POISON_CLEANSING_TOTEM",{8166})
+add("SHAMAN","PURGE",{370,8012},true)
+add("SHAMAN","RAGE_OF_THE_FARSEER",{425336})
+add("SHAMAN","RIPTIDE",{408521,1239242,1239243},true)
+add("SHAMAN","ROCKBITER_WEAPON",{8017,8018,8019,10399,16314,16315,16316},true)
+add("SHAMAN","SEARING_TOTEM",{3599,6363,6364,6365,10437,10438},true)
+add("SHAMAN","SENTRY_TOTEM",{6495})
+add("SHAMAN","STONECLAW_TOTEM",{5730,6390,6391,6392,10427,10428},true)
+add("SHAMAN","STONESKIN_TOTEM",{8071,8154,8155,10406,10407,10408},true)
+add("SHAMAN","STORMSTRIKE",{17364})
+add("SHAMAN","STRENGTH_OF_EARTH_TOTEM",{8075,8160,8161,10442,25361},true)
+add("SHAMAN","TOTEMIC_PROJECTION",{437009})
+add("SHAMAN","TOTEMIC_RECALL",{36936})
+add("SHAMAN","TREMOR_TOTEM",{8143})
+add("SHAMAN","WATER_BREATHING",{131})
+add("SHAMAN","WATER_SHIELD",{408510})
+add("SHAMAN","WATER_WALKING",{546})
+add("SHAMAN","WINDFURY_TOTEM",{8512,10613,10614},true)
+add("SHAMAN","WINDFURY_WEAPON",{8232,8235,10486,16362},true)
+add("SHAMAN","WINDWALL_TOTEM",{15107,15111,15112},true)
 -- Explicit profession categories, deliberately no class addon / RP key.
 -- https://www.wowhead.com/forever/spell=2580/find-minerals
 -- https://www.wowhead.com/forever/spell=7731/fishing
@@ -427,7 +520,7 @@ function addon.LookupSpellRegistry(id)
 end
 function addon.GetSpellRegistryCounts()
     local rows={}
-    for _,class in ipairs({"PALADIN","HUNTER","DRUID","WARLOCK","MAGE","WARRIOR","PRIEST","PROFESSION","RACIAL"}) do
+    for _,class in ipairs({"PALADIN","HUNTER","DRUID","WARLOCK","MAGE","WARRIOR","PRIEST","ROGUE","SHAMAN","PROFESSION","RACIAL"}) do
         rows[#rows+1]={class=class,keys=familyCounts[class] or 0,ids=idCounts[class] or 0}
     end
     return rows

@@ -5,6 +5,7 @@ local _, addon = ...
 local owners = {
     PALADIN="PaladinRP", HUNTER="JaegerRP", DRUID="DruidenRP", WARLOCK="HexerRP",
     MAGE="MagierRP", WARRIOR="KriegerRP", PRIEST="PriesterRP",
+    ROGUE="SchurkenRP", SHAMAN="SchamanenRP",
 }
 local function readable(v)
     return type(issecretvalue)=="function" and not issecretvalue(v)
@@ -92,6 +93,12 @@ local function playerRace(moduleName)
             if readable(id) and id==95 then race="SkyborneHighOrder"
             elseif readable(id) and id==96 then race="SkyborneWindshaper" end
         end
+    end
+    if moduleName=="SchurkenRP" or moduleName=="SchamanenRP" then
+        race=race:upper():gsub("[^A-Z_]", "")
+        if race=="HIGHELF" then race="HIGH_ELF" end
+        if race=="WINDSHAPER" then race="SKYBORNE" end
+        return race
     end
     if moduleName=="MagierRP" or moduleName=="KriegerRP" or moduleName=="PriesterRP" then
         race=race:upper()
