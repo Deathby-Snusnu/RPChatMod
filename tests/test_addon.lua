@@ -551,6 +551,65 @@ Test("175 Chefkoch-Emotes mit nativen sicheren Aliasnamen", function()
     Equal(#stateOff.animations, 0)
 end)
 
+
+Test("Soziale Welle 5: neue Dialoge, echte Zielnamen und manueller Dank", function()
+    local addon, env, state = LoadAddon({textChance=100, cooldown=0, nativeEmotes=true})
+    local races={"Dwarf","Gnome","Human","NightElf","Skyborne","Draenei","Orc","Troll","Tauren","Undead","BloodElf"}
+    local profiles={{"Dwarf","WARRIOR"},{"Dwarf","PRIEST"},{"Gnome","WARLOCK"},
+        {"Gnome","MAGE"},{"Dwarf","HUNTER"},{"Dwarf","PALADIN"},{"NightElf","DRUID"},
+        {"Troll","SHAMAN"},{"Undead","ROGUE"}}
+    local actions={"HELLO","FAREWELL","THANK","COMFORT","MOURN","SORRY","PRAISE","CONGRATS",
+        "FLIRT","INSULT","TEASE","CHEERS","DRINK","EAT","SIT","LISTEN","DANCE","LAUGH"}
+    local function safe(line, target)
+        assert(type(line)=="string" and #line>0 and #line<=255,line)
+        assert(not line:find("[%c|*]"),line)
+        local _, n=line:gsub("%%s","")
+        Equal(n,target and 1 or 0,line)
+        assert(not line:gsub("%%s",""):find("%%"),line)
+    end
+    env.math.random=function(a,b) if b==100 then return 1 end return b or a end
+    for _,lang in ipairs({"deDE","enUS","frFR"}) do
+        assert(addon.SetOutputLanguage(lang))
+        local d=addon.localeData[lang]
+        for _,key in ipairs(actions) do
+            local pool=assert(d.generalTexts[key],key)
+            safe(pool.ziel[#pool.ziel],true)
+            safe(pool.gruppe[#pool.gruppe],false)
+        end
+        for _,race in ipairs(races) do
+            for _,key in ipairs({"COMFORT","CHEERS"}) do
+                local pool=assert(d.raceTexts[race][key],race.."/"..key)
+                safe(pool.ziel[#pool.ziel],true)
+                safe(pool.gruppe[#pool.gruppe],false)
+            end
+        end
+        for _,profile in ipairs(profiles) do
+            state.race,state.class=profile[1],profile[2]
+            local p=d.raceClassTexts[state.race][state.class]
+            safe(p.HELLO.ziel[#p.HELLO.ziel],true)
+            safe(p.THANK.gruppe[#p.THANK.gruppe],false)
+            safe(p.FAREWELL.gruppe[#p.FAREWELL.gruppe],false)
+            state.targetExists=false
+            local line=addon.BuildText("THANK")
+            assert(line and not line:find("%s",1,true))
+            if state.class~="ROGUE" and state.class~="SHAMAN" then
+                Equal(line,p.THANK.gruppe[#p.THANK.gruppe],"specific thanks without target")
+            end
+            state.targetExists,state.targetName=true,"SOCIAL_TEST_TARGET"
+            Equal(addon.BuildText("HELLO"),p.HELLO.ziel[#p.HELLO.ziel]:gsub("%%s","SOCIAL_TEST_TARGET"))
+        end
+        state.race,state.class="Dwarf","WARRIOR"
+        state.targetExists=false
+        local sent,animations=#state.sent,#state.animations
+        Equal(addon.TryText("THANK"),true)
+        Equal(#state.sent,sent+1)
+        Equal(#state.animations,animations+1)
+        Equal(state.sent[#state.sent][2],"SAY")
+        Equal(#state.timers,0)
+        safe(state.sent[#state.sent][1],false)
+    end
+end)
+
 local failures = 0
 for _, test in ipairs(tests) do
     local success, testError = pcall(test[2])
