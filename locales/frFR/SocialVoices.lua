@@ -212,3 +212,90 @@ locale.raceClassTexts.BloodElf.MAGE = locale.raceClassTexts.BloodElf.MAGE or {}
 extend(locale.raceClassTexts.BloodElf.MAGE, "HELLO", { "Bienvenue, %s. Prenez garde aux lignes d'alignement arcanique." }, {})
 extend(locale.raceClassTexts.BloodElf.MAGE, "THANK", { "Une aide excellente, %s. Mes calculs le confirment." }, {})
 extend(locale.raceClassTexts.BloodElf.MAGE, "FAREWELL", {}, { "Le portail n'attend pas les bonnes manières. Je dois partir." })
+
+-- Wave 5: spoken social dialogue only; no new native actions or automatic chat.
+extend(locale.generalTexts, "HELLO", {"Bienvenue, %s. Qu'est-ce qui vous a conduit sur ce chemin ?"}, {"De nouveaux visages, de nouvelles histoires. Approchez !"})
+extend(locale.generalTexts, "FAREWELL", {"Que le prochain chemin nous réunisse, %s."}, {"J'emporte les histoires et vous laisse le feu allumé."})
+extend(locale.generalTexts, "THANK", {"Votre aide est arrivée au bon moment, %s. Merci."}, {"Voilà un beau geste. J'espère pouvoir vous rendre la pareille."})
+extend(locale.generalTexts, "COMFORT", {"%s, vous n'avez rien à expliquer maintenant. Je reste un moment."}, {"Même quand les mots manquent, nous pouvons nous tenir compagnie."})
+extend(locale.generalTexts, "MOURN", {"Nous nous souviendrons des belles histoires, %s."}, {"Un instant de silence pour ceux qui nous manquent aujourd'hui."})
+extend(locale.generalTexts, "SORRY", {"Je vous ai fait du tort, %s. Je vous présente mes excuses."}, {"Cela aurait dû se passer autrement. J'assume ma part de responsabilité."})
+extend(locale.generalTexts, "PRAISE", {"Vous avez accompli cela avec un soin remarquable, %s."}, {"Le travail bien fait mérite des éloges, même sans témoins."})
+extend(locale.generalTexts, "CONGRATS", {"Vous pouvez être fier de cette réussite, %s."}, {"Une nouvelle étape ! Profitons de cet instant."})
+extend(locale.generalTexts, "FLIRT", {"Votre compagnie m'est fort agréable, %s. Puis-je vous offrir une place ?"}, {"Certaines rencontres raccourcissent même les plus longues routes."})
+extend(locale.generalTexts, "INSULT", {"%s, votre excès de confiance semble avoir sa propre selle."}, {"Tant d'assurance sur si peu de fondement. Impressionnant."})
+extend(locale.generalTexts, "TEASE", {"%s, cette histoire devient plus héroïque à chaque récit."}, {"Je crois la moitié de l'histoire. Je déciderai plus tard laquelle."})
+extend(locale.generalTexts, "CHEERS", {"À votre santé, %s, et au retour de tous nos compagnons !"}, {"Aux belles histoires, aux portes ouvertes et à une place libre près du feu."})
+extend(locale.generalTexts, "DRINK", {"Une petite pause, %s ? La route peut attendre encore un instant."}, {"Une gorgée d'abord, puis le prochain sauvetage du monde."})
+extend(locale.generalTexts, "EAT", {"Partagez mes provisions, %s. J'en ai apporté assez."}, {"Le ventre vide, même les bons plans semblent suspects."})
+extend(locale.generalTexts, "SIT", {"Il reste une place ici, %s. Racontez-moi d'où vous venez."}, {"Mes bottes votent à l'unanimité pour une pause."})
+extend(locale.generalTexts, "LISTEN", {"Continuez, %s. Je vous écoute."}, {"Parfois il vaut mieux garder sa propre histoire pour plus tard."})
+extend(locale.generalTexts, "DANCE", {"M'accordez-vous cette danse, %s ? La musique est de notre côté aujourd'hui."}, {"Le monde peut attendre un instant. Le rythme est à nous."})
+extend(locale.generalTexts, "LAUGH", {"%s, je dois retenir cette plaisanterie pour la prochaine garde de nuit."}, {"C'était mieux que tous les récits héroïques entendus aujourd'hui."})
+extend(locale.raceTexts.Dwarf, "COMFORT", {"%s, même le roc le plus solide a parfois besoin d'un appui. Asseyez-vous près de moi."}, {"Les montagnes ne s'en vont pas. Nous avons le temps."})
+extend(locale.raceTexts.Dwarf, "CHEERS", {"À vous, %s ! Que vos histoires durent plus longtemps que vos dettes."}, {"Au sol ferme et à ceux qui le partagent avec nous !"})
+extend(locale.raceTexts.Gnome, "COMFORT", {"%s, il n'existe pas de manuel de réparation pour cela. Mais je peux écouter."}, {"Aujourd'hui rien n'a besoin d'être optimisé. Nous pouvons simplement rester ici."})
+extend(locale.raceTexts.Gnome, "CHEERS", {"À vous, %s ! Les mesures indiquent clairement une bonne compagnie."}, {"À la curiosité et au nombre étonnant de verres intacts !"})
+extend(locale.raceTexts.Human, "COMFORT", {"%s, même les murs les plus solides ont des portes. Vous êtes bienvenu parmi nous."}, {"Personne ne doit traverser la nuit seul."})
+extend(locale.raceTexts.Human, "CHEERS", {"À votre retour, %s. Quel plaisir de vous revoir."}, {"À ceux qui nous attendent et aux amis qui nous accompagnent !"})
+extend(locale.raceTexts.NightElf, "COMFORT", {"%s, que la nuit vous accorde un instant de paix."}, {"La forêt n'exige aucune réponse. Nous pouvons demeurer en silence."})
+extend(locale.raceTexts.NightElf, "CHEERS", {"À vous, %s. Puissions-nous nous retrouver sous bien d'autres lunes."}, {"Aux racines qui nous ancrent et aux étoiles qui nous guident."})
+extend(locale.raceTexts.Skyborne, "COMFORT", {"%s, même le vent s'apaise parfois. Reposez-vous."}, {"Aujourd'hui nul horizon ne nous presse."})
+extend(locale.raceTexts.Skyborne, "CHEERS", {"À vous, %s. Que la prochaine brise nous réunisse."}, {"Aux vastes cieux et aux visages familiers qui s'y retrouvent !"})
+extend(locale.raceTexts.Draenei, "COMFORT", {"%s, même au cours des longs voyages on peut s'arrêter un moment."}, {"L'espoir n'a pas besoin de briller vivement aujourd'hui. Une étincelle suffit."})
+extend(locale.raceTexts.Draenei, "CHEERS", {"À vous, %s. Votre compagnie est un don sur ce long chemin."}, {"Au foyer que nous pouvons nous offrir les uns aux autres."})
+extend(locale.raceTexts.Orc, "COMFORT", {"%s, partager un fardeau n'est pas une faiblesse. Je vous écoute."}, {"Le clan reste uni même quand personne ne trouve ses mots."})
+extend(locale.raceTexts.Orc, "CHEERS", {"À votre acte, %s, et à la parole que vous avez tenue !"}, {"Au clan et à ceux qui se tiennent à nos côtés !"})
+extend(locale.raceTexts.Troll, "COMFORT", {"%s, même les tambours font parfois une pause. Je reste ici."}, {"Les loas peuvent écouter aujourd'hui sans que nous racontions quoi que ce soit."})
+extend(locale.raceTexts.Troll, "CHEERS", {"À vous, %s ! Que les loas apprécient notre prochaine histoire."}, {"Aux histoires que les tambours n'ont pas encore entendues !"})
+extend(locale.raceTexts.Tauren, "COMFORT", {"%s, la terre vous porte même lorsque vos forces vous manquent."}, {"Nous pouvons nous reposer ici jusqu'à entendre de nouveau le vent."})
+extend(locale.raceTexts.Tauren, "CHEERS", {"À vous, %s. Que nos chemins nous ramènent toujours au cercle."}, {"À la Terre-Mère et à la paix de notre feu commun."})
+extend(locale.raceTexts.Undead, "COMFORT", {"%s, je ne peux promettre une poignée de main chaleureuse. De la compagnie, certainement."}, {"Parfois les mots justes sont enterrés depuis longtemps. Je reste quand même."})
+extend(locale.raceTexts.Undead, "CHEERS", {"À vous, %s. À autant de jours que possible au-dessus du sol."}, {"Aux vivants, aux morts-vivants et à ce plan de table étonnamment tolérant !"})
+extend(locale.raceTexts.BloodElf, "COMFORT", {"%s, nul besoin de garder votre maintien aujourd'hui. Reposez-vous ici."}, {"Même un souvenir brisé mérite une place digne."})
+extend(locale.raceTexts.BloodElf, "CHEERS", {"À vous, %s. Que cette heure devienne un beau souvenir."}, {"À l'art de reconnaître et de préserver la bonne compagnie."})
+locale.raceClassTexts.Dwarf = locale.raceClassTexts.Dwarf or {}
+locale.raceClassTexts.Dwarf.WARRIOR = locale.raceClassTexts.Dwarf.WARRIOR or {}
+extend(locale.raceClassTexts.Dwarf.WARRIOR, "HELLO", {"Quel plaisir de vous voir, %s. L'armure est réparée, la soif pas encore étanchée."}, {})
+extend(locale.raceClassTexts.Dwarf.WARRIOR, "THANK", {}, {"La prochaine tournée est pour moi. Une bonne aide vaut de l'or."})
+extend(locale.raceClassTexts.Dwarf.WARRIOR, "FAREWELL", {}, {"Je poursuis ma route. Laissez la porte ouverte et le feu allumé."})
+locale.raceClassTexts.Dwarf = locale.raceClassTexts.Dwarf or {}
+locale.raceClassTexts.Dwarf.PRIEST = locale.raceClassTexts.Dwarf.PRIEST or {}
+extend(locale.raceClassTexts.Dwarf.PRIEST, "HELLO", {"Accordez-vous un instant paisible, %s. Même une montagne a besoin de repos."}, {})
+extend(locale.raceClassTexts.Dwarf.PRIEST, "THANK", {}, {"Votre aide fait du bien. Que les ancêtres vous accordent une bonne route."})
+extend(locale.raceClassTexts.Dwarf.PRIEST, "FAREWELL", {}, {"Que vos chemins soient solides et vos cœurs légers."})
+locale.raceClassTexts.Gnome = locale.raceClassTexts.Gnome or {}
+locale.raceClassTexts.Gnome.WARLOCK = locale.raceClassTexts.Gnome.WARLOCK or {}
+extend(locale.raceClassTexts.Gnome.WARLOCK, "HELLO", {"Bienvenue, %s. Attention à ne pas trébucher sur le cercle d'invocation."}, {})
+extend(locale.raceClassTexts.Gnome.WARLOCK, "THANK", {}, {"Merci ! Le bilan des dégâts démoniaques paraît bien meilleur."})
+extend(locale.raceClassTexts.Gnome.WARLOCK, "FAREWELL", {}, {"Je dois partir. Le diablotin a déposé une plainte en trois exemplaires."})
+locale.raceClassTexts.Gnome = locale.raceClassTexts.Gnome or {}
+locale.raceClassTexts.Gnome.MAGE = locale.raceClassTexts.Gnome.MAGE or {}
+extend(locale.raceClassTexts.Gnome.MAGE, "HELLO", {"Quel plaisir de vous voir, %s. Toutes les dimensions présentes ont été vérifiées."}, {})
+extend(locale.raceClassTexts.Gnome.MAGE, "THANK", {}, {"Merci ! Je noterai votre aide comme facteur positif."})
+extend(locale.raceClassTexts.Gnome.MAGE, "FAREWELL", {}, {"Le portail est stable. Mon emploi du temps moins."})
+locale.raceClassTexts.Dwarf = locale.raceClassTexts.Dwarf or {}
+locale.raceClassTexts.Dwarf.HUNTER = locale.raceClassTexts.Dwarf.HUNTER or {}
+extend(locale.raceClassTexts.Dwarf.HUNTER, "HELLO", {"Venez près du feu, %s. Mon compagnon et moi apportons des histoires."}, {})
+extend(locale.raceClassTexts.Dwarf.HUNTER, "THANK", {}, {"Merci ! Nous n'oublions jamais ceux qui nous aident sur la piste."})
+extend(locale.raceClassTexts.Dwarf.HUNTER, "FAREWELL", {}, {"Nous repartons. Que vos bottes restent sèches."})
+locale.raceClassTexts.Dwarf = locale.raceClassTexts.Dwarf or {}
+locale.raceClassTexts.Dwarf.PALADIN = locale.raceClassTexts.Dwarf.PALADIN or {}
+extend(locale.raceClassTexts.Dwarf.PALADIN, "HELLO", {"Bienvenue, %s. La Lumière m'a montré la route, la soif a fait le reste."}, {})
+extend(locale.raceClassTexts.Dwarf.PALADIN, "THANK", {}, {"Une bénédiction pour la journée et merci pour votre bonté."})
+extend(locale.raceClassTexts.Dwarf.PALADIN, "FAREWELL", {}, {"Que la Lumière vous accompagne. Ma prochaine route mène d'abord à la taverne."})
+locale.raceClassTexts.NightElf = locale.raceClassTexts.NightElf or {}
+locale.raceClassTexts.NightElf.DRUID = locale.raceClassTexts.NightElf.DRUID or {}
+extend(locale.raceClassTexts.NightElf.DRUID, "HELLO", {"%s, sous les cimes il y a de la place pour votre histoire."}, {})
+extend(locale.raceClassTexts.NightElf.DRUID, "THANK", {}, {"Merci. Que votre bonté prenne racine ailleurs."})
+extend(locale.raceClassTexts.NightElf.DRUID, "FAREWELL", {}, {"Je vais là où la forêt connaît encore mes pas."})
+locale.raceClassTexts.Troll = locale.raceClassTexts.Troll or {}
+locale.raceClassTexts.Troll.SHAMAN = locale.raceClassTexts.Troll.SHAMAN or {}
+extend(locale.raceClassTexts.Troll.SHAMAN, "HELLO", {"Écoutez le vent, %s. Aujourd'hui il porte de bonnes nouvelles."}, {})
+extend(locale.raceClassTexts.Troll.SHAMAN, "THANK", {}, {"Merci ! Même les esprits entonnent un rythme amical pour une telle aide."})
+extend(locale.raceClassTexts.Troll.SHAMAN, "FAREWELL", {}, {"Je suis les esprits. Espérons qu'ils connaissent le chemin le plus court."})
+locale.raceClassTexts.Undead = locale.raceClassTexts.Undead or {}
+locale.raceClassTexts.Undead.ROGUE = locale.raceClassTexts.Undead.ROGUE or {}
+extend(locale.raceClassTexts.Undead.ROGUE, "HELLO", {"%s, si vous m'entendez arriver, je dois revoir ma technique."}, {})
+extend(locale.raceClassTexts.Undead.ROGUE, "THANK", {}, {"Merci. Un bon service vaut encore quelque chose après la mort."})
+extend(locale.raceClassTexts.Undead.ROGUE, "FAREWELL", {}, {"Je prends congé en silence. Espérons que mes articulations n'y voient pas d'objection."})
