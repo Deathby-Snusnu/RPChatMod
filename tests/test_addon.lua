@@ -352,6 +352,10 @@ end)
 Test("Zieltexte, Gruppentexte und Fallback bei unbrauchbarem Spezialpool", function()
     local addon, _, state = LoadAddon()
     state.race = "UNKNOWN"
+    addon.generalTexts.HELLO = {
+        ziel = { "Seid gegruesst, %s." },
+        gruppe = { "Seid gegruesst, miteinander." },
+    }
     state.targetExists, state.targetName = true, "A%name"
     Equal(addon.GetText("HELLO"), "Seid gegruesst, A%name.")
     state.targetExists = false
