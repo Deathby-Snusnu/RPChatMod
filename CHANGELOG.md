@@ -1,6 +1,11 @@
 # Changelog
 
-## Aktueller Quellstand: 0.6.19 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
+
+- 18 allgemeine soziale Aktionen und zwei Kulturaktionen (COMFORT, CHEERS) in elf vorhandenen Volksprofilen vertieft; neun Rasse/Klasse-Profile mit individuellen Begrüßungen, Abschieden und zielunabhängigen Dankeszeilen erweitert. 321 neue Originalzeilen in drei Sprachen.
+- Ausschließlich gesprochene Texte; keine Änderung an nativen Emotes, Aliasen, Cooldown, Chatversand, BuffThanks, Registry oder SavedVariables.
+
+## Historischer Quellstand: 0.6.19 (unveröffentlicht)
 
 Version `0.6.19` entspricht der TOC.
 
