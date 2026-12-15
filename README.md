@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.7.1`
+## Aktueller Quellstand: Version `0.7.2`
+
+Elf zusätzliche Zauber-IDs für die sechs in DruidenRP 0.5.1 gemergten Textfamilien: COWER (8998/9000/9892, Rang 1–3), RAVAGE (6785/6787/9866/9867, Rang 1–4), TELEPORT_MOONGLADE (18960), BERSERK (417141), SHIFTING_POWER (1322605), TRACK_HUMANOIDS (5225), die letzten vier ohne Rang. Druide 58 Familien / 208 IDs; Gesamtregister 1.509 eindeutige IDs (454 Klassenfamilien und vier Berufs-/Volksfamilien). Quellen: https://questing.wiki/wow-forever/spells/druid/ (numerische Zuordnung) und https://topbuilds.gg/wow-forever/druid/spellbook/ (Ranganzahl, Build 1.60.1.71346), geprüft 2026-12-15. Keine Lernstufen oder lokalisierten Zaubernamen behauptet. Soziales COWER und Jäger-Begleiter-Cower bleiben getrennt. Keine neuen Events, Chat-Automatik oder Änderungen der bestehenden Textauswahl. Makros bleiben primär. Live-Client-Abnahme offen; Gesamtintegration benötigt mindestens HexerRP 0.7.0 und DruidenRP 0.5.1 sowie aktualisierte exakte Registry-Verträge.
+
+## Historischer Quellstand: Version `0.7.1`
 
 Drei weitere belegte Spielerzauber-IDs für die in HexerRP 0.7.0 gemergten Textpools: DEMON_SKIN (687/696, Rang 1/2), AMPLIFY_CURSE (18288, ranglos). Hexenmeister 52 Familien / 170 IDs; Gesamtregister 1.498 eindeutige IDs (448 Klassenfamilien und vier Berufs-/Volksfamilien). Quelle: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170, 2026-10-03, CC BY 4.0), wie in Katalogwelle 2 dokumentiert. Keine Zuordnung von Dämonenaktionen oder Summon Incubus ohne eigenen Textpool. Makros bleiben primär; keine neuen Events oder automatischen Chat-Ausgaben. Live-Client-Abnahme offen. Gesamtintegration muss HexerRP mindestens 0.7.0 pinnen und die exakten Registry-Verträge in RPAddOns/RPTextStudio aktualisieren.
 

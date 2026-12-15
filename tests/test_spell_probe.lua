@@ -349,23 +349,33 @@ for _,case in ipairs({{5487,"BEAR"},{9634,"BEAR"},{768,"CAT"},{783,"TRAVEL"},
     {339,"ROOTS",1},{9853,"ROOTS",6},{16689,"NATURES_GRASP",1},{17329,"NATURES_GRASP",6},
     {8936,"REGROWTH",1},{9858,"REGROWTH",9},{20748,"REBIRTH",5},
     {1238215,"WILD_GROWTH",3},{25298,"STARFIRE",7},{18562,"SWIFTMEND"},
-    {414644,"LACERATE"},{1235827,"LACERATE"},{22568,"FEROCIOUS_BITE"},{407995,"PRIMAL_BITE"}}) do
+    {414644,"LACERATE"},{1235827,"LACERATE"},{22568,"FEROCIOUS_BITE"},{407995,"PRIMAL_BITE"},
+    {8998,"COWER",1},{9000,"COWER",2},{9892,"COWER",3},
+    {6785,"RAVAGE",1},{6787,"RAVAGE",2},{9866,"RAVAGE",3},{9867,"RAVAGE",4},
+    {18960,"TELEPORT_MOONGLADE"},{417141,"BERSERK"},{1322605,"SHIFTING_POWER"},{5225,"TRACK_HUMANOIDS"}}) do
     local r=a.ResolveSpell(case[1])
     assert(r.status=="mapped" and r.addon=="DruidenRP" and r.key==case[2] and r.rank==case[3])
 end
-for _,id in ipairs({20719,8998,6785,18960,417141,1322605,5225}) do
-    assert(a.ResolveSpell(id).status=="unknown","unmapped passive or missing RP key")
+for _,id in ipairs({20719,1742,1753,1756}) do
+    assert(a.ResolveSpell(id).status=="unknown","passive or hunter pet Cower must remain unmapped")
 end
 assert(a.ResolveSpell(688).status=="other_class")
 coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
 assert(a.ResolveSpell(5487).status=="other_class")
+for _,id in ipairs({8998,9000,9892,6785,6787,9866,9867,18960,417141,1322605,5225}) do
+    assert(a.ResolveSpell(id).status=="other_class","druid spell must not route to warlock")
+end
+coverage.env.UnitClass=function() return "Hunter","HUNTER" end
+assert(a.ResolveSpell(8998).status=="other_class","druid Cower must not route to hunter")
+assert(a.ResolveSpell(1742).status=="unknown","hunter pet Cower must remain unmapped")
+coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
 local druidCount,totalIDs
 totalIDs=0
 for _,row in ipairs(a.GetSpellRegistryCounts()) do
     totalIDs=totalIDs+row.ids
     if row.class=="DRUID" then druidCount=row end
 end
-assert(druidCount.keys==52 and druidCount.ids==197)
+assert(druidCount.keys==58 and druidCount.ids==208)
 assert(coverage.forbidden==0)
 -- Catalog wave 4: warrior active spells, stance isolation, changed Forever IDs.
 coverage.env.UnitClass=function() return "Warrior","WARRIOR" end
@@ -454,6 +464,6 @@ local wave6={}
 totalIDs=0
 for _,row in ipairs(a.GetSpellRegistryCounts()) do wave6[row.class]=row; totalIDs=totalIDs+row.ids end
 assert(wave6.ROGUE.keys==32 and wave6.ROGUE.ids==98)
-assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1498)
+assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1509)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
