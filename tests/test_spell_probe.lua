@@ -326,18 +326,22 @@ for _,case in ipairs({{980,"OMEN_AGONY",1},{11713,"OMEN_AGONY",6},
     {603,"CURSE_DOOM"},{1225228,"BANE_OF_HAVOC"},{18932,"CONFLAGRATE",6},
     {1311680,"CURSE_ELEMENTS",4},{688,"SUMMON_IMP"},{712,"SUMMON_SUCCUBUS"},
     {691,"SUMMON_FELHUNTER"},{1122,"SUMMON_INFERNAL"},{1316697,"WRACK",1},
-    {1098,"ENSLAVE_DEMON",1},{11726,"ENSLAVE_DEMON",3},{698,"RITUAL_SUMMONING"}}) do
+    {1098,"ENSLAVE_DEMON",1},{11726,"ENSLAVE_DEMON",3},{698,"RITUAL_SUMMONING"},
+    {687,"DEMON_SKIN",1},{696,"DEMON_SKIN",2},{18288,"AMPLIFY_CURSE"}}) do
     local r=a.ResolveSpell(case[1])
     assert(r.status=="mapped" and r.addon=="HexerRP" and r.key==case[2] and r.rank==case[3])
 end
-for _,id in ipairs({3110,19244,7812,6358,713,687,18288}) do
+for _,id in ipairs({3110,19244,7812,6358,713}) do
     assert(a.ResolveSpell(id).status=="unknown","pet or unresolved ID must remain unmapped")
 end
 assert(a.ResolveSpell(28272).status=="other_class")
+coverage.env.UnitClass=function() return "Mage","MAGE" end
+for _,id in ipairs({687,696,18288}) do assert(a.ResolveSpell(id).status=="other_class") end
+coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
 local counts={}
 for _,row in ipairs(a.GetSpellRegistryCounts()) do counts[row.class]=row end
 assert(counts.MAGE.keys==56 and counts.MAGE.ids==191)
-assert(counts.WARLOCK.keys==50 and counts.WARLOCK.ids==167)
+assert(counts.WARLOCK.keys==52 and counts.WARLOCK.ids==170)
 assert(coverage.forbidden==0)
 -- Catalog wave 3: druid ranks, forms, and conservative mapping of changed rank lists.
 coverage.env.UnitClass=function() return "Druid","DRUID" end
@@ -450,6 +454,6 @@ local wave6={}
 totalIDs=0
 for _,row in ipairs(a.GetSpellRegistryCounts()) do wave6[row.class]=row; totalIDs=totalIDs+row.ids end
 assert(wave6.ROGUE.keys==32 and wave6.ROGUE.ids==98)
-assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1495)
+assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1498)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")

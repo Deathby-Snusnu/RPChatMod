@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.7.0`
+## Aktueller Quellstand: Version `0.7.1`
+
+Drei weitere belegte Spielerzauber-IDs für die in HexerRP 0.7.0 gemergten Textpools: DEMON_SKIN (687/696, Rang 1/2), AMPLIFY_CURSE (18288, ranglos). Hexenmeister 52 Familien / 170 IDs; Gesamtregister 1.498 eindeutige IDs (448 Klassenfamilien und vier Berufs-/Volksfamilien). Quelle: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170, 2026-10-03, CC BY 4.0), wie in Katalogwelle 2 dokumentiert. Keine Zuordnung von Dämonenaktionen oder Summon Incubus ohne eigenen Textpool. Makros bleiben primär; keine neuen Events oder automatischen Chat-Ausgaben. Live-Client-Abnahme offen. Gesamtintegration muss HexerRP mindestens 0.7.0 pinnen und die exakten Registry-Verträge in RPAddOns/RPTextStudio aktualisieren.
+
+## Historischer Quellstand: Version `0.7.0`
 
 Soziale Inhaltswelle: 18 vorhandene allgemeine Aktionen, COMFORT und CHEERS für elf vorhandene Volksprofile sowie HELLO, THANK und FAREWELL für neun Rasse/Klasse-Profile in DE/EN/FR. 321 neue Originalzeilen; Dankesvarianten der neun Profile funktionieren auch ohne ausgewähltes Ziel. Neue Zwergen-Krieger-Stimme; keine fest codierten Charakternamen. Nur gesprochene Texte, keine zusätzlichen /me-Zeilen, neuen Emote-Schlüssel, automatischen Ausgaben oder neuen Spell-IDs. Native Emotes, persönliche Einstellungen, Registry (1495 IDs) und BuffThanks-Logik bleiben unverändert. Ingame-Abnahme offen.
 
