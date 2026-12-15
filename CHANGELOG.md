@@ -1,6 +1,11 @@
 # Changelog
 
-## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.1 (unveröffentlicht)
+
+- Drei weitere belegte Spielerzauber-IDs für die in HexerRP 0.7.0 gemergten Textpools: DEMON_SKIN (687/696, Rang 1/2), AMPLIFY_CURSE (18288, ranglos). Hexenmeister 52 Familien / 170 IDs; Gesamtregister 1.498 eindeutige IDs (448 Klassenfamilien und vier Berufs-/Volksfamilien). Quelle: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170, 2026-10-03, CC BY 4.0), wie in Katalogwelle 2 dokumentiert. Keine Zuordnung von Dämonenaktionen oder Summon Incubus ohne eigenen Textpool. Makros bleiben primär; keine neuen Events oder automatischen Chat-Ausgaben. Live-Client-Abnahme offen. Gesamtintegration muss HexerRP mindestens 0.7.0 pinnen und die exakten Registry-Verträge in RPAddOns/RPTextStudio aktualisieren.
+- Regressionen für Ränge, Klassentrennung, Ausschluss von Begleiter-IDs und exakte Katalogzahlen aktualisiert.
+
+## Historischer Quellstand: 0.7.0 (unveröffentlicht)
 
 - 18 allgemeine soziale Aktionen und zwei Kulturaktionen (COMFORT, CHEERS) in elf vorhandenen Volksprofilen vertieft; neun Rasse/Klasse-Profile mit individuellen Begrüßungen, Abschieden und zielunabhängigen Dankeszeilen erweitert. 321 neue Originalzeilen in drei Sprachen.
 - Ausschließlich gesprochene Texte; keine Änderung an nativen Emotes, Aliasen, Cooldown, Chatversand, BuffThanks, Registry oder SavedVariables.
