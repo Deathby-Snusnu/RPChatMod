@@ -29,18 +29,26 @@ add("MAGE","ARCANE_EXPLOSION",{1449,8437,8438,8439,10201,10202},true)
 add("MAGE","ARCANE_INTELLECT",{1459,1460,1461,10156,10157},true)
 add("MAGE","ARCANE_MISSILES",{5143,5144,5145,8416,8417,10211,10212,25345},true)
 add("MAGE","ARCANE_POWER",{12042})
+-- Forever: added in later client builds, ranked active talent.
+-- https://www.wowhead.com/forever/spell=1326079/arcane-wrath
+add("MAGE","ARCANE_WRATH",{1326079,1326080,1326081,1326082},true)
 add("MAGE","BLAST_WAVE",{11113,13018,13019,13020,13021},true)
 add("MAGE","BLINK",{1953})
 add("MAGE","BLIZZARD",{10,6141,8427,10185,10186,10187},true)
 add("MAGE","COLD_SNAP",{12472})
 add("MAGE","COMBUSTION",{11129})
+-- Trainer spell; not the internal scroll-processing spells (e.g. 1310030).
+-- https://db.icy-veins.com/wow-forever/spells/1296017
+add("MAGE","COMPREHEND_SCROLL",{1296017})
 add("MAGE","CONE_OF_COLD",{120,8492,10159,10160,10161},true)
 add("MAGE","CONJURE_FOOD",{587,597,990,6129,10144,10145,28612},true)
 add("MAGE","CONJURE_MANA_AGATE",{759})
 add("MAGE","CONJURE_MANA_CITRINE",{10053})
 add("MAGE","CONJURE_MANA_JADE",{3552})
 add("MAGE","CONJURE_MANA_RUBY",{10054})
-add("MAGE","CONJURE_WATER",{5504,5505,5506,6127,10138,10139,10140},true)
+-- Rank 8 exists in Forever client data; in-game acquisition unconfirmed.
+-- https://wow-forever.gg/db/spells/468766-conjure-water/
+add("MAGE","CONJURE_WATER",{5504,5505,5506,6127,10138,10139,10140,468766},true)
 add("MAGE","COUNTERSPELL",{2139})
 add("MAGE","DAMPEN_MAGIC",{604,8450,8451,10173,10174},true)
 add("MAGE","EVOCATION",{12051})
@@ -59,8 +67,13 @@ add("MAGE","ICE_BLOCK",{11958})
 add("MAGE","ICE_LANCE",{1312002,400640,1240044,1240045,1240046,1240047},true)
 add("MAGE","MAGE_ARMOR",{6117,22782,22783},true)
 add("MAGE","MANA_SHIELD",{1463,8494,8495,10191,10192,10193},true)
--- Pig and turtle are variants, not ranks 5 and 6.
-add("MAGE","POLYMORPH",{118,12824,12825,12826},true,{28272,28271})
+-- Animal variants have their own RP pools since MagierRP 0.2.1; no ranks.
+-- https://bindonforever.com/spell/28272 ; https://bindonforever.com/spell/28271
+-- https://db.icy-veins.com/wow-forever/spells/28270 (Cow acquisition unconfirmed)
+add("MAGE","POLYMORPH",{118,12824,12825,12826},true)
+add("MAGE","POLYMORPH_PIG",{28272})
+add("MAGE","POLYMORPH_TURTLE",{28271})
+add("MAGE","POLYMORPH_COW",{28270})
 add("MAGE","PORTAL_DARNASSUS",{11419})
 add("MAGE","PORTAL_IRONFORGE",{11416})
 add("MAGE","PORTAL_ORGRIMMAR",{11417})

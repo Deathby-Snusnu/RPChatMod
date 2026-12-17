@@ -317,9 +317,17 @@ assert(a.ResolveSpell(17253).status=="unknown","pet Bite must not map to player 
 assert(coverage.forbidden==0)
 -- Catalog wave 2: mage variants and warlock player routing, never pet actions.
 coverage.env.UnitClass=function() return "Mage","MAGE" end
-for _,case in ipairs({{118,1},{12826,4},{28272},{28271}}) do
+for _,case in ipairs({{118,"POLYMORPH",1},{12826,"POLYMORPH",4},
+    {28272,"POLYMORPH_PIG"},{28271,"POLYMORPH_TURTLE"},{28270,"POLYMORPH_COW"},
+    {1326079,"ARCANE_WRATH",1},{1326080,"ARCANE_WRATH",2},
+    {1326081,"ARCANE_WRATH",3},{1326082,"ARCANE_WRATH",4},
+    {1296017,"COMPREHEND_SCROLL"},{468766,"CONJURE_WATER",8}}) do
     local r=a.ResolveSpell(case[1])
-    assert(r.status=="mapped" and r.addon=="MagierRP" and r.key=="POLYMORPH" and r.rank==case[2])
+    assert(r.status=="mapped" and r.addon=="MagierRP" and r.key==case[2] and r.rank==case[3])
+end
+-- Removed spells, unclear learning paths, and internal item-processing IDs stay unmapped.
+for _,id in ipairs({1326053,1326054,1326055,14105,24530,1310030,2855,1263296}) do
+    assert(a.ResolveSpell(id).status=="unknown", "unverified mage action must remain unmapped: "..id)
 end
 coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
 for _,case in ipairs({{980,"OMEN_AGONY",1},{11713,"OMEN_AGONY",6},
@@ -340,7 +348,7 @@ for _,id in ipairs({687,696,18288}) do assert(a.ResolveSpell(id).status=="other_
 coverage.env.UnitClass=function() return "Warlock","WARLOCK" end
 local counts={}
 for _,row in ipairs(a.GetSpellRegistryCounts()) do counts[row.class]=row end
-assert(counts.MAGE.keys==56 and counts.MAGE.ids==191)
+assert(counts.MAGE.keys==61 and counts.MAGE.ids==198)
 assert(counts.WARLOCK.keys==52 and counts.WARLOCK.ids==170)
 assert(coverage.forbidden==0)
 -- Catalog wave 3: druid ranks, forms, and conservative mapping of changed rank lists.
@@ -464,6 +472,6 @@ local wave6={}
 totalIDs=0
 for _,row in ipairs(a.GetSpellRegistryCounts()) do wave6[row.class]=row; totalIDs=totalIDs+row.ids end
 assert(wave6.ROGUE.keys==32 and wave6.ROGUE.ids==98)
-assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1509)
+assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1516)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
