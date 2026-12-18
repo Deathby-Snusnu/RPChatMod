@@ -74,7 +74,40 @@ for _, v in ipairs({{"deDE","Geladen","RP inaktiv"},{"enUS","Loaded","RP inactiv
     local empty=load(v[1],nil,function() return "" end,legacy)
     assert(empty.Version()=="1.2.3")
 end
-if profile[3] then
+if name == "RPChatMod" then
+    for _, values in ipairs({
+        {"deDE", "enUS", "Hilfe", "Chance: 30% | Cooldown: 20s | Kanal: SAY | Ausgabe: "},
+        {"enUS", "frFR", "Help", "Chance: 30% | Cooldown: 20s | Channel: SAY | Output: "},
+        {"frFR", "deDE", "Aide", "Chance : 30% | Recharge : 20s | Canal : SAY | Sortie : "},
+    }) do
+        local c, messages, addon, env = load(values[1], "MAGE", modern, legacy)
+        addon.Notify = c.Notify
+        addon.ready = true
+        addon.db = {outputLanguage=values[2], textChance=30, cooldown=20,
+            chatChannel="SAY", nativeEmotes=true, buffThanksEnabled=false,
+            buffThanksChance=15}
+        addon.GetOutputLanguage = function() return addon.db.outputLanguage end
+        addon.GetRacialLanguageMode = function() return "auto" end
+        addon.GetRacialLanguageName = function() return "Common" end
+        addon.GetGroupLanguageMode = function() return "off" end
+        local f
+        if setfenv then f=assert(loadfile("core/Commands.lua")); setfenv(f,env)
+        else f=assert(loadfile("core/Commands.lua","t",env)) end
+        f(name,addon)
+        local prefix = "|cff" .. profile[2] .. name .. ":|r "
+        addon.HandleCommand("help")
+        assert(messages[1] == prefix .. values[3], messages[1])
+        assert(addon.db.outputLanguage == values[2], "Help changed RP language")
+        local firstStatus = #messages + 1
+        addon.HandleCommand("status")
+        assert(#messages == firstStatus + 4, "Missing status messages")
+        assert(messages[firstStatus] == prefix .. values[4] .. values[2], messages[firstStatus])
+        assert(addon.db.outputLanguage == values[2], "Status changed RP language")
+        for _, line in ipairs(messages) do
+            assert(line:find(prefix,1,true) == 1, line)
+        end
+    end
+elseif profile[3] then
     for _, values in ipairs({{"deDE","Sprache: ","Klassenfilter: "},
             {"enUS","Language: ","Class filter: "},{"frFR","Langue : ","Filtre de classe : "}}) do
         local c, messages, addon, env=load(values[1], "OTHER", modern, legacy)
