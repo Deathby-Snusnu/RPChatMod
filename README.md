@@ -1,6 +1,10 @@
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.7.3`
+## Aktueller Quellstand: Version `0.7.4`
+
+`RECKLESS_SWINGS` (1329555), aktives rangloses Furor-Talent mit dreisprachigen Textpools in KriegerRP 0.2.1, registriert. Der ausgelöste Effekt 1329554 und das passive Tactical Mastery (1310185) bleiben ausgeschlossen. Krieger: 42 Familien / 117 IDs; Gesamtregister: 1.517 IDs, 460 Klassenfamilien und vier Berufs-/Volksfamilien. Priester-Zuordnungen unverändert. Quelle: https://db.icy-veins.com/wow-forever/spells/1329555 (Datensatz, keine Live-Cast-Bestätigung). Keine Änderungen an Chat-Automatik, Events, SavedVariables oder bestehenden Makros; Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.7.3`
 
 Sieben zusätzliche belegte Zauber-IDs und fünf neue MAGE-RP-Familien: ARCANE_WRATH (1326079–1326082, Rang 1–4), COMPREHEND_SCROLL (1296017), POLYMORPH_COW (28270), CONJURE_WATER Rang 8 (468766). Bereits registrierte Varianten 28272 und 28271 werden jetzt getrennt als POLYMORPH_PIG bzw. POLYMORPH_TURTLE aufgelöst (ohne Rang; MagierRP 0.2.1 erforderlich). Schaf-Ränge unverändert. Magier 61 Familien / 198 IDs; Gesamtregister 1.516 IDs (459 Klassenfamilien und vier Berufs-/Volksfamilien). Erlernbarkeit von Kuh und Wasserrang 8 im Live-Client nicht verifiziert. FROST_BLAST (entfernt), DETECT_MAGIC (entfernt), FELFIRE (Lernweg unklar), PORTAL_DALARAN und interne Scroll-Verarbeitungszauber bleiben ohne Registry-Eintrag. Quellen: https://talentsforever.com/mage, https://talentsforever.com/hotfixes/2026-11-02, https://wow-forever.gg/db/spells/1326079-arcane-wrath/, https://db.icy-veins.com/wow-forever/spells/1296017, https://db.icy-veins.com/wow-forever/spells/28270, https://bindonforever.com/spell/28272, https://bindonforever.com/spell/28271, https://wow-forever.gg/db/spells/468766-conjure-water/ (geprüft 2026-12-17). Keine neue Chat-Automatik, keine Änderung an bestehenden Makros oder SavedVariables. Gesamtintegration benötigt MagierRP 0.2.1 und aktualisierte Registry-Verträge; Live-Abnahme offen.
 
