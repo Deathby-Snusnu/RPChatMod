@@ -347,8 +347,9 @@ add("WARRIOR","RECKLESSNESS",{1719})
 -- Catalog wave 4: player spell IDs and ranks from the class reference above.
 -- Cross-check: https://topbuilds.gg/wow-forever/warrior/spellbook/ (1.60.1.71346, 2026-12-09).
 -- Tactical Mastery (1310185) is passive; do not route it as a cast.
--- Reckless Swings (1329555) needs a dedicated trilingual RP pool; 1329554 is its triggered effect.
+-- Reckless Swings (1329555) has a dedicated trilingual pool in KriegerRP 0.2.1; 1329554 is its triggered effect.
 -- https://db.icy-veins.com/wow-forever/spells/1329555
+add("WARRIOR","RECKLESS_SWINGS",{1329555})
 add("WARRIOR","BERSERKER_STANCE",{2458})
 add("WARRIOR","BLOODRAGE",{2687})
 add("WARRIOR","BLOODTHIRST",{23881,23892,23893,23894},true)

@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = ["APPLAUD","SORRY","CHEER","WAIT","SHRUG","POINT","CHEERS","COMFORT","HUG","KNEEL"]
 EXPECTED = 20
-VERSION = "0.7.3"
+VERSION = "0.7.4"
 
 
 class RpActionCoverage(unittest.TestCase):
