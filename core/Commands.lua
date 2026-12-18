@@ -6,6 +6,7 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 local channelAliases = {
     say = "SAY",
@@ -113,48 +114,48 @@ local function ShowDynamicList(mode, kind)
 end
 
 local function ShowHelp()
-    print("|cffc79c6eRP Chat Mod|r")
+    addon.Notify(addon.Console.L("Hilfe", "Help", "Aide"))
     for _, emote in ipairs({
         "hello", "wave", "salute", "bow", "laugh",
         "dance", "sit", "sleep", "thank", "flirt",
     }) do
-        print("/rc " .. emote)
+        addon.Notify("/rc " .. emote)
     end
-    print("/rc chance 30")
-    print("/rc cooldown 20")
-    print("/rc help | list [racial|all] | status")
-    print("/rc channel say|yell|group|party|raid|instance|auto")
-    print("/rc language deDE|enUS|frFR")
-    print("/rc native on|off")
-    print("/rc buffthanks on|off|status|chance 0-100")
-    print("/rc <emote> = WoW-Emote + gesprochener RP-Satz (kein /me)")
-    print("/rc racelanguage auto|on|off")
-    print("/rc racelangdebug")
-    print("/rc grouplanguage on|off")
-    print("/rc languagestatus")
-    print("/rc langdebug")
-    print("/rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID] (nur Diagnose)")
-    print("/rc chatprobe status|off|send KANAL confirm|arm GRUPPENKANAL confirm (Test)")
+    addon.Notify("/rc chance 30")
+    addon.Notify("/rc cooldown 20")
+    addon.Notify("/rc help | list [racial|all] | status")
+    addon.Notify("/rc channel say|yell|group|party|raid|instance|auto")
+    addon.Notify("/rc language deDE|enUS|frFR")
+    addon.Notify("/rc native on|off")
+    addon.Notify("/rc buffthanks on|off|status|chance 0-100")
+    addon.Notify(L("/rc <emote> = WoW-Emote + gesprochener RP-Satz (kein /me)", "/rc <emote> = WoW emote + spoken RP line (no /me)", "/rc <emote> = emote WoW + phrase RP parlée (sans /me)"))
+    addon.Notify("/rc racelanguage auto|on|off")
+    addon.Notify("/rc racelangdebug")
+    addon.Notify("/rc grouplanguage on|off")
+    addon.Notify("/rc languagestatus")
+    addon.Notify("/rc langdebug")
+    addon.Notify("/rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]" .. L(" (nur Diagnose)", " (diagnostics only)", " (diagnostic uniquement)"))
+    addon.Notify(L("/rc chatprobe status|off|send KANAL confirm|arm GRUPPENKANAL confirm (Test)", "/rc chatprobe status|off|send CHANNEL confirm|arm GROUPCHANNEL confirm (test)", "/rc chatprobe status|off|send CANAL confirm|arm CANAL_GROUPE confirm (test)"))
 end
 
 local function SetChance(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 100) then
-        print("Benutzung: /rc chance 0-100")
+        addon.Notify("Benutzung: /rc chance 0-100")
         return
     end
     addon.SetSetting("textChance", value)
-    print(string.format("|cffc79c6eRP Chat Mod:|r Textchance: %d%%", value))
+    addon.Notify(string.format("Textchance: %d%%", value))
 end
 
 local function SetCooldown(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 3600) then
-        print("Benutzung: /rc cooldown <ganze Zahl 0-3600>")
+        addon.Notify("Benutzung: /rc cooldown <ganze Zahl 0-3600>")
         return
     end
     addon.SetSetting("cooldown", value)
-    print(string.format("|cffc79c6eRP Chat Mod:|r Cooldown: %d Sekunden", value))
+    addon.Notify(string.format("Cooldown: %d Sekunden", value))
 end
 
 local function SetChannel(argument)
@@ -164,12 +165,12 @@ local function SetChannel(argument)
     end
     local channel = channelAliases[string.lower(argument or "")]
     if not channel then
-        print("Benutzung: /rc channel say|yell|group|party|raid|instance|auto")
+        addon.Notify("Benutzung: /rc channel say|yell|group|party|raid|instance|auto")
         return
     end
     addon.SetSetting("chatChannel", channel)
-    print(string.format(
-        "|cffc79c6eRP Chat Mod:|r Chatkanal: %s",
+    addon.Notify(string.format(
+        "Chatkanal: %s",
         string.lower(argument)
     ))
 end
@@ -332,13 +333,13 @@ function addon.HandleCommand(message)
         return
     end
     if command == "status" and argument == "" then
-        addon.Notify(string.format("Chance: %g%% | Cooldown: %gs | Kanal: %s | Ausgabe: %s",
+        addon.Notify(string.format(L("Chance: %g%% | Cooldown: %gs | Kanal: %s | Ausgabe: %s", "Chance: %g%% | Cooldown: %gs | Channel: %s | Output: %s", "Chance : %g%% | Recharge : %gs | Canal : %s | Sortie : %s"),
             addon.db.textChance, addon.db.cooldown, addon.db.chatChannel, addon.GetOutputLanguage()))
         local raceMode = addon.GetRacialLanguageMode()
-        addon.Notify("Volkssprache (SAY/YELL): " .. raceMode .. " | " .. addon.GetRacialLanguageName(raceMode == "on"))
-        addon.Notify("Gruppensprache (SAY/YELL): " .. addon.GetGroupLanguageMode())
-        addon.Notify("Native WoW-Emotes: " .. (addon.db.nativeEmotes and "an" or "aus"))
-        addon.Notify("Buff-Dank: " .. (addon.db.buffThanksEnabled and "an" or "aus") .. " (" .. addon.db.buffThanksChance .. "%)")
+        addon.Notify(L("Volkssprache (SAY/YELL): ", "Racial language (SAY/YELL): ", "Langue raciale (SAY/YELL) : ") .. raceMode .. " | " .. addon.GetRacialLanguageName(raceMode == "on"))
+        addon.Notify(L("Gruppensprache (SAY/YELL): ", "Group language (SAY/YELL): ", "Langue de groupe (SAY/YELL) : ") .. addon.GetGroupLanguageMode())
+        addon.Notify(L("Native WoW-Emotes: ", "Native WoW emotes: ", "Emotes WoW natives : ") .. (addon.db.nativeEmotes and L("an","on","actif") or L("aus","off","inactif")))
+        addon.Notify(L("Buff-Dank: ", "Buff thanks: ", "Remerciements de buffs : ") .. (addon.db.buffThanksEnabled and L("an","on","actif") or L("aus","off","inactif")) .. " (" .. addon.db.buffThanksChance .. "%)")
         return
     end
     local handler = commandHandlers[command]

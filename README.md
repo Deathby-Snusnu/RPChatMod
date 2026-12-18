@@ -1,6 +1,10 @@
+## Aktueller Quellstand: 0.7.5 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
 # RP Chat Mod
 
-## Aktueller Quellstand: Version `0.7.4`
+## Historischer Quellstand: Version `0.7.4`
 
 `RECKLESS_SWINGS` (1329555), aktives rangloses Furor-Talent mit dreisprachigen Textpools in KriegerRP 0.2.1, registriert. Der ausgelöste Effekt 1329554 und das passive Tactical Mastery (1310185) bleiben ausgeschlossen. Krieger: 42 Familien / 117 IDs; Gesamtregister: 1.517 IDs, 460 Klassenfamilien und vier Berufs-/Volksfamilien. Priester-Zuordnungen unverändert. Quelle: https://db.icy-veins.com/wow-forever/spells/1329555 (Datensatz, keine Live-Cast-Bestätigung). Keine Änderungen an Chat-Automatik, Events, SavedVariables oder bestehenden Makros; Ingame-Abnahme offen.
 
