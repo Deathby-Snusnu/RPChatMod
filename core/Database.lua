@@ -32,8 +32,8 @@ function addon.GetPlayerRaceToken()
     return raceToken
 end
 
-function addon.Notify(message)
-    print("|cffc79c6eRP Chat Mod:|r " .. message)
+function addon.Notify(message, level)
+    addon.Console.Notify(message, level)
 end
 
 function addon.ValidNumber(value, maximum)
@@ -43,14 +43,14 @@ end
 
 function addon.InitializeDatabase()
     if RPChatMod_CharacterDB ~= nil and type(RPChatMod_CharacterDB) ~= "table" then
-        addon.Notify("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.")
+        addon.Notify("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
         RPChatMod_CharacterDB = nil
     end
     RPChatMod_CharacterDB = RPChatMod_CharacterDB or {}
     addon.db = RPChatMod_CharacterDB
     local db = addon.db
     if db.outputLanguage ~= nil and not addon.outputLanguages[db.outputLanguage] then
-        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.")
+        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "warning")
         db.outputLanguage = nil
     end
     db.outputLanguage = db.outputLanguage or addon.defaults.outputLanguage
@@ -58,7 +58,7 @@ function addon.InitializeDatabase()
     for _, key in ipairs({ "textChance", "cooldown" }) do
         local maximum = key == "textChance" and 100 or 3600
         if db[key] ~= nil and not addon.ValidNumber(db[key], maximum) then
-            addon.Notify("Ungültiger Wert für " .. key .. "; Standardwert wird geladen.")
+            addon.Notify("Ungültiger Wert für " .. key .. "; Standardwert wird geladen.", "warning")
             db[key] = nil
         end
         if db[key] == nil then
@@ -66,14 +66,14 @@ function addon.InitializeDatabase()
         end
     end
     if db.chatChannel ~= nil and not addon.channels[db.chatChannel] then
-        addon.Notify("Ungültiger Chatkanal; Standardkanal wird geladen.")
+        addon.Notify("Ungültiger Chatkanal; Standardkanal wird geladen.", "warning")
         db.chatChannel = nil
     end
     db.chatChannel = db.chatChannel or addon.defaults.chatChannel
 
     local validRacialLanguageModes = { auto = true, on = true, off = true }
     if db.racialLanguageMode ~= nil and not validRacialLanguageModes[db.racialLanguageMode] then
-        addon.Notify("Ungueltiger Volkssprachenmodus; auto wird verwendet.")
+        addon.Notify("Ungueltiger Volkssprachenmodus; auto wird verwendet.", "warning")
         db.racialLanguageMode = nil
     end
     db.racialLanguageMode = db.racialLanguageMode or addon.defaults.racialLanguageMode

@@ -66,7 +66,7 @@ function addon.DoEmote(emote)
         return false
     end
     if type(emote) ~= "string" or emote == "" then
-        print("|cffffd100RP Chat Mod:|r Kein Emote angegeben.")
+        addon.Notify("Kein Emote angegeben.", "warning")
         return false
     end
     emote = emote:upper()
@@ -81,7 +81,7 @@ function addon.DoEmote(emote)
     end
     local text = addon.BuildText(key)
     if not text then
-        print("|cffff0000RP Chat Mod:|r Kein Text für " .. emote .. " vorhanden.")
+        addon.Notify("Kein Text für " .. emote .. " vorhanden.", "error")
         return false
     end
     if not addon.SendText(text) then

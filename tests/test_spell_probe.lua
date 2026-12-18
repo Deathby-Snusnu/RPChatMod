@@ -51,6 +51,7 @@ local function newClient()
     local addon={ready=true,db={spellProbeEnabled=true},
         Notify=function(s) state.messages[#state.messages+1]=s end,
         DoEmote=forbidden,TryText=forbidden,SendText=forbidden}
+    loadModule("core/Console.lua",env,addon)
     loadModule("core/SpellRegistry.lua",env,addon)
     loadModule("core/SpellResolver.lua",env,addon)
     loadModule("core/RPDispatcher.lua",env,addon)

@@ -28,7 +28,7 @@ local function client()
             UnregisterEvent=function() end,SetScript=function(_,_,fn) s.callback=fn end}
     end
     local a={ready=true,db={},Notify=function(msg) s.notices[#s.notices+1]=msg end}
-    for _,p in ipairs({"ChatProbe","SpellProbe","Commands"}) do loadModule("core/"..p..".lua",e,a) end
+    for _,p in ipairs({"Console","ChatProbe","SpellProbe","Commands"}) do loadModule("core/"..p..".lua",e,a) end
     function s.cmd(cmd)
         s.notices={}
         a.HandleCommand(cmd)
