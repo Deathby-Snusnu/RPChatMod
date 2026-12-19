@@ -74,6 +74,31 @@ for _, v in ipairs({{"deDE","Geladen","RP inaktiv"},{"enUS","Loaded","RP inactiv
     local empty=load(v[1],nil,function() return "" end,legacy)
     assert(empty.Version()=="1.2.3")
 end
+-- Quiet login is opt-in, safe without the core or with an old core,
+-- and does not suppress active/unknown classes, utilities or diagnostics.
+for _, locale in ipairs({"deDE","enUS","frFR"}) do
+    for _, scenario in ipairs({
+        {core=false, saved=true}, {core=true, saved=false},
+        {core=true, saved="true"}, {core=true, saved=true, old=true},
+        {core=true, saved=true, quiet=true},
+    }) do
+        for _, class in ipairs({"OTHER", profile[3] or "MAGE", false}) do
+            local c, notes, _, env = load(locale,class or nil,modern,legacy)
+            if scenario.core then
+                env.RPChatMod = {defaults=scenario.old and {} or {quietLogin=false}}
+            end
+            env.RPChatMod_CharacterDB = {quietLogin=scenario.saved}
+            c.Login(); c.Login()
+            local hidden = scenario.quiet and profile[3] and class == "OTHER"
+            assert(#notes == (hidden and 0 or 1), "Incorrect quiet login visibility")
+            c.Notify("Warning", "warning"); c.Notify("Error", "error")
+            assert(#notes == (hidden and 2 or 3))
+            assert(notes[#notes-1]:find("FFD166Warning",1,true))
+            assert(notes[#notes]:find("FF6060Error",1,true))
+            assert(env.RPChatMod_CharacterDB.quietLogin == scenario.saved)
+        end
+    end
+end
 if name == "RPChatMod" then
     for _, values in ipairs({
         {"deDE", "enUS", "Hilfe", "Chance: 30% | Cooldown: 20s | Kanal: SAY | Ausgabe: "},
@@ -86,6 +111,13 @@ if name == "RPChatMod" then
         addon.db = {outputLanguage=values[2], textChance=30, cooldown=20,
             chatChannel="SAY", nativeEmotes=true, buffThanksEnabled=false,
             buffThanksChance=15}
+        -- Load the real setting setter and migration.
+        local dbFile
+        for _, path in ipairs({"config/Settings.lua", "core/Database.lua"}) do
+            if setfenv then dbFile=assert(loadfile(path)); setfenv(dbFile,env)
+            else dbFile=assert(loadfile(path,"t",env)) end
+            dbFile(name,addon)
+        end
         addon.GetOutputLanguage = function() return addon.db.outputLanguage end
         addon.GetRacialLanguageMode = function() return "auto" end
         addon.GetRacialLanguageName = function() return "Common" end
@@ -100,11 +132,26 @@ if name == "RPChatMod" then
         assert(addon.db.outputLanguage == values[2], "Help changed RP language")
         local firstStatus = #messages + 1
         addon.HandleCommand("status")
-        assert(#messages == firstStatus + 4, "Missing status messages")
+        assert(#messages == firstStatus + 5, "Missing status messages")
         assert(messages[firstStatus] == prefix .. values[4] .. values[2], messages[firstStatus])
         assert(addon.db.outputLanguage == values[2], "Status changed RP language")
+        addon.HandleCommand("quietlogin on")
+        assert(addon.db.quietLogin == true)
+        addon.HandleCommand("quietlogin bogus")
+        assert(addon.db.quietLogin == true)
+        addon.HandleCommand("quietlogin status")
+        assert(addon.db.quietLogin == true)
+        addon.HandleCommand("quietlogin off")
+        assert(addon.db.quietLogin == false)
         for _, line in ipairs(messages) do
             assert(line:find(prefix,1,true) == 1, line)
+        end
+        addon.outputLanguages={deDE=true,enUS=true,frFR=true}
+        addon.channels={SAY=true}
+        for _, saved in ipairs({true,false,"invalid"}) do
+            env.RPChatMod_CharacterDB={quietLogin=saved}
+            addon.InitializeDatabase()
+            assert(addon.db.quietLogin == (saved == true))
         end
     end
 elseif profile[3] then
