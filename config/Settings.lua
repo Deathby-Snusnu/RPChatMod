@@ -9,6 +9,8 @@ local _, addon = ...
 
 addon.defaults = {
     outputLanguage = "deDE",
+    -- Optional, affects only other classes at the next login/reload.
+    quietLogin = false,
 
     -- Volkssprache fuer SAY/YELL: auto, on oder off.
     -- auto nutzt die Sprache nur, wenn der Client sie als bekannt meldet.
