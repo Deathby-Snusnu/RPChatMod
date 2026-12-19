@@ -1,4 +1,8 @@
-## Aktueller Quellstand: 0.7.6 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.7 (unveröffentlicht)
+
+Sprachharmonisierung (RPAddOns #30): verbleibende lokale Emote-/Chat-Fehler, SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
+
+## Historischer Quellstand: 0.7.6 (unveröffentlicht)
 
 Quiet Login: optionaler, charakterbezogener Modus über RPChatMod; nur Login-Zeilen fremder Klassen werden unterdrückt. Ohne kompatibles RPChatMod, bei unbekannter Klasse oder deaktivierter Einstellung bleibt die Meldung sichtbar. Warnungen und Fehler bleiben immer sichtbar. Einstellung standardmäßig aus; /rc quietlogin on|off|status, wirksam beim nächsten Login oder /reload. Lokale Befehlsmeldungen in DE/EN/FR. Keine Änderungen an RP-Texten, Chatversand oder Makros. Live-Abnahme offen.
 

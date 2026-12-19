@@ -2,6 +2,7 @@
 -- Opt-in, session-only observation. No casts, chat sends, hooks, timers,
 -- target queries, protected-value conversion or automatic RP output.
 local _, addon = ...
+local L = addon.Console.L
 local event = "UNIT_SPELLCAST_SUCCEEDED"
 local active, frame = false, nil
 local accepted, protected, invalid, foreign = 0, 0, 0, 0
@@ -58,38 +59,38 @@ local function stop()
 end
 
 local function start()
-    if active then addon.Notify("Spellprobe: bereits aktiv."); return end
+    if active then addon.Notify(L("Spellprobe: bereits aktiv.", "Spellprobe: already active.", "Spellprobe : déjà actif.")); return end
     if type(issecretvalue) ~= "function" or type(CreateFrame) ~= "function" then
-        addon.Notify("Spellprobe: sichere Beobachtung nicht verfuegbar (API fehlt).")
+        addon.Notify(L("Spellprobe: sichere Beobachtung nicht verfügbar (API fehlt).", "Spellprobe: safe observation unavailable (missing API).", "Spellprobe : observation sûre indisponible (API absente)."))
         return
     end
     if not frame then frame = CreateFrame("Frame") end
     if type(frame.RegisterEvent) ~= "function" or type(frame.UnregisterEvent) ~= "function"
         or type(frame.SetScript) ~= "function" then
-        addon.Notify("Spellprobe: Event-API nicht verfuegbar.")
+        addon.Notify(L("Spellprobe: Event-API nicht verfügbar.", "Spellprobe: event API unavailable.", "Spellprobe : API d’événements indisponible."))
         return
     end
     -- pcall reports an ordinary registration error, not a bypass of restrictions.
     local ok, result = pcall(frame.RegisterEvent, frame, event)
     if not ok or result == false then
         stop()
-        addon.Notify("Spellprobe: Event-Registrierung abgelehnt.")
+        addon.Notify(L("Spellprobe: Event-Registrierung abgelehnt.", "Spellprobe: event registration rejected.", "Spellprobe : inscription à l’événement refusée."))
         return
     end
     clear()
     frame:SetScript("OnEvent", observe)
     active = true
-    addon.Notify("Spellprobe: an (nur diese Sitzung, kein RP-Chat).")
+    addon.Notify(L("Spellprobe: an (nur diese Sitzung, kein RP-Chat).", "Spellprobe: on (this session only, no RP chat).", "Spellprobe : actif (session actuelle uniquement, pas de chat RP)."))
 end
 
 local function status()
-    addon.Notify("Spellprobe: " .. (active and "an" or "aus") ..
-        " | Lesbar: " .. accepted .. " | Geschuetzt: " .. protected ..
-        " | Ungueltig: " .. invalid .. " | Andere Units: " .. foreign)
+    addon.Notify(L("Spellprobe: ", "Spellprobe: ", "Spellprobe : ") .. (active and L("an", "on", "actif") or L("aus", "off", "inactif")) ..
+        L(" | Lesbar: ", " | Readable: ", " | Lisible : ") .. accepted .. L(" | Geschützt: ", " | Protected: ", " | Protégé : ") .. protected ..
+        L(" | Ungültig: ", " | Invalid: ", " | Invalide : ") .. invalid .. L(" | Andere Units: ", " | Other units: ", " | Autres unités : ") .. foreign)
     local ids = {}
     for i, id in ipairs(recent) do ids[i] = tostring(id) end
-    addon.Notify("Letzte Zauber-IDs (max. 12): " ..
-        (#ids > 0 and table.concat(ids, ", ") or "keine"))
+    addon.Notify(L("Letzte Zauber-IDs (max. 12): ", "Recent spell IDs (max. 12): ", "Derniers ID de sorts (max. 12) : ") ..
+        (#ids > 0 and table.concat(ids, ", ") or L("keine", "none", "aucun")))
 end
 
 local function list(unknownOnly)
@@ -97,11 +98,11 @@ local function list(unknownOnly)
     for _,id in ipairs(order) do
         local line,kind=addon.DescribeSpell(id)
         if not unknownOnly or kind=="unknown" or kind=="other_class" then
-            addon.Notify(line.." | Anzahl: "..unique[id])
+            addon.Notify(line..L(" | Anzahl: ", " | Count: ", " | Nombre : ")..unique[id])
             shown=shown+1
         end
     end
-    addon.Notify("Spellprobe: "..shown.." verschiedene IDs angezeigt | Limit: 64 | Weitere Ereignisse: "..overflow)
+    addon.Notify(L("Spellprobe: ", "Spellprobe: ", "Spellprobe : ")..shown..L(" verschiedene IDs angezeigt | Limit: 64 | Weitere Ereignisse: ", " unique IDs shown | Limit: 64 | Further events: ", " ID distincts affichés | Limite : 64 | Autres événements : ")..overflow)
 end
 
 function addon.IsSpellProbeActive() return active end
@@ -111,26 +112,26 @@ function addon.HandleSpellProbe(argument)
     if cmd == "on" then start()
     elseif cmd == "off" then
         if active then stop() end
-        addon.Notify("Spellprobe: aus. Statistik bleibt bis clear oder Neustart lesbar.")
+        addon.Notify(L("Spellprobe: aus. Statistik bleibt bis clear oder Neustart lesbar.", "Spellprobe: off. Statistics remain until clear or restart.", "Spellprobe : inactif. Statistiques conservées jusqu’à clear ou redémarrage."))
     elseif cmd == "last" then
-        if #recent==0 then addon.Notify("Spellprobe: keine Zauber-ID beobachtet.")
+        if #recent==0 then addon.Notify(L("Spellprobe: keine Zauber-ID beobachtet.", "Spellprobe: no spell ID observed.", "Spellprobe : aucun ID de sort observé."))
         else addon.Notify(addon.DescribeSpell(recent[#recent])) end
     elseif cmd == "dispatch" or cmd == "preview"
         or cmd:match("^dispatch%s+%d+$") or cmd:match("^preview%s+%d+$") then
         local manualID=cmd:match("^%a+%s+(%d+)$")
         local id=manualID and tonumber(manualID) or recent[#recent]
-        if not id then addon.Notify("Spellprobe: keine Zauber-ID beobachtet.")
+        if not id then addon.Notify(L("Spellprobe: keine Zauber-ID beobachtet.", "Spellprobe: no spell ID observed.", "Spellprobe : aucun ID de sort observé."))
         else addon.DescribeDispatch(id,cmd:sub(1,7)=="preview",manualID~=nil) end
     elseif cmd == "list" then list(false)
     elseif cmd == "unknown" then list(true)
     elseif cmd == "registry" then
         for _,row in ipairs(addon.GetSpellRegistryCounts()) do
-            addon.Notify(row.class..": "..row.keys.." Schluessel / "..row.ids.." IDs")
+            addon.Notify(row.class..": "..row.keys..L(" Schlüssel / ", " keys / ", " clés / ")..row.ids.." IDs")
         end
     elseif cmd:match("^resolve%s+%d+$") then
         local id=tonumber(cmd:match("^resolve%s+(%d+)$"))
         addon.Notify(addon.DescribeSpell(id))
     elseif cmd == "clear" then clear(); status()
     elseif cmd == "" or cmd == "status" then status()
-    else addon.Notify("Benutzung: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]") end
+    else addon.Notify(L("Benutzung: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]", "Usage: /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]", "Utilisation : /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID]")) end
 end

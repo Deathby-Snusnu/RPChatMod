@@ -10,7 +10,7 @@ local function loadModule(path, env, addon)
     end
     chunk("RPChatMod",addon)
 end
-local function newClient()
+local function newClient(locale)
     local state={messages={},frames=0,register=0,unregister=0,forbidden=0}
     local secret=setmetatable({},{
         __tostring=function() error("secret tostring") end,
@@ -19,6 +19,7 @@ local function newClient()
     })
     local env=setmetatable({}, {__index=_G})
     env._G=env
+    env.GetLocale=function() return locale or "deDE" end
     env.issecretvalue=function(v) return rawequal(v,secret) end
     local function forbidden()
         state.forbidden=state.forbidden+1
@@ -109,14 +110,14 @@ assert(s.command("last"):find("Rang 1",1,true))
 assert(s.command("resolve 143"):find("MagierRP:FIREBALL",1,true))
 assert(s.command("resolve 143"):find("Rang 2",1,true))
 assert(s.command("resolve 635"):find("Andere/unklare Klasse: PALADIN",1,true))
-assert(s.command("resolve 7731"):find("Beruf/Aktivitaet: FISHING",1,true))
-assert(s.command("resolve 999"):find("Name nicht verfuegbar",1,true))
+assert(s.command("resolve 7731"):find("Beruf/Aktivität: FISHING",1,true))
+assert(s.command("resolve 999"):find("Name nicht verfügbar",1,true))
 assert(s.command("resolve 998"):find("Nicht zugeordnet",1,true))
 assert(s.command("registry"):find("PRIEST:",1,true))
 local out=s.command("status")
 assert(out:find("Lesbar: 1",1,true))
-assert(out:find("Geschuetzt: 2",1,true))
-assert(out:find("Ungueltig: 6",1,true))
+assert(out:find("Geschützt: 2",1,true))
+assert(out:find("Ungültig: 6",1,true))
 assert(out:find("Andere Units: 1",1,true))
 assert(out:find("max. 12): 133",1,true))
 for i=1,14 do s.cast("player",2000+i) end
@@ -156,7 +157,7 @@ history.cast("player",1460)
 history.cast("player",2580)
 history.cast("player",999)
 assert(history.command("list"):find("MagierRP:ARCANE_INTELLECT | Anzahl: 2",1,true))
-assert(history.command("list"):find("Beruf/Aktivitaet: FIND_MINERALS",1,true))
+assert(history.command("list"):find("Beruf/Aktivität: FIND_MINERALS",1,true))
 local unknown=history.command("unknown")
 assert(unknown:find("999",1,true) and not unknown:find("1460",1,true) and not unknown:find("2580",1,true))
 for i=1,70 do history.cast("player",900000+i) end
@@ -191,8 +192,8 @@ local listing=live.command("list")
 assert(listing:find("HexerRP:LIFE_TAP | Anzahl: 2",1,true))
 assert(listing:find("HexerRP:SUMMON_VOIDWALKER",1,true))
 assert(listing:find("Rang 1 | HexerRP:LIFE_FUNNEL",1,true))
-assert(listing:find("Beruf/Aktivitaet: FIND_HERBS",1,true))
-assert(listing:find("Volksfaehigkeit: ESCAPE_ARTIST",1,true))
+assert(listing:find("Beruf/Aktivität: FIND_HERBS",1,true))
+assert(listing:find("Volksfähigkeit: ESCAPE_ARTIST",1,true))
 assert(live.command("unknown"):find("0 verschiedene IDs",1,true))
 for rank,id in ipairs({755,3698,3699,3700,11693,11694,11695}) do
     local r=live.addon.ResolveSpell(id)
@@ -251,9 +252,9 @@ assert(d.command("preview"):find("Kein geeigneter zielneutraler Text",1,true))
 m.db.personalTexts.FIREBALL={"100%% warm!"}
 assert(d.command("preview"):find("100% warm!",1,true))
 d.cast("player",2383)
-assert(d.command("preview"):find("Berufsaktivitaet",1,true))
+assert(d.command("preview"):find("Berufsaktivität",1,true))
 d.cast("player",20589)
-assert(d.command("preview"):find("Volksfaehigkeit",1,true))
+assert(d.command("preview"):find("Volksfähigkeit",1,true))
 d.cast("player",635)
 assert(d.command("preview"):find("Andere/unklare Klasse",1,true))
 d.cast("player",999)
@@ -477,3 +478,18 @@ assert(wave6.ROGUE.keys==32 and wave6.ROGUE.ids==98)
 assert(wave6.SHAMAN.keys==55 and wave6.SHAMAN.ids==180 and totalIDs==1517)
 assert(coverage.forbidden==0)
 print("RPChatMod passive spell observation, resolver and dispatcher: all checks passed")
+
+
+-- Local diagnostics follow UI locale; registry tokens and IDs never do.
+for _, values in ipairs({
+    {"enUS","Readable: 0","no spell ID observed","Unmapped","Manual ID"},
+    {"frFR","Lisible : 0","aucun ID de sort observé","Non associé","ID manuel"},
+}) do
+    local loc=newClient(values[1])
+    assert(loc.command("status"):find(values[2],1,true))
+    assert(loc.command("last"):find(values[3],1,true))
+    local unknown=loc.command("resolve 99999999")
+    assert(unknown:find(values[4],1,true) and unknown:find("99999999",1,true),unknown)
+    assert(loc.command("dispatch 99999999"):find(values[5],1,true))
+    assert(loc.forbidden==0)
+end
