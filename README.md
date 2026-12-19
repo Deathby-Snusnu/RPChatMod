@@ -1,6 +1,6 @@
 ## Aktueller Quellstand: 0.7.7 (unveröffentlicht)
 
-Sprachharmonisierung (RPAddOns #30): verbleibende lokale Emote-/Chat-Fehler, SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
+Sprachharmonisierung (RPAddOns #30): weitere lokale Emote-/Chat-Fehler sowie SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Die lokalen Cooldown- und Chance-Meldungen bei Emotes bleiben vorerst auf Deutsch. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
 
 ## Historischer Quellstand: 0.7.6 (unveröffentlicht)
 
