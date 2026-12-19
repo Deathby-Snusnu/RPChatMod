@@ -7,6 +7,7 @@
 
 -- Animation und Ablauf eines RP-Emotes.
 local _, addon = ...
+local L = addon.Console.L
 
 local EMOTE_ALIASES = {
     APPLAUSE = "APPLAUD", BRAVO = "APPLAUD", CLAP = "APPLAUD",
@@ -62,11 +63,11 @@ end
 
 function addon.DoEmote(emote)
     if not addon.ready then
-        addon.Notify("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.")
+        addon.Notify(L("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.", "Not loaded yet. Wait for PLAYER_LOGIN.", "Pas encore chargé. Attendez PLAYER_LOGIN."))
         return false
     end
     if type(emote) ~= "string" or emote == "" then
-        addon.Notify("Kein Emote angegeben.", "warning")
+        addon.Notify(L("Kein Emote angegeben.", "No emote specified.", "Aucune emote indiquée."), "warning")
         return false
     end
     emote = emote:upper()
@@ -81,7 +82,7 @@ function addon.DoEmote(emote)
     end
     local text = addon.BuildText(key)
     if not text then
-        addon.Notify("Kein Text für " .. emote .. " vorhanden.", "error")
+        addon.Notify(L("Kein Text für ", "No text for ", "Aucun texte pour ") .. emote .. L(" vorhanden.", " available.", " disponible."), "error")
         return false
     end
     if not addon.SendText(text) then

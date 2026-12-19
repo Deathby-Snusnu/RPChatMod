@@ -54,7 +54,7 @@ function addon.InitializeDatabase()
         db.quietLogin = addon.defaults.quietLogin
     end
     if db.outputLanguage ~= nil and not addon.outputLanguages[db.outputLanguage] then
-        addon.Notify(L("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "Invalid output language; using German.", "Langue de sortie invalide ; utilisation de l’allemand."), "warning")
+        addon.Notify(L("Ungültige Ausgabesprache; Deutsch wird verwendet.", "Invalid output language; using German.", "Langue de sortie invalide ; utilisation de l’allemand."), "warning")
         db.outputLanguage = nil
     end
     db.outputLanguage = db.outputLanguage or addon.defaults.outputLanguage
@@ -77,7 +77,7 @@ function addon.InitializeDatabase()
 
     local validRacialLanguageModes = { auto = true, on = true, off = true }
     if db.racialLanguageMode ~= nil and not validRacialLanguageModes[db.racialLanguageMode] then
-        addon.Notify(L("Ungueltiger Volkssprachenmodus; auto wird verwendet.", "Invalid racial language mode; using auto.", "Mode de langue raciale invalide ; utilisation d’auto."), "warning")
+        addon.Notify(L("Ungültiger Volkssprachenmodus; auto wird verwendet.", "Invalid racial language mode; using auto.", "Mode de langue raciale invalide ; utilisation d’auto."), "warning")
         db.racialLanguageMode = nil
     end
     db.racialLanguageMode = db.racialLanguageMode or addon.defaults.racialLanguageMode

@@ -5,11 +5,12 @@ local function loadModule(path,env,addon)
     else chunk=assert(loadfile(path,"t",env)) end
     chunk("RPChatMod",addon)
 end
-local function client()
+local function client(locale)
     local s={now=100,sends={},notices={},party=false,raid=false,instance=false,
         combat=false,locked=false,count=2}
     local secret={}
     local e=setmetatable({},{__index=_G}); e._G=e
+    e.GetLocale=function() return locale or "deDE" end
     e.issecretvalue=function(v) return rawequal(v,secret) end
     e.GetTime=function() return s.now end
     e.IsInGroup=function(category) if category then return s.instance end return s.party end
@@ -49,7 +50,7 @@ s.cmd("chatprobe arm SAY confirm")
 s.cmd("chatprobe send SAY")
 s.cast("player",133)
 assert(#s.sends==0)
-assert(s.cmd("chatprobe send SAY confirm"):find("NICHT bestaetigt",1,true))
+assert(s.cmd("chatprobe send SAY confirm"):find("NICHT bestätigt",1,true))
 assert(#s.sends==1 and s.sends[1][2]=="SAY")
 s.now=106
 s.cmd("chatprobe send EMOTE confirm")
@@ -105,4 +106,16 @@ s.locked=false
 s.env.C_ChatInfo.InChatMessagingLockdown=nil
 s.cmd("chatprobe send SAY confirm")
 assert(#s.sends==5)
+for _, values in ipairs({
+    {"enUS","Last test: none","use /rc spellprobe on first","Chat lockdown","nothing sent"},
+    {"frFR","Dernier test : aucun","utilisez d’abord /rc spellprobe on","Chat verrouillé","aucun envoi"},
+}) do
+    local loc=client(values[1])
+    assert(loc.cmd("chatprobe status"):find(values[2],1,true))
+    assert(loc.cmd("chatprobe arm PARTY confirm"):find(values[3],1,true))
+    loc.locked=true
+    local blocked=loc.cmd("chatprobe send SAY confirm")
+    assert(blocked:find(values[4],1,true) and blocked:find(values[5],1,true),blocked)
+    assert(#loc.sends==0)
+end
 print("ChatProbe one-shot and channel guards passed")

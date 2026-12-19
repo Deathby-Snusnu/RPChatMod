@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MPL-2.0
 -- Read-only lookup. Never dispatch a class addon or infer a key from a name.
 local _, addon = ...
+local L = addon.Console.L
 local function readable(v)
     return type(issecretvalue)=="function" and not issecretvalue(v)
 end
@@ -58,12 +59,12 @@ function addon.ResolveSpell(id)
 end
 function addon.DescribeSpell(id)
     local r=addon.ResolveSpell(id)
-    if r.status=="invalid" then return "Ungueltige oder geschuetzte Zauber-ID." end
-    local line=tostring(r.id).." | "..(r.name or "Name nicht verfuegbar")
-    if r.rank then line=line.." | Rang "..r.rank end
+    if r.status=="invalid" then return L("Ungültige oder geschützte Zauber-ID.", "Invalid or protected spell ID.", "ID de sort invalide ou protégé.") end
+    local line=tostring(r.id).." | "..(r.name or L("Name nicht verfügbar", "Name unavailable", "Nom indisponible"))
+    if r.rank then line=line..L(" | Rang ", " | Rank ", " | Rang ")..r.rank end
     if r.status=="mapped" then return line.." | "..r.addon..":"..r.key, r.status end
-    if r.status=="profession" then return line.." | Beruf/Aktivitaet: "..r.activity, r.status end
-    if r.status=="racial" then return line.." | Volksfaehigkeit: "..r.activity, r.status end
-    if r.status=="other_class" then return line.." | Andere/unklare Klasse: "..r.class, r.status end
-    return line.." | Nicht zugeordnet",r.status
+    if r.status=="profession" then return line..L(" | Beruf/Aktivität: ", " | Profession/activity: ", " | Métier/activité : ")..r.activity, r.status end
+    if r.status=="racial" then return line..L(" | Volksfähigkeit: ", " | Racial ability: ", " | Technique raciale : ")..r.activity, r.status end
+    if r.status=="other_class" then return line..L(" | Andere/unklare Klasse: ", " | Other/uncertain class: ", " | Autre classe/classe incertaine : ")..r.class, r.status end
+    return line..L(" | Nicht zugeordnet", " | Unmapped", " | Non associé"),r.status
 end

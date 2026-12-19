@@ -95,12 +95,12 @@ local function ShowDynamicList(mode, kind)
             else Racial(data.racial, L("Rasse", "Race", "Race")) end
         end
     end
-    if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persoenlich", "Personal", "Personnel")) end
+    if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persönlich", "Personal", "Personnel")) end
     local keys = {}
     for key in pairs(found) do keys[#keys + 1] = key end
     table.sort(keys)
-    addon.Notify(L("Textschluessel (", "Text keys (", "Clés de texte (") .. (mode == "" and L("aktuell", "current", "actuel") or mode) .. "): " .. #keys)
-    if #keys == 0 then addon.Notify(L("Keine passenden Textschluessel gefunden.", "No matching text keys found.", "Aucune clé de texte correspondante.")) end
+    addon.Notify(L("Textschlüssel (", "Text keys (", "Clés de texte (") .. (mode == "" and L("aktuell", "current", "actuel") or mode) .. "): " .. #keys)
+    if #keys == 0 then addon.Notify(L("Keine passenden Textschlüssel gefunden.", "No matching text keys found.", "Aucune clé de texte correspondante.")) end
     for _, key in ipairs(keys) do
         if mode == "all" then
             local sources = {}
@@ -190,7 +190,7 @@ local function HandleLanguage(argument)
     local ok, reason = addon.SetOutputLanguage(language)
     if not ok then
         if reason == "not_loaded" then
-            addon.Notify(L("Sprachdateien fuer ", "Language files for ", "Fichiers de langue pour ") .. language .. L(" wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.", " were not loaded. Check addon files/TOC.", " non chargés. Vérifiez les fichiers/TOC."))
+            addon.Notify(L("Sprachdateien für ", "Language files for ", "Fichiers de langue pour ") .. language .. L(" wurden nicht geladen. Bitte AddOn-Dateien/TOC prüfen.", " were not loaded. Check addon files/TOC.", " non chargés. Vérifiez les fichiers/TOC."))
         else
             addon.Notify(L("Sprache konnte nicht aktiviert werden.", "Language could not be activated.", "Impossible d’activer la langue."))
         end
@@ -266,7 +266,7 @@ local function SetGroupLanguage(argument)
         addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc grouplanguage on|off")
         return
     end
-    addon.Notify(L("Gruppensprache fuer SAY/YELL: ", "Group language for SAY/YELL: ", "Langue de groupe pour SAY/YELL : ") .. addon.GetGroupLanguageMode())
+    addon.Notify(L("Gruppensprache für SAY/YELL: ", "Group language for SAY/YELL: ", "Langue de groupe pour SAY/YELL : ") .. addon.GetGroupLanguageMode())
 end
 
 local function ShowEffectiveLanguage()
@@ -286,11 +286,11 @@ local function SetBuffThanks(argument)
     -- This toggle must not promise automatic behavior or register forbidden events.
     if string.lower(argument or "") == "on" then
         addon.SetSetting("buffThanksEnabled", false)
-        addon.Notify(L("Automatischer Buff-Dank ist in diesem Client deaktiviert (geschuetztes Kampflog-Ereignis).", "Automatic buff thanks is disabled in this client (protected combat log event).", "Les remerciements automatiques sont désactivés dans ce client (événement de combat protégé)."))
+        addon.Notify(L("Automatischer Buff-Dank ist in diesem Client deaktiviert (geschütztes Kampflog-Ereignis).", "Automatic buff thanks is disabled in this client (protected combat log event).", "Les remerciements automatiques sont désactivés dans ce client (événement de combat protégé)."))
         return
     end
     if string.lower(argument or "") == "off" then addon.SetSetting("buffThanksEnabled", false) end
-    addon.Notify(L("Automatischer Buff-Dank: nicht verfuegbar. Manuelle RP-Emotes bleiben aktiv.", "Automatic buff thanks unavailable. Manual RP emotes remain enabled.", "Remerciements automatiques indisponibles. Les emotes RP manuelles restent actives."))
+    addon.Notify(L("Automatischer Buff-Dank: nicht verfügbar. Manuelle RP-Emotes bleiben aktiv.", "Automatic buff thanks unavailable. Manual RP emotes remain enabled.", "Remerciements automatiques indisponibles. Les emotes RP manuelles restent actives."))
 end
 
 local function QuietLoginStatus()

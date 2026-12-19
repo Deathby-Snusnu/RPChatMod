@@ -2,6 +2,7 @@
 -- Read-only dispatch and explicitly requested, target-neutral preview.
 -- No class action, target/pet API, cooldown, timer or chat transport is called.
 local _, addon = ...
+local L = addon.Console.L
 local owners = {
     PALADIN="PaladinRP", HUNTER="JaegerRP", DRUID="DruidenRP", WARLOCK="HexerRP",
     MAGE="MagierRP", WARRIOR="KriegerRP", PRIEST="PriesterRP",
@@ -179,17 +180,17 @@ function addon.PreviewSpell(id)
 end
 
 local labels={
-    invalid="Ungueltige oder geschuetzte Zauber-ID",
-    unknown="Nicht zugeordnet", other_class="Andere/unklare Klasse",
-    profession="Berufsaktivitaet (noch kein Routing)", racial="Volksfaehigkeit (noch kein Routing)",
-    invalid_route="Ungueltige Routing-Metadaten", missing_addon="Klassen-Addon nicht geladen",
-    not_ready="Klassen-Addon noch nicht bereit", ready="Klassen-Addon bereit",
-    no_neutral_text="Kein geeigneter zielneutraler Text",
+    invalid=L("Ungültige oder geschützte Zauber-ID", "Invalid or protected spell ID", "ID de sort invalide ou protégé"),
+    unknown=L("Nicht zugeordnet", "Unmapped", "Non associé"), other_class=L("Andere/unklare Klasse", "Other/uncertain class", "Autre classe/classe incertaine"),
+    profession=L("Berufsaktivität (noch kein Routing)", "Profession activity (no routing yet)", "Activité de métier (pas encore de routage)"), racial=L("Volksfähigkeit (noch kein Routing)", "Racial ability (no routing yet)", "Technique raciale (pas encore de routage)"),
+    invalid_route=L("Ungültige Routing-Metadaten", "Invalid routing metadata", "Métadonnées de routage invalides"), missing_addon=L("Klassen-Addon nicht geladen", "Class addon not loaded", "Extension de classe non chargée"),
+    not_ready=L("Klassen-Addon noch nicht bereit", "Class addon not ready yet", "Extension de classe pas encore prête"), ready=L("Klassen-Addon bereit", "Class addon ready", "Extension de classe prête"),
+    no_neutral_text=L("Kein geeigneter zielneutraler Text", "No suitable target-neutral text", "Aucun texte adapté sans cible"),
 }
 function addon.DescribeDispatch(id,preview,manual)
     local result=preview and addon.PreviewSpell(id) or addon.ResolveDispatch(id)
-    local label=(manual and "Manuelle ID" or "Letzte lesbare ID")
-    local line="RPDispatcher (nur lokal, "..label.."): "..tostring(result.id or "-")
+    local label=(manual and L("Manuelle ID", "Manual ID", "ID manuel") or L("Letzte lesbare ID", "Last readable ID", "Dernier ID lisible"))
+    local line=L("RPDispatcher (nur lokal, ", "RPDispatcher (local only, ", "RPDispatcher (local uniquement, ")..label.."): "..tostring(result.id or "-")
     if result.addon and result.key then line=line.." | "..result.addon..":"..result.key end
     if result.activity then line=line.." | "..result.activity end
     if result.status~="preview" then
@@ -197,5 +198,5 @@ function addon.DescribeDispatch(id,preview,manual)
         return
     end
     addon.Notify(line.." | "..result.source..(result.language and " / "..result.language or ""))
-    addon.Notify("Vorschau ["..result.kind.."]: "..result.text)
+    addon.Notify(L("Vorschau [", "Preview [", "Aperçu [")..result.kind.."]: "..result.text)
 end
