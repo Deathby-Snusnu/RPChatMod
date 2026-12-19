@@ -24,7 +24,7 @@ local channelAliases = {
 -- "list all": all races/classes, with source labels.
 local function ShowDynamicList(mode, kind)
     if mode ~= "" and mode ~= "racial" and mode ~= "all" then
-        addon.Notify("Benutzung: /" .. kind .. " list [racial|all]")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/" .. kind .. " list [racial|all]")
         return
     end
     local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
@@ -62,12 +62,12 @@ local function ShowDynamicList(mode, kind)
         if mode == "all" then
             for raceKey, classes in pairs(pool) do
                 for classKey, values in pairs(classes) do
-                    Flat(values, "Rasse+Klasse:" .. raceKey .. "/" .. classKey)
+                    Flat(values, L("Rasse+Klasse:", "Race+Class:", "Race+Classe :") .. raceKey .. "/" .. classKey)
                 end
             end
         else
             local classes = pool[race]
-            if type(classes) == "table" then Flat(classes[class], "Rasse+Klasse:" .. tostring(race) .. "/" .. tostring(class)) end
+            if type(classes) == "table" then Flat(classes[class], L("Rasse+Klasse:", "Race+Class:", "Race+Classe :") .. tostring(race) .. "/" .. tostring(class)) end
         end
     end
     local lang = addon.GetOutputLanguage and addon.GetOutputLanguage() or "deDE"
@@ -83,24 +83,24 @@ local function ShowDynamicList(mode, kind)
                         end
                     end
                 elseif kind == "rc" then
-                    Flat(data.generalTexts, "Allgemein")
-                    Class(data.classTexts, "Klasse")
+                    Flat(data.generalTexts, L("Allgemein", "General", "Général"))
+                    Class(data.classTexts, L("Klasse", "Class", "Classe"))
                     RaceClass(data.raceClassTexts)
                 else
-                    Flat(data.texts, "Allgemein")
+                    Flat(data.texts, L("Allgemein", "General", "Général"))
                 end
             end
-            if kind == "prp" then Racial(data.Racial, "Rasse")
-            elseif kind == "rc" then Racial(data.raceTexts, "Rasse")
-            else Racial(data.racial, "Rasse") end
+            if kind == "prp" then Racial(data.Racial, L("Rasse", "Race", "Race"))
+            elseif kind == "rc" then Racial(data.raceTexts, L("Rasse", "Race", "Race"))
+            else Racial(data.racial, L("Rasse", "Race", "Race")) end
         end
     end
-    if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, "Persoenlich") end
+    if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persoenlich", "Personal", "Personnel")) end
     local keys = {}
     for key in pairs(found) do keys[#keys + 1] = key end
     table.sort(keys)
-    addon.Notify("Textschluessel (" .. (mode == "" and "aktuell" or mode) .. "): " .. #keys)
-    if #keys == 0 then addon.Notify("Keine passenden Textschluessel gefunden.") end
+    addon.Notify(L("Textschluessel (", "Text keys (", "Clés de texte (") .. (mode == "" and L("aktuell", "current", "actuel") or mode) .. "): " .. #keys)
+    if #keys == 0 then addon.Notify(L("Keine passenden Textschluessel gefunden.", "No matching text keys found.", "Aucune clé de texte correspondante.")) end
     for _, key in ipairs(keys) do
         if mode == "all" then
             local sources = {}
@@ -127,6 +127,7 @@ local function ShowHelp()
     addon.Notify("/rc channel say|yell|group|party|raid|instance|auto")
     addon.Notify("/rc language deDE|enUS|frFR")
     addon.Notify("/rc native on|off")
+    addon.Notify("/rc quietlogin on|off|status")
     addon.Notify("/rc buffthanks on|off|status|chance 0-100")
     addon.Notify(L("/rc <emote> = WoW-Emote + gesprochener RP-Satz (kein /me)", "/rc <emote> = WoW emote + spoken RP line (no /me)", "/rc <emote> = emote WoW + phrase RP parlée (sans /me)"))
     addon.Notify("/rc racelanguage auto|on|off")
@@ -141,71 +142,71 @@ end
 local function SetChance(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 100) then
-        addon.Notify("Benutzung: /rc chance 0-100")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc chance 0-100")
         return
     end
     addon.SetSetting("textChance", value)
-    addon.Notify(string.format("Textchance: %d%%", value))
+    addon.Notify(string.format(L("Textchance: %d%%", "Text chance: %d%%", "Chance de texte : %d%%"), value))
 end
 
 local function SetCooldown(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 3600) then
-        addon.Notify("Benutzung: /rc cooldown <ganze Zahl 0-3600>")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. L("/rc cooldown <ganze Zahl 0-3600>", "/rc cooldown <integer 0-3600>", "/rc cooldown <entier 0-3600>"))
         return
     end
     addon.SetSetting("cooldown", value)
-    addon.Notify(string.format("Cooldown: %d Sekunden", value))
+    addon.Notify(string.format(L("Cooldown: %d Sekunden", "Cooldown: %d seconds", "Recharge : %d secondes"), value))
 end
 
 local function SetChannel(argument)
     if argument == "" then
-        addon.Notify("Aktueller Chatkanal: " .. addon.db.chatChannel)
+        addon.Notify(L("Aktueller Chatkanal: ", "Current chat channel: ", "Canal actuel : ") .. addon.db.chatChannel)
         return
     end
     local channel = channelAliases[string.lower(argument or "")]
     if not channel then
-        addon.Notify("Benutzung: /rc channel say|yell|group|party|raid|instance|auto")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc channel say|yell|group|party|raid|instance|auto")
         return
     end
     addon.SetSetting("chatChannel", channel)
     addon.Notify(string.format(
-        "Chatkanal: %s",
+        L("Chatkanal: %s", "Chat channel: %s", "Canal : %s"),
         string.lower(argument)
     ))
 end
 
 local function HandleLanguage(argument)
     if argument == "" then
-        addon.Notify("Ausgabesprache: " .. addon.GetOutputLanguage() .. " (deDE, enUS, frFR)")
+        addon.Notify(L("Ausgabesprache: ", "Output language: ", "Langue de sortie : ") .. addon.GetOutputLanguage() .. " (deDE, enUS, frFR)")
         return
     end
     local aliases = { de = "deDE", dede = "deDE", deDE = "deDE", en = "enUS", enus = "enUS", enUS = "enUS", fr = "frFR", frfr = "frFR", frFR = "frFR" }
     local language = aliases[argument] or aliases[string.lower(argument or "")]
     if not language or not addon.outputLanguages[language] then
-        addon.Notify("Sprachen: deDE, enUS, frFR")
+        addon.Notify(L("Sprachen: deDE, enUS, frFR", "Languages: deDE, enUS, frFR", "Langues : deDE, enUS, frFR"))
         return
     end
     local ok, reason = addon.SetOutputLanguage(language)
     if not ok then
         if reason == "not_loaded" then
-            addon.Notify("Sprachdateien fuer " .. language .. " wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.")
+            addon.Notify(L("Sprachdateien fuer ", "Language files for ", "Fichiers de langue pour ") .. language .. L(" wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.", " were not loaded. Check addon files/TOC.", " non chargés. Vérifiez les fichiers/TOC."))
         else
-            addon.Notify("Sprache konnte nicht aktiviert werden.")
+            addon.Notify(L("Sprache konnte nicht aktiviert werden.", "Language could not be activated.", "Impossible d’activer la langue."))
         end
         return
     end
-    addon.Notify("Ausgabesprache: " .. language .. " (" .. addon.outputLanguageNames[language] .. ")")
+    addon.Notify(L("Ausgabesprache: ", "Output language: ", "Langue de sortie : ") .. language .. " (" .. addon.outputLanguageNames[language] .. ")")
 end
 
 local function ShowLanguageDebug()
     local selected = addon.db and addon.db.outputLanguage or "<nil>"
     local active = addon.GetOutputLanguage()
-    addon.Notify("Sprach-Debug: gespeichert=" .. tostring(selected) .. " | aktiv=" .. tostring(active))
+    addon.Notify(L("Sprach-Debug: gespeichert=", "Language debug: saved=", "Diagnostic langue : enregistrée=") .. tostring(selected) .. L(" | aktiv=", " | active=", " | active=") .. tostring(active))
     for _, lang in ipairs({ "deDE", "enUS", "frFR" }) do
-        local loaded = addon.IsLocaleLoaded(lang) and "ja" or "nein"
-        local thank = addon.GetLocalePoolExact(lang, "generalTexts", "THANK") and "ja" or "nein"
-        addon.Notify(lang .. ": geladen=" .. loaded .. " | General.THANK=" .. thank)
+        local loaded = addon.IsLocaleLoaded(lang) and L("ja", "yes", "oui") or L("nein", "no", "non")
+        local thank = addon.GetLocalePoolExact(lang, "generalTexts", "THANK") and L("ja", "yes", "oui") or L("nein", "no", "non")
+        addon.Notify(lang .. L(": geladen=", ": loaded=", " : chargée=") .. loaded .. " | General.THANK=" .. thank)
     end
 end
 
@@ -214,13 +215,13 @@ local function SetNativeEmotes(argument)
     local value = string.lower(argument or "")
     if value == "on" then
         addon.SetSetting("nativeEmotes", true)
-        addon.Notify("Native WoW-Emotes: an")
+        addon.Notify(L("Native WoW-Emotes: an", "Native WoW emotes: on", "Emotes WoW natives : actives"))
     elseif value == "off" then
         addon.SetSetting("nativeEmotes", false)
-        addon.Notify("Native WoW-Emotes: aus")
+        addon.Notify(L("Native WoW-Emotes: aus", "Native WoW emotes: off", "Emotes WoW natives : inactives"))
     else
-        addon.Notify("Gruppensprache (SAY/YELL): " .. addon.GetGroupLanguageMode())
-        addon.Notify("Native WoW-Emotes: " .. (addon.db.nativeEmotes and "an" or "aus") .. ". Benutzung: /rc native on|off")
+        addon.Notify(L("Gruppensprache (SAY/YELL): ", "Group language (SAY/YELL): ", "Langue de groupe (SAY/YELL) : ") .. addon.GetGroupLanguageMode())
+        addon.Notify(L("Native WoW-Emotes: ", "Native WoW emotes: ", "Emotes WoW natives : ") .. (addon.db.nativeEmotes and L("an","on","actif") or L("aus","off","inactif")) .. L(". Benutzung: /rc native on|off", ". Usage: /rc native on|off", ". Utilisation : /rc native on|off"))
     end
 end
 
@@ -228,32 +229,32 @@ end
 local function SetRacialLanguage(argument)
     local value = string.lower(argument or "")
     if value == "" then
-        addon.Notify("Volkssprache: " .. addon.GetRacialLanguageMode() .. " | erkannt: " .. addon.GetRacialLanguageName(addon.GetRacialLanguageMode() == "on"))
+        addon.Notify(L("Volkssprache: ", "Racial language: ", "Langue raciale : ") .. addon.GetRacialLanguageMode() .. L(" | erkannt: ", " | detected: ", " | détectée : ") .. addon.GetRacialLanguageName(addon.GetRacialLanguageMode() == "on"))
         return
     end
     if value ~= "auto" and value ~= "on" and value ~= "off" then
-        addon.Notify("Benutzung: /rc racelanguage auto|on|off")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc racelanguage auto|on|off")
         return
     end
     addon.SetSetting("racialLanguageMode", value)
     local force = value == "on"
-    addon.Notify("Volkssprache: " .. value .. " | erkannt: " .. addon.GetRacialLanguageName(force))
+    addon.Notify(L("Volkssprache: ", "Racial language: ", "Langue raciale : ") .. value .. L(" | erkannt: ", " | detected: ", " | détectée : ") .. addon.GetRacialLanguageName(force))
 end
 
 local function ShowRacialLanguageDebug()
     local race, wanted, knownID, knownName = addon.GetRacialLanguageDebugInfo()
-    addon.Notify("Volkssprachen-Debug: Rasse=" .. tostring(race)
-        .. " | Modus=" .. tostring(addon.GetRacialLanguageMode()))
-    addon.Notify("Erwartete Sprach-ID=" .. tostring(wanted)
-        .. " | vom Client bekannt=" .. tostring(knownID)
-        .. " | Name=" .. tostring(knownName))
+    addon.Notify(L("Volkssprachen-Debug: Rasse=", "Racial language debug: race=", "Diagnostic langue raciale : race=") .. tostring(race)
+        .. L(" | Modus=", " | mode=", " | mode=") .. tostring(addon.GetRacialLanguageMode()))
+    addon.Notify(L("Erwartete Sprach-ID=", "Expected language ID=", "ID de langue attendu=") .. tostring(wanted)
+        .. L(" | vom Client bekannt=", " | known to client=", " | connu du client=") .. tostring(knownID)
+        .. L(" | Name=", " | name=", " | nom=") .. tostring(knownName))
     if type(GetNumLanguages) == "function" and type(GetLanguageByIndex) == "function" then
         local available = {}
         for index = 1, GetNumLanguages() do
             local name, languageID = GetLanguageByIndex(index)
             available[#available + 1] = tostring(name) .. "(" .. tostring(languageID) .. ")"
         end
-        addon.Notify("Verfuegbare Sprachen: " .. (#available > 0 and table.concat(available, ", ") or "keine"))
+        addon.Notify(L("Verfuegbare Sprachen: ", "Available languages: ", "Langues disponibles : ") .. (#available > 0 and table.concat(available, ", ") or L("keine", "none", "aucune")))
     end
 end
 
@@ -262,10 +263,10 @@ local function SetGroupLanguage(argument)
     if value == "on" or value == "off" then
         addon.SetSetting("groupLanguageMode", value)
     elseif value ~= "" then
-        addon.Notify("Benutzung: /rc grouplanguage on|off")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc grouplanguage on|off")
         return
     end
-    addon.Notify("Gruppensprache fuer SAY/YELL: " .. addon.GetGroupLanguageMode())
+    addon.Notify(L("Gruppensprache fuer SAY/YELL: ", "Group language for SAY/YELL: ", "Langue de groupe pour SAY/YELL : ") .. addon.GetGroupLanguageMode())
 end
 
 local function ShowEffectiveLanguage()
@@ -273,11 +274,11 @@ local function ShowEffectiveLanguage()
         (IsInGroup() or (LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)))
     local channel = addon.GetChatChannel()
     local id = channel and addon.GetChatLanguageID(channel) or nil
-    addon.Notify("Gruppe: " .. (grouped and "ja" or "nein")
-        .. " | Kanal: " .. tostring(channel)
-        .. " | Sprach-ID: " .. tostring(id or "Clientstandard"))
-    addon.Notify("Volkssprache: " .. addon.GetRacialLanguageMode()
-        .. " | Gruppensprache: " .. addon.GetGroupLanguageMode())
+    addon.Notify(L("Gruppe: ", "Group: ", "Groupe : ") .. (grouped and L("ja", "yes", "oui") or L("nein", "no", "non"))
+        .. L(" | Kanal: ", " | Channel: ", " | Canal : ") .. tostring(channel)
+        .. L(" | Sprach-ID: ", " | Language ID: ", " | ID de langue : ") .. tostring(id or L("Clientstandard", "client default", "défaut du client")))
+    addon.Notify(L("Volkssprache: ", "Racial language: ", "Langue raciale : ") .. addon.GetRacialLanguageMode()
+        .. L(" | Gruppensprache: ", " | Group language: ", " | Langue de groupe : ") .. addon.GetGroupLanguageMode())
 end
 
 local function SetBuffThanks(argument)
@@ -285,11 +286,30 @@ local function SetBuffThanks(argument)
     -- This toggle must not promise automatic behavior or register forbidden events.
     if string.lower(argument or "") == "on" then
         addon.SetSetting("buffThanksEnabled", false)
-        addon.Notify("Automatischer Buff-Dank ist in diesem Client deaktiviert (geschuetztes Kampflog-Ereignis).")
+        addon.Notify(L("Automatischer Buff-Dank ist in diesem Client deaktiviert (geschuetztes Kampflog-Ereignis).", "Automatic buff thanks is disabled in this client (protected combat log event).", "Les remerciements automatiques sont désactivés dans ce client (événement de combat protégé)."))
         return
     end
     if string.lower(argument or "") == "off" then addon.SetSetting("buffThanksEnabled", false) end
-    addon.Notify("Automatischer Buff-Dank: nicht verfuegbar. Manuelle RP-Emotes bleiben aktiv.")
+    addon.Notify(L("Automatischer Buff-Dank: nicht verfuegbar. Manuelle RP-Emotes bleiben aktiv.", "Automatic buff thanks unavailable. Manual RP emotes remain enabled.", "Remerciements automatiques indisponibles. Les emotes RP manuelles restent actives."))
+end
+
+local function QuietLoginStatus()
+    addon.Notify(L("Leiser Login: ", "Quiet login: ", "Connexion silencieuse : ") ..
+        (addon.db.quietLogin and L("an", "on", "actif") or L("aus", "off", "inactif")) ..
+        L(" (wirksam beim nächsten Login oder /reload)",
+          " (applies at next login or /reload)",
+          " (au prochain lancement ou /reload)"))
+end
+
+local function SetQuietLogin(argument)
+    local value = string.lower(argument or "")
+    if value == "on" or value == "off" then
+        addon.SetQuietLogin(value == "on")
+    elseif value ~= "" and value ~= "status" then
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. "/rc quietlogin on|off|status", "warning")
+        return
+    end
+    QuietLoginStatus()
 end
 
 local commandHandlers = {
@@ -300,6 +320,7 @@ local commandHandlers = {
     cooldown = SetCooldown,
     channel = SetChannel,
     native = SetNativeEmotes,
+    quietlogin = SetQuietLogin,
     buffthanks = SetBuffThanks,
     spellprobe = addon.HandleSpellProbe,
     chatprobe = addon.HandleChatProbe,
@@ -316,7 +337,7 @@ local commandHandlers = {
 
 function addon.HandleCommand(message)
     if not addon.ready then
-        addon.Notify("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.")
+        addon.Notify(L("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.", "Not loaded yet. Wait for PLAYER_LOGIN.", "Pas encore chargé. Attendez PLAYER_LOGIN."))
         return
     end
     local command, argument = string.match(
@@ -339,6 +360,7 @@ function addon.HandleCommand(message)
         addon.Notify(L("Volkssprache (SAY/YELL): ", "Racial language (SAY/YELL): ", "Langue raciale (SAY/YELL) : ") .. raceMode .. " | " .. addon.GetRacialLanguageName(raceMode == "on"))
         addon.Notify(L("Gruppensprache (SAY/YELL): ", "Group language (SAY/YELL): ", "Langue de groupe (SAY/YELL) : ") .. addon.GetGroupLanguageMode())
         addon.Notify(L("Native WoW-Emotes: ", "Native WoW emotes: ", "Emotes WoW natives : ") .. (addon.db.nativeEmotes and L("an","on","actif") or L("aus","off","inactif")))
+        QuietLoginStatus()
         addon.Notify(L("Buff-Dank: ", "Buff thanks: ", "Remerciements de buffs : ") .. (addon.db.buffThanksEnabled and L("an","on","actif") or L("aus","off","inactif")) .. " (" .. addon.db.buffThanksChance .. "%)")
         return
     end
@@ -348,7 +370,7 @@ function addon.HandleCommand(message)
         return
     end
     if argument ~= "" then
-        addon.Notify("Benutzung: /rc <emote>. /rc help zeigt die Befehle.")
+        addon.Notify(L("Benutzung: /rc <emote>. /rc help zeigt die Befehle.", "Usage: /rc <emote>. /rc help lists commands.", "Utilisation : /rc <emote>. /rc help affiche les commandes."))
         return
     end
     addon.DoEmote(command)

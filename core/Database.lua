@@ -6,6 +6,7 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 
 -- Normalisiert Custom-Rassen von WoW Forever.
@@ -43,14 +44,17 @@ end
 
 function addon.InitializeDatabase()
     if RPChatMod_CharacterDB ~= nil and type(RPChatMod_CharacterDB) ~= "table" then
-        addon.Notify("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
+        addon.Notify(L("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "Invalid saved settings; loading defaults.", "Réglages enregistrés invalides ; chargement des valeurs par défaut."), "warning")
         RPChatMod_CharacterDB = nil
     end
     RPChatMod_CharacterDB = RPChatMod_CharacterDB or {}
     addon.db = RPChatMod_CharacterDB
     local db = addon.db
+    if type(db.quietLogin) ~= "boolean" then
+        db.quietLogin = addon.defaults.quietLogin
+    end
     if db.outputLanguage ~= nil and not addon.outputLanguages[db.outputLanguage] then
-        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "warning")
+        addon.Notify(L("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "Invalid output language; using German.", "Langue de sortie invalide ; utilisation de l’allemand."), "warning")
         db.outputLanguage = nil
     end
     db.outputLanguage = db.outputLanguage or addon.defaults.outputLanguage
@@ -58,7 +62,7 @@ function addon.InitializeDatabase()
     for _, key in ipairs({ "textChance", "cooldown" }) do
         local maximum = key == "textChance" and 100 or 3600
         if db[key] ~= nil and not addon.ValidNumber(db[key], maximum) then
-            addon.Notify("Ungültiger Wert für " .. key .. "; Standardwert wird geladen.", "warning")
+            addon.Notify(L("Ungültiger Wert für ", "Invalid value for ", "Valeur invalide pour ") .. key .. L("; Standardwert wird geladen.", "; loading default.", " ; chargement de la valeur par défaut."), "warning")
             db[key] = nil
         end
         if db[key] == nil then
@@ -66,14 +70,14 @@ function addon.InitializeDatabase()
         end
     end
     if db.chatChannel ~= nil and not addon.channels[db.chatChannel] then
-        addon.Notify("Ungültiger Chatkanal; Standardkanal wird geladen.", "warning")
+        addon.Notify(L("Ungültiger Chatkanal; Standardkanal wird geladen.", "Invalid chat channel; loading default.", "Canal de chat invalide ; chargement du canal par défaut."), "warning")
         db.chatChannel = nil
     end
     db.chatChannel = db.chatChannel or addon.defaults.chatChannel
 
     local validRacialLanguageModes = { auto = true, on = true, off = true }
     if db.racialLanguageMode ~= nil and not validRacialLanguageModes[db.racialLanguageMode] then
-        addon.Notify("Ungueltiger Volkssprachenmodus; auto wird verwendet.", "warning")
+        addon.Notify(L("Ungueltiger Volkssprachenmodus; auto wird verwendet.", "Invalid racial language mode; using auto.", "Mode de langue raciale invalide ; utilisation d’auto."), "warning")
         db.racialLanguageMode = nil
     end
     db.racialLanguageMode = db.racialLanguageMode or addon.defaults.racialLanguageMode
@@ -100,4 +104,11 @@ end
 
 function addon.SetSetting(key, value)
     addon.db[key] = value
+end
+
+
+function addon.SetQuietLogin(enabled)
+    if type(enabled) ~= "boolean" or type(addon.db) ~= "table" then return false end
+    addon.db.quietLogin = enabled
+    return true
 end
