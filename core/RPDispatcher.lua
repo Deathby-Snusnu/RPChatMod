@@ -149,7 +149,9 @@ function addon.PreviewSpell(id)
         result.language=actualLanguage
         return result
     end
-    local sample=pick(get(get(db,"personalTexts"),key))
+    local sample=pick(get(get(get(db,"personalTextsByLocale"),lang),key))
+    if sample then return finish(sample,"personal",lang) end
+    sample=pick(get(get(db,"personalTexts"),key))
     if sample then return finish(sample,"personal",nil) end
     local race=playerRace(result.addon)
     local music=get(db,"musicEnabled")==true and enabled(get(db,"musicChance"))

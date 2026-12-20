@@ -1,6 +1,25 @@
 # Readme
 
-## Aktueller Quellstand: 0.7.7 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.8 (unveröffentlicht)
+
+Charaktergebundene RP-Texte: optionales, sprachbezogenes `personalTextsByLocale` in der bestehenden `RPChatMod_CharacterDB` (deDE/enUS/frFR). Gültiger persönlicher Pool der aktuellen RP-Ausgabesprache hat Vorrang, danach vorhandener sprachunabhängiger `personalTexts`-Pool und die reguläre Textauswahl. Keine Migration oder Löschung der alten Daten; fehlende/ungültige neue Pools fallen zurück. Keine automatische Chat-Ausgabe. Editor-Verwaltung und Live-Abnahme folgen separat. Persönliche soziale Sprachzeilen (keine zusätzlichen /me-Zeilen); neue manuelle Schlüssel ohne eingebauten Pool lösen kein natives Emote aus. Klassen-Preview berücksichtigt sprachbezogene persönliche Texte.
+
+### Sprachbezogene persönliche Textpools
+
+Bei geschlossenem WoW die charakterbezogene SavedVariables-Datei zunächst sichern. Optionaler zusätzlicher Eintrag innerhalb der vorhandenen DB (Beispiel, keine vollständige Datei):
+
+```lua
+personalTextsByLocale = {
+    deDE = { HELLO = { "Mein eigener RP-Text." } },
+    enUS = { HELLO = { "My own RP line." } },
+    frFR = { HELLO = { "Mon texte RP." } },
+},
+```
+
+Flache Listen oder `ziel`/`gruppe`-Pools; `%s` nur bei erlaubtem Ziel, `%%` für Prozentzeichen. Ungültige Zeilen (Steuerzeichen, Chat-Markup, fehlendes Ziel, leer oder über 255 Bytes) werden bei der neuen Auswahl übersprungen. Alte Pools bleiben sprachunabhängig und unverändert. `list` des jeweiligen AddOns enthält die Schlüssel der aktuellen Ausgabesprache und alte persönliche Schlüssel. Persönliche Ambient-/MusicRP-Poolverwaltung und Ergänzungsmodus folgen später.
+
+
+## Historischer Quellstand: 0.7.7 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): weitere lokale Emote-/Chat-Fehler sowie SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Die lokalen Cooldown- und Chance-Meldungen bei Emotes bleiben vorerst auf Deutsch. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
 

@@ -614,6 +614,20 @@ Test("Soziale Welle 5: neue Dialoge, echte Zielnamen und manueller Dank", functi
     end
 end)
 
+
+Test("Persoenliche Emotes: Sprachwahl und keine native Geste bei eigenem Schluessel", function()
+    local addon, env, state = LoadAddon({textChance=100,cooldown=0,nativeEmotes=true,
+        outputLanguage="enUS",personalTexts={HELLO={"Legacy greeting"}},
+        personalTextsByLocale={enUS={HELLO={"Personal greeting"},PRIVATE_NOTE={"A private voice"}}}})
+    Equal(addon.TryText("HELLO"),true)
+    Equal(state.sent[#state.sent][1],"Personal greeting")
+    Equal(#state.animations,1)
+    Equal(addon.TryText("PRIVATE_NOTE"),true)
+    Equal(state.sent[#state.sent][1],"A private voice")
+    Equal(#state.animations,1,"No unknown native emote for custom key")
+    Equal(#state.timers,0)
+end)
+
 local failures = 0
 for _, test in ipairs(tests) do
     local success, testError = pcall(test[2])
