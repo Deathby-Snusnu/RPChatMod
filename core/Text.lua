@@ -51,7 +51,7 @@ local function choosePersonalLine(pool, target, pet)
         for _, line in ipairs(lines) do
             if type(line) == "string" and not line:find("[%c|]") then
                 local missing = false
-                local value = line:gsub("%%([%%a-zA-Z])", function(token)
+                local value = line:gsub("%%(.?)", function(token)
                     if token == "%" then return "%" end
                     if token == "s" and name then return name end
                     if token == "p" and pet then return pet end
