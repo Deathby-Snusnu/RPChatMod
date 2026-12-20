@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.7.7 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): weitere lokale Emote-/Chat-Fehler sowie SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Die lokalen Cooldown- und Chance-Meldungen bei Emotes bleiben vorerst auf Deutsch. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
@@ -10,23 +12,23 @@ Quiet Login: optionaler, charakterbezogener Modus über RPChatMod; nur Login-Zei
 
 Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
 
-# RP Chat Mod
+## RP Chat Mod
 
 ## Historischer Quellstand: Version `0.7.4`
 
-`RECKLESS_SWINGS` (1329555), aktives rangloses Furor-Talent mit dreisprachigen Textpools in KriegerRP 0.2.1, registriert. Der ausgelöste Effekt 1329554 und das passive Tactical Mastery (1310185) bleiben ausgeschlossen. Krieger: 42 Familien / 117 IDs; Gesamtregister: 1.517 IDs, 460 Klassenfamilien und vier Berufs-/Volksfamilien. Priester-Zuordnungen unverändert. Quelle: https://db.icy-veins.com/wow-forever/spells/1329555 (Datensatz, keine Live-Cast-Bestätigung). Keine Änderungen an Chat-Automatik, Events, SavedVariables oder bestehenden Makros; Ingame-Abnahme offen.
+`RECKLESS_SWINGS` (1329555), aktives rangloses Furor-Talent mit dreisprachigen Textpools in KriegerRP 0.2.1, registriert. Der ausgelöste Effekt 1329554 und das passive Tactical Mastery (1310185) bleiben ausgeschlossen. Krieger: 42 Familien / 117 IDs; Gesamtregister: 1.517 IDs, 460 Klassenfamilien und vier Berufs-/Volksfamilien. Priester-Zuordnungen unverändert. Quelle: <https://db.icy-veins.com/wow-forever/spells/1329555> (Datensatz, keine Live-Cast-Bestätigung). Keine Änderungen an Chat-Automatik, Events, SavedVariables oder bestehenden Makros; Ingame-Abnahme offen.
 
 ## Historischer Quellstand: Version `0.7.3`
 
-Sieben zusätzliche belegte Zauber-IDs und fünf neue MAGE-RP-Familien: ARCANE_WRATH (1326079–1326082, Rang 1–4), COMPREHEND_SCROLL (1296017), POLYMORPH_COW (28270), CONJURE_WATER Rang 8 (468766). Bereits registrierte Varianten 28272 und 28271 werden jetzt getrennt als POLYMORPH_PIG bzw. POLYMORPH_TURTLE aufgelöst (ohne Rang; MagierRP 0.2.1 erforderlich). Schaf-Ränge unverändert. Magier 61 Familien / 198 IDs; Gesamtregister 1.516 IDs (459 Klassenfamilien und vier Berufs-/Volksfamilien). Erlernbarkeit von Kuh und Wasserrang 8 im Live-Client nicht verifiziert. FROST_BLAST (entfernt), DETECT_MAGIC (entfernt), FELFIRE (Lernweg unklar), PORTAL_DALARAN und interne Scroll-Verarbeitungszauber bleiben ohne Registry-Eintrag. Quellen: https://talentsforever.com/mage, https://talentsforever.com/hotfixes/2026-11-02, https://wow-forever.gg/db/spells/1326079-arcane-wrath/, https://db.icy-veins.com/wow-forever/spells/1296017, https://db.icy-veins.com/wow-forever/spells/28270, https://bindonforever.com/spell/28272, https://bindonforever.com/spell/28271, https://wow-forever.gg/db/spells/468766-conjure-water/ (geprüft 2026-12-17). Keine neue Chat-Automatik, keine Änderung an bestehenden Makros oder SavedVariables. Gesamtintegration benötigt MagierRP 0.2.1 und aktualisierte Registry-Verträge; Live-Abnahme offen.
+Sieben zusätzliche belegte Zauber-IDs und fünf neue MAGE-RP-Familien: ARCANE_WRATH (1326079–1326082, Rang 1–4), COMPREHEND_SCROLL (1296017), POLYMORPH_COW (28270), CONJURE_WATER Rang 8 (468766). Bereits registrierte Varianten 28272 und 28271 werden jetzt getrennt als POLYMORPH_PIG bzw. POLYMORPH_TURTLE aufgelöst (ohne Rang; MagierRP 0.2.1 erforderlich). Schaf-Ränge unverändert. Magier 61 Familien / 198 IDs; Gesamtregister 1.516 IDs (459 Klassenfamilien und vier Berufs-/Volksfamilien). Erlernbarkeit von Kuh und Wasserrang 8 im Live-Client nicht verifiziert. FROST_BLAST (entfernt), DETECT_MAGIC (entfernt), FELFIRE (Lernweg unklar), PORTAL_DALARAN und interne Scroll-Verarbeitungszauber bleiben ohne Registry-Eintrag. Quellen: <https://talentsforever.com/mage>, <https://talentsforever.com/hotfixes/2026-11-02>, <https://wow-forever.gg/db/spells/1326079-arcane-wrath/>, <https://db.icy-veins.com/wow-forever/spells/1296017>, <https://db.icy-veins.com/wow-forever/spells/28270>, <https://bindonforever.com/spell/28272>, <https://bindonforever.com/spell/28271>, <https://wow-forever.gg/db/spells/468766-conjure-water/> (geprüft 2026-12-17). Keine neue Chat-Automatik, keine Änderung an bestehenden Makros oder SavedVariables. Gesamtintegration benötigt MagierRP 0.2.1 und aktualisierte Registry-Verträge; Live-Abnahme offen.
 
 ## Historischer Quellstand: Version `0.7.2`
 
-Elf zusätzliche Zauber-IDs für die sechs in DruidenRP 0.5.1 gemergten Textfamilien: COWER (8998/9000/9892, Rang 1–3), RAVAGE (6785/6787/9866/9867, Rang 1–4), TELEPORT_MOONGLADE (18960), BERSERK (417141), SHIFTING_POWER (1322605), TRACK_HUMANOIDS (5225), die letzten vier ohne Rang. Druide 58 Familien / 208 IDs; Gesamtregister 1.509 eindeutige IDs (454 Klassenfamilien und vier Berufs-/Volksfamilien). Quellen: https://questing.wiki/wow-forever/spells/druid/ (numerische Zuordnung) und https://topbuilds.gg/wow-forever/druid/spellbook/ (Ranganzahl, Build 1.60.1.71346), geprüft 2026-12-15. Keine Lernstufen oder lokalisierten Zaubernamen behauptet. Soziales COWER und Jäger-Begleiter-Cower bleiben getrennt. Keine neuen Events, Chat-Automatik oder Änderungen der bestehenden Textauswahl. Makros bleiben primär. Live-Client-Abnahme offen; Gesamtintegration benötigt mindestens HexerRP 0.7.0 und DruidenRP 0.5.1 sowie aktualisierte exakte Registry-Verträge.
+Elf zusätzliche Zauber-IDs für die sechs in DruidenRP 0.5.1 gemergten Textfamilien: COWER (8998/9000/9892, Rang 1–3), RAVAGE (6785/6787/9866/9867, Rang 1–4), TELEPORT_MOONGLADE (18960), BERSERK (417141), SHIFTING_POWER (1322605), TRACK_HUMANOIDS (5225), die letzten vier ohne Rang. Druide 58 Familien / 208 IDs; Gesamtregister 1.509 eindeutige IDs (454 Klassenfamilien und vier Berufs-/Volksfamilien). Quellen: <https://questing.wiki/wow-forever/spells/druid/> (numerische Zuordnung) und <https://topbuilds.gg/wow-forever/druid/spellbook/> (Ranganzahl, Build 1.60.1.71346), geprüft 2026-12-15. Keine Lernstufen oder lokalisierten Zaubernamen behauptet. Soziales COWER und Jäger-Begleiter-Cower bleiben getrennt. Keine neuen Events, Chat-Automatik oder Änderungen der bestehenden Textauswahl. Makros bleiben primär. Live-Client-Abnahme offen; Gesamtintegration benötigt mindestens HexerRP 0.7.0 und DruidenRP 0.5.1 sowie aktualisierte exakte Registry-Verträge.
 
 ## Historischer Quellstand: Version `0.7.1`
 
-Drei weitere belegte Spielerzauber-IDs für die in HexerRP 0.7.0 gemergten Textpools: DEMON_SKIN (687/696, Rang 1/2), AMPLIFY_CURSE (18288, ranglos). Hexenmeister 52 Familien / 170 IDs; Gesamtregister 1.498 eindeutige IDs (448 Klassenfamilien und vier Berufs-/Volksfamilien). Quelle: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170, 2026-10-03, CC BY 4.0), wie in Katalogwelle 2 dokumentiert. Keine Zuordnung von Dämonenaktionen oder Summon Incubus ohne eigenen Textpool. Makros bleiben primär; keine neuen Events oder automatischen Chat-Ausgaben. Live-Client-Abnahme offen. Gesamtintegration muss HexerRP mindestens 0.7.0 pinnen und die exakten Registry-Verträge in RPAddOns/RPTextStudio aktualisieren.
+Drei weitere belegte Spielerzauber-IDs für die in HexerRP 0.7.0 gemergten Textpools: DEMON_SKIN (687/696, Rang 1/2), AMPLIFY_CURSE (18288, ranglos). Hexenmeister 52 Familien / 170 IDs; Gesamtregister 1.498 eindeutige IDs (448 Klassenfamilien und vier Berufs-/Volksfamilien). Quelle: <https://questing.wiki/wow-forever/spells/warlock/> (Beta 1.60.1.70170, 2026-10-03, CC BY 4.0), wie in Katalogwelle 2 dokumentiert. Keine Zuordnung von Dämonenaktionen oder Summon Incubus ohne eigenen Textpool. Makros bleiben primär; keine neuen Events oder automatischen Chat-Ausgaben. Live-Client-Abnahme offen. Gesamtintegration muss HexerRP mindestens 0.7.0 pinnen und die exakten Registry-Verträge in RPAddOns/RPTextStudio aktualisieren.
 
 ## Historischer Quellstand: Version `0.7.0`
 
@@ -34,19 +36,19 @@ Soziale Inhaltswelle: 18 vorhandene allgemeine Aktionen, COMFORT und CHEERS für
 
 ## Historischer Quellstand: Version `0.6.19` (Katalogwelle 6)
 
-278 zusätzliche IDs; Schurke 32 RP-Schlüssel / 98 IDs, Schamane 55 RP-Schlüssel / 180 IDs; Registry insgesamt 1495 IDs. Quellen: https://questing.wiki/wow-forever/spells/rogue/ und https://questing.wiki/wow-forever/spells/shaman/ (Build 1.60.1.70170, 2026-10-03, CC BY 4.0). Aktive Spielerzauber mit vorhandenen dreisprachigen RP-Schlüsseln; Rangangaben beziehen sich auf diese Beta-Referenz. Gifthandwerk, Schlossknacken, passive Fähigkeiten und nicht belegte neuere IDs bleiben manuell. Reincarnation (20608) bleibt passiv, TOTEMIC_CALL ohne separat belegte ID. Dispatcher erkennt beide Addons und deren Großbuchstaben-Rassenschlüssel inklusive Himmelsgeborene. Keine Änderung an Chatversand, Makros oder Events.
+278 zusätzliche IDs; Schurke 32 RP-Schlüssel / 98 IDs, Schamane 55 RP-Schlüssel / 180 IDs; Registry insgesamt 1495 IDs. Quellen: <https://questing.wiki/wow-forever/spells/rogue/> und <https://questing.wiki/wow-forever/spells/shaman/> (Build 1.60.1.70170, 2026-10-03, CC BY 4.0). Aktive Spielerzauber mit vorhandenen dreisprachigen RP-Schlüsseln; Rangangaben beziehen sich auf diese Beta-Referenz. Gifthandwerk, Schlossknacken, passive Fähigkeiten und nicht belegte neuere IDs bleiben manuell. Reincarnation (20608) bleibt passiv, TOTEMIC_CALL ohne separat belegte ID. Dispatcher erkennt beide Addons und deren Großbuchstaben-Rassenschlüssel inklusive Himmelsgeborene. Keine Änderung an Chatversand, Makros oder Events.
 
 ### Vorherige Katalogwelle 5
 
-156 zusätzliche IDs; Priester 55 aktive RP-Schlüssel / 235 IDs (vorher 17 / 79), Registry insgesamt 1217 IDs. 232 von 238 Einträgen der Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; die sechs Ränge von Binding Heal (401937, 1240770–1240774) benötigen einen eigenen dreisprachigen RP-Textpool. Drei Lichtbrunnen-Ränge (724, 27870, 27871) aus einem neueren Build ergänzt: https://db.icy-veins.com/wow-forever/spells/talent/priest/holy/. Lightwell Renew (z. B. 7001, 27874) bleibt als ausgelöster Effekt ohne Cast-Routing. Zauberbuchübersicht https://topbuilds.gg/wow-forever/priest/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Klassenabhängige Volkszauber bleiben PRIEST, allgemeine Volksfähigkeiten separat. Rangangaben beziehen sich auf die numerische Referenz, nicht auf live verifizierte Ränge. Passive und allgemeine Aktionen bleiben ausgeschlossen. Keine Änderungen an Chatversand, Makros oder Events.
+156 zusätzliche IDs; Priester 55 aktive RP-Schlüssel / 235 IDs (vorher 17 / 79), Registry insgesamt 1217 IDs. 232 von 238 Einträgen der Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; die sechs Ränge von Binding Heal (401937, 1240770–1240774) benötigen einen eigenen dreisprachigen RP-Textpool. Drei Lichtbrunnen-Ränge (724, 27870, 27871) aus einem neueren Build ergänzt: <https://db.icy-veins.com/wow-forever/spells/talent/priest/holy/>. Lightwell Renew (z. B. 7001, 27874) bleibt als ausgelöster Effekt ohne Cast-Routing. Zauberbuchübersicht <https://topbuilds.gg/wow-forever/priest/spellbook/> (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Klassenabhängige Volkszauber bleiben PRIEST, allgemeine Volksfähigkeiten separat. Rangangaben beziehen sich auf die numerische Referenz, nicht auf live verifizierte Ränge. Passive und allgemeine Aktionen bleiben ausgeschlossen. Keine Änderungen an Chatversand, Makros oder Events.
 
 ### Vorherige Katalogwelle 4
 
-63 zusätzliche IDs; Krieger 41 aktive RP-Schlüssel / 116 IDs (vorher 17 / 53), Registry insgesamt 1061 IDs. Alle 116 aktiven Einträge der älteren Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; neuere Zauberbuchübersicht https://topbuilds.gg/wow-forever/warrior/spellbook/ (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Tactical Mastery (1310185) ist passiv und bleibt ohne Cast-Routing (https://db.icy-veins.com/wow-forever/spells/1310185). Reckless Swings (1329555) bleibt bis zu einem eigenen dreisprachigen RP-Textpool offen; 1329554 ist ein ausgelöster Effekt, kein Spielerzauber (https://db.icy-veins.com/wow-forever/spells/1329555). Devastate und allgemeine Aktionen werden nicht spekulativ registriert. Vorhandene Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events; keine Behauptung vollständiger Live-Abdeckung.
+63 zusätzliche IDs; Krieger 41 aktive RP-Schlüssel / 116 IDs (vorher 17 / 53), Registry insgesamt 1061 IDs. Alle 116 aktiven Einträge der älteren Questing.wiki / Talents Forever Referenz (Build 1.60.1.70170, 2026-10-03, CC BY 4.0) sind zugeordnet; neuere Zauberbuchübersicht <https://topbuilds.gg/wow-forever/warrior/spellbook/> (Build 1.60.1.71346, 2026-12-09) gegengeprüft. Tactical Mastery (1310185) ist passiv und bleibt ohne Cast-Routing (<https://db.icy-veins.com/wow-forever/spells/1310185>). Reckless Swings (1329555) bleibt bis zu einem eigenen dreisprachigen RP-Textpool offen; 1329554 ist ein ausgelöster Effekt, kein Spielerzauber (<https://db.icy-veins.com/wow-forever/spells/1329555>). Devastate und allgemeine Aktionen werden nicht spekulativ registriert. Vorhandene Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events; keine Behauptung vollständiger Live-Abdeckung.
 
 ### Vorherige Katalogwelle 3
 
-124 zusätzliche IDs; Druide 52 RP-Schlüssel / 197 IDs (vorher 17 / 73), Registry insgesamt 998 IDs. IDs aus Questing.wiki / Talents Forever (Build 1.60.1.70170, 2026-10-03, CC BY 4.0); Gegenprüfung des Zauberbuchs mit https://topbuilds.gg/wow-forever/druid/spellbook/ (Build 1.60.1.71346, 2026-12-09). Bär und Terrorbär nutzen BEAR ohne Rang. Bei LACERATE, FEROCIOUS_BITE und PRIMAL_BITE werden wegen abweichender Ranglisten keine numerischen Ränge behauptet. Neuere nicht belegte IDs sowie fehlende Textschlüssel (z. B. Cower, Ravage, Teleport: Moonglade, Berserk, Shifting Power, Track Humanoids) bleiben offen. Passive Fähigkeiten und generische Aktionen werden nicht ergänzt; historische RP-Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events.
+124 zusätzliche IDs; Druide 52 RP-Schlüssel / 197 IDs (vorher 17 / 73), Registry insgesamt 998 IDs. IDs aus Questing.wiki / Talents Forever (Build 1.60.1.70170, 2026-10-03, CC BY 4.0); Gegenprüfung des Zauberbuchs mit <https://topbuilds.gg/wow-forever/druid/spellbook/> (Build 1.60.1.71346, 2026-12-09). Bär und Terrorbär nutzen BEAR ohne Rang. Bei LACERATE, FEROCIOUS_BITE und PRIMAL_BITE werden wegen abweichender Ranglisten keine numerischen Ränge behauptet. Neuere nicht belegte IDs sowie fehlende Textschlüssel (z. B. Cower, Ravage, Teleport: Moonglade, Berserk, Shifting Power, Track Humanoids) bleiben offen. Passive Fähigkeiten und generische Aktionen werden nicht ergänzt; historische RP-Textpools bleiben erhalten. Keine Änderung an Chatversand, Makros oder Events.
 
 ### Vorherige Katalogwelle 2
 
@@ -60,7 +62,7 @@ Makros bleiben der primäre Ausgabeweg; die experimentelle automatische Ausgabe 
 
 ChatProbe ist eine separate, standardmäßig inaktive, nicht persistente Diagnose. Nur in einer ausdrücklich abgesprochenen Testgruppe und außerhalb des Kampfes testen. `/rc chatprobe send SAY confirm` (auch YELL, EMOTE, PARTY, RAID, INSTANCE_CHAT) versucht eine feste OOC-Testnachricht unmittelbar im Slash-Handler. `/rc spellprobe on` und `/rc chatprobe arm PARTY confirm` (alternativ RAID oder INSTANCE_CHAT) erlauben einen einzigen Versuch beim nächsten lesbaren eigenen Zauber innerhalb von 15 Sekunden. Automatisches SAY/YELL/EMOTE bleibt verboten. `/rc chatprobe status` zeigt den letzten Versuch; `/rc chatprobe off`, spellprobe off/clear und Reload verwerfen die Freigabe. Lockdown, unlesbarer Status, Kampf (automatisch), falscher Gruppenkanal und geänderte Gruppengröße verhindern den Versuch. Keine Identitätsprüfung der Gruppenmitglieder; nur in stabiler, informierter Testgruppe einsetzen. Mindestabstand 5 Sekunden, kein Fallback, kein Retry, keine neuen Events oder Timer, keine Änderungen an SavedVariables. Der API-Aufruf bestätigt keine Zustellung; durch Mitspieler und Chatfenster prüfen. Bei blockierten Interface-Aktionen abbrechen und reloaden. Keine automatische RP-Ausgabe. Ingame-Abnahme ausstehend.
 
-API-Referenzen: https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes und https://warcraft.wiki.gg/wiki/API_C_ChatInfo.SendChatMessage.
+API-Referenzen: <https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes> und <https://warcraft.wiki.gg/wiki/API_C_ChatInfo.SendChatMessage>.
 
 ## Historischer Quellstand: Version `0.6.12` (experimentell)
 
@@ -85,6 +87,7 @@ Live-Test Hexenmeisterin (2026-12-05): Aderlass korrekt zugeordnet; vier bislang
 SpellResolver ordnet explizite Zauber-IDs und Ränge den vorhandenen RP-Schlüsseln aller sieben Klassen zu. Initialer Teilkatalog aus den Forever-Klassenreferenzen (Beta-Build 1.60.1.70170), siehe `core/SpellRegistry.lua`; kein Anspruch auf vollständige Live-Zauberbuchabdeckung. Berufsaktivitäten bleiben separat, fremde Klassen und unbekannte IDs werden nicht an Klassen-Addons weitergeleitet. Lokalisierte Namen werden nur bei einer bewussten Diagnose aus `C_Spell.GetSpellName` / `C_Spell.GetSpellInfo` gelesen, wenn verfügbar und nicht geschützt. Kein Namensraten, kein RP-Dispatcher und kein automatischer Versand.
 
 Zusätzlich zu den bisherigen Spellprobe-Befehlen:
+
 - `/rc spellprobe last`: letzte lesbare ID mit Name, Rang (wenn im Katalog) und RP-Schlüssel.
 - `/rc spellprobe list`: bis zu 64 unterschiedliche beobachtete IDs mit Häufigkeit; weitere Ereignisse separat gezählt.
 - `/rc spellprobe unknown`: nur nicht zugeordnete bzw. nicht zur Klasse passende IDs.
@@ -92,7 +95,6 @@ Zusätzlich zu den bisherigen Spellprobe-Befehlen:
 - `/rc spellprobe resolve 1460`: einzelne ID prüfen, auch ohne aktiven Beobachter.
 
 Die Statistik bleibt sitzungsbezogen und wird beim erneuten Einschalten oder clear geleert. Event-Handler verarbeitet weiterhin nur bereits lesbare Zahlen und ruft weder Zaubernamen-API noch Chat auf. Ingame-Abnahme des Resolvers steht aus.
-
 
 ## Historischer Quellstand: Version `0.6.8` (experimentell)
 
@@ -104,7 +106,6 @@ Passiver, standardmäßig inaktiver Zauberbeobachter für Forever 1.60.1. Kein Z
 - `/rc spellprobe clear`: Statistik zurücksetzen.
 
 Geschützte Werte werden niemals verglichen, formatiert oder gespeichert; ohne issecretvalue wird nicht aktiviert. Cast-GUID, Ziel und weitere Eventdaten werden nicht ausgewertet. Ein lesbarer Zauber beweist noch keinen zulässigen Chatversand. Ingame-Abnahme ausstehend.
-
 
 ## 0.6.6: Elf neue Volk-Klassen-Profile (Textwelle 4, Entwurf)
 
@@ -130,7 +131,6 @@ Die elf Profile sind **keine Behauptung**, dass jede denkbare Kombination aus al
 
 Der neue Test `tests/test_race_class_wave4.py` sichert alle drei Sprachversionen, das Schlüssel- und Zielplatzhalterformat, die Ladeeinträge und die maximale Nachrichtenlänge ab. Keine automatische Chat-Ausgabe, keine Veränderung an geschützten WoW-APIs und keine Aktivierung des deaktivierten Buff-Listeners. Das Update soll erst nach erfolgreicher CI, Review und Ingame-Test veröffentlicht werden.
 
-
 ## RPChatMod 0.6.5: Schurken und Schamanen (Textwelle 3, Entwurf)
 
 Bis eigene Repositories `SchurkenRP` und `SchamanenRP` angelegt und mit Zauberereignissen abgesichert sind, verbessert diese Stufe die **manuellen sozialen Texte** in RPChatMod, ohne zusätzliche Fähigkeiten abzufangen.
@@ -144,7 +144,6 @@ Bis eigene Repositories `SchurkenRP` und `SchamanenRP` angelegt und mit Zauberer
 
 **Fahrplan für eigenständige Klassen-AddOns:** Als Nächstes sollen `SchurkenRP` und `SchamanenRP` ihre eigenen Repositories und die aus anderen Klassen-AddOns bekannte Architektur erhalten. Historischer Hinweis: Beide Repositories wurden inzwischen als eigenständige Addons angelegt. Zauberkeys, Clientkompatibilität, RPTextStudio-Erkennung und sichere Eventbehandlung müssen vor einem Ingame-Release separat geprüft werden.
 
-
 ## 0.6.4: Alle 11 Völker und alle neun klassischen Klassen (zweite Textwelle)
 
 Die drei bestehenden `SocialVoices.lua`-Dateien wurden *additiv* erweitert, ohne vorhandene persönliche Texte, Einstellungen, Cooldowns oder die native Emote-Ausgabe zu verändern.
@@ -156,7 +155,6 @@ Die drei bestehenden `SocialVoices.lua`-Dateien wurden *additiv* erweitert, ohne
 - Die automatische Buff-Bedankung bleibt **deaktiviert**; kein neues Kampflog-Ereignis, keine automatische Chatnachricht und kein Eingriff in geschützte UI-Funktionen.
 
 Die Quellversion der TOC ist `0.6.4`, ein Update ist erst nach CI, Review und Merge verfügbar. Der sichere Installer in RPTextStudio muss die veränderten Locale-Dateien übernehmen. Die Ingame-Freigabe erfolgt mit `/rc hello`, `/rc cheer`, `/rc farewell` und `/rc thank` auf mehreren Völkern und Klassen.
-
 
 ## 0.6.3: Sozialer Sprachschatz für alle Völker und Klassen
 
@@ -172,13 +170,11 @@ Neue, rein **manuell** ausgelöste Begrüßungs-, Dankes- und Abschiedstexte in 
 
 Die musikalischen Einflüsse dienen als Inspiration für eigenständige Texte; es sind keine Liedtextzitate enthalten. Die neuen Erweiterungen sind im Quellcode in `locales/<Sprache>/SocialVoices.lua` organisiert. Die automatische Erkennung dieser neuen additiven Lua-Dateiform durch RPTextStudio ist **nicht nachgewiesen**; der sichere AddOn-Updater muss sie anhand der TOC übernehmen. Vor einem Release sind die GitHub-CI-Prüfungen und ein Ingame-Test nötig.
 
-
 ## Sicherheitshinweis: Buff-Dank derzeit deaktiviert
 
 Auf WoW Forever kann die Registrierung von `COMBAT_LOG_EVENT_UNFILTERED` durch Drittanbieter-AddOns als geschützte Aktion geblockt werden. Daher startet RPChatMod **keinen automatischen Buff-Listener** mehr. Vorher aktivierte `buffThanksEnabled`-Einstellungen werden beim Login deaktiviert und `/rc buffthanks on` schaltet sie nicht wieder ein. Das verhindert die bekannte Listener-Registrierung beim Login, solange keine unterstützte und regelkonforme API bestätigt ist. Normale manuelle `/rc`-RP-Texte und Emotes bleiben erhalten. Für Buff-Dank kann stattdessen `/rc thank` manuell verwendet werden.
 
 Der nachfolgend beschriebene automatische Buff-Dank bleibt als nicht einsatzfähiger Prototyp dokumentiert; er ist **kein verfügbares Feature** auf dem betroffenen Client.
-
 
 ## Charakterabhängiger Buff-Dank (Erweiterung von 0.6.2)
 
@@ -213,7 +209,6 @@ RPChatMod kann optional auf **neu angewendete hilfreiche Buffs** reagieren, die 
 4. Nach Ende der Sperre mit verschiedenen Charakteren (Zwerg, Gnom, Nachtelf) und den drei Sprachen testen, dass Name, RP-Text und Sprach-/Chatkanal korrekt sind.
 5. Einstellung deaktivieren und mit `/reload` erneut laden: der gespeicherte Zustand muss erhalten bleiben.
 6. Auf dem WoW-Forever-Client kontrollieren, ob `CombatLogGetCurrentEventInfo` die erwartete Event-Signatur liefert. Falls sie abweicht, darf das Feature nicht freigeschaltet werden, bevor die Erkennung angepasst wurde.
-
 
 ## RPChatMod 0.6.1: Sprache für klassische WoW-Emotes
 
