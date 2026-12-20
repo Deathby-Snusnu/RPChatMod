@@ -238,6 +238,12 @@ assert(d.command("dispatch"):find("MagierRP:FIREBALL | Klassen-Addon bereit",1,t
 assert(d.command("preview"):find("Vorschau [EMOTE]: adjusts goggles.",1,true))
 assert(d.command("preview"):find("personal",1,true))
 assert(m.db.textChance==0 and m.db.personalTexts.FIREBALL.gruppe[1]=="*adjusts goggles.*")
+m.db.personalTextsByLocale={enUS={FIREBALL={"Personal English"}},deDE={FIREBALL={"Personal German"}}}
+assert(d.command("preview"):find("Personal English",1,true))
+m.db.personalTextsByLocale.enUS.FIREBALL={"%s"}
+assert(d.command("preview"):find("adjusts goggles.",1,true))
+m.db.personalTextsByLocale=nil
+
 m.db.personalTexts.FIREBALL={ziel={"Wrong target"}}
 assert(d.command("preview"):find("Vorschau [SPEECH]: Music",1,true))
 m.db.musicEnabled=false

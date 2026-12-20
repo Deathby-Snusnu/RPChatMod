@@ -1,6 +1,10 @@
 # Changelog
 
-## Aktueller Quellstand: 0.7.7 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.8 (unveröffentlicht)
+
+Charaktergebundene RP-Texte: optionales, sprachbezogenes `personalTextsByLocale` in der bestehenden `RPChatMod_CharacterDB` (deDE/enUS/frFR). Gültiger persönlicher Pool der aktuellen RP-Ausgabesprache hat Vorrang, danach vorhandener sprachunabhängiger `personalTexts`-Pool und die reguläre Textauswahl. Keine Migration oder Löschung der alten Daten; fehlende/ungültige neue Pools fallen zurück. Keine automatische Chat-Ausgabe. Editor-Verwaltung und Live-Abnahme folgen separat. Persönliche soziale Sprachzeilen (keine zusätzlichen /me-Zeilen); neue manuelle Schlüssel ohne eingebauten Pool lösen kein natives Emote aus. Klassen-Preview berücksichtigt sprachbezogene persönliche Texte.
+
+## Historischer Quellstand: 0.7.7 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): verbleibende lokale Emote-/Chat-Fehler, SpellProbe-, ChatProbe-, Resolver- und Dispatcher-Diagnosen DE/EN/FR. Technische IDs, Statuscodes, Preview-Text und fest definierter OOC-Testpayload bleiben unverändert. Keine Änderung an RP-Texten, Chatversand, Sicherheitsprüfungen, Makros oder SavedVariables. Quiet Login unverändert. Live-Abnahme offen.
 

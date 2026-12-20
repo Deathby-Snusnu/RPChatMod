@@ -72,7 +72,9 @@ function addon.DoEmote(emote)
     end
     emote = emote:upper()
     local key = addon.ResolveEmoteAlias(emote)
-    if addon.db.nativeEmotes then
+    local customOnly = addon.GetPersonalTextKeys and addon.GetPersonalTextKeys()[key]
+        and not addon.GetTextPool(key)
+    if addon.db.nativeEmotes and not customOnly then
         -- The client performs the real emote (animation + standard emote line).
         -- Addon speech is independent of the client's native message.
         addon.PlayEmote(NATIVE_EMOTE_ALIASES[emote] or emote)
