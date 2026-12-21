@@ -97,11 +97,13 @@ assert(mixed.GetPersonalTextChance()==100)
 assert(mixed.BuildText(mixkey)=="personal normal")
 mixed.db.personalTextChance=0
 assert(mixed.BuildText(mixkey)=="standard normal")
-mixed.db.personalTextChance=50
-mixed.testRoll=50
-assert(mixed.BuildText(mixkey)=="personal normal")
-mixed.testRoll=51
-assert(mixed.BuildText(mixkey)=="standard normal")
+for _, chance in ipairs({1, 50, 99}) do
+    mixed.db.personalTextChance=chance
+    mixed.testRoll=chance
+    assert(mixed.BuildText(mixkey)=="personal normal")
+    mixed.testRoll=chance+1
+    assert(mixed.BuildText(mixkey)=="standard normal")
+end
 standard=false
 mixed.localeData.deDE.texts[mixkey]=nil
 assert(mixed.BuildText(mixkey)=="personal normal")
