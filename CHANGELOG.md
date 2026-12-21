@@ -1,6 +1,10 @@
 # Changelog
 
-## Aktueller Quellstand: 0.7.8 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.9 (unveröffentlicht)
+
+Optionale persönliche Textpriorität pro Charakter/App: `/rc personal chance [0-100]` (ohne Zahl: Status). 100 = persönliche Pools bevorzugen und bisherige Standard-Fallbacks (voreingestellt), 0 = nur Standard, 1–99 = gewichtete Quellenwahl mit Rückfall auf die jeweils andere verfügbare Quelle. Gilt für reguläre persönliche RP-Texte. Vorhandene lokalisierte und ältere persönliche Pools bleiben unverändert; keine Migration, keine Charakternamen, kein neuer Chat-Ausgabeweg. Die Priorität ist keine zusätzliche Chat-Auslösewahrscheinlichkeit.
+
+## Historischer Quellstand: 0.7.8 (unveröffentlicht)
 
 Charaktergebundene RP-Texte: optionales, sprachbezogenes `personalTextsByLocale` in der bestehenden `RPChatMod_CharacterDB` (deDE/enUS/frFR). Gültiger persönlicher Pool der aktuellen RP-Ausgabesprache hat Vorrang, danach vorhandener sprachunabhängiger `personalTexts`-Pool und die reguläre Textauswahl. Keine Migration oder Löschung der alten Daten; fehlende/ungültige neue Pools fallen zurück. Keine automatische Chat-Ausgabe. Editor-Verwaltung und Live-Abnahme folgen separat. Persönliche soziale Sprachzeilen (keine zusätzlichen /me-Zeilen); neue manuelle Schlüssel ohne eingebauten Pool lösen kein natives Emote aus. Klassen-Preview berücksichtigt sprachbezogene persönliche Texte.
 

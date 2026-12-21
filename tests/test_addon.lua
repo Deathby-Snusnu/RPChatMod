@@ -394,13 +394,20 @@ end)
 Test("Strikte Slash-Grammatik, Hilfebefehle und Kanalabfrage", function()
     local addon, _, state = LoadAddon()
     addon.HandleCommand("")
-    Equal(#state.messages, 28)
-    Equal(state.messages[27], "|cffC79C6ERPChatMod:|r /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID] (nur Diagnose)")
-    Equal(state.messages[28], "|cffC79C6ERPChatMod:|r /rc chatprobe status|off|send KANAL confirm|arm GRUPPENKANAL confirm (Test)")
+    Equal(#state.messages, 29)
+    Equal(state.messages[28], "|cffC79C6ERPChatMod:|r /rc spellprobe on|off|status|clear|last|list|unknown|registry|resolve ID|dispatch [ID]|preview [ID] (nur Diagnose)")
+    Equal(state.messages[29], "|cffC79C6ERPChatMod:|r /rc chatprobe status|off|send KANAL confirm|arm GRUPPENKANAL confirm (Test)")
     Equal(state.messages[2], "|cffC79C6ERPChatMod:|r Hilfe")
     Equal(state.messages[3], "|cffC79C6ERPChatMod:|r /rc hello")
-    Equal(state.messages[16], "|cffC79C6ERPChatMod:|r /rc channel say|yell|group|party|raid|instance|auto")
-    Equal(state.messages[20], "|cffC79C6ERPChatMod:|r /rc buffthanks on|off|status|chance 0-100")
+    Equal(state.messages[17], "|cffC79C6ERPChatMod:|r /rc channel say|yell|group|party|raid|instance|auto")
+    Equal(state.messages[21], "|cffC79C6ERPChatMod:|r /rc buffthanks on|off|status|chance 0-100")
+    Equal(state.messages[14], "|cffC79C6ERPChatMod:|r /rc personal chance [0-100]")
+    addon.HandleCommand("personal chance 35")
+    Equal(addon.db.personalTextChance, 35)
+    addon.HandleCommand("personal chance")
+    Equal(state.messages[#state.messages], "|cffC79C6ERPChatMod:|r Persönliche Textpriorität: 35%")
+    addon.HandleCommand("personal chance 101")
+    Equal(addon.db.personalTextChance, 35)
     addon.HandleCommand("chance 100")
     addon.HandleCommand("  CHANCE 999  ")
     Equal(addon.db.textChance, 100)
@@ -626,6 +633,36 @@ Test("Persoenliche Emotes: Sprachwahl und keine native Geste bei eigenem Schlues
     Equal(state.sent[#state.sent][1],"A private voice")
     Equal(#state.animations,1,"No unknown native emote for custom key")
     Equal(#state.timers,0)
+end)
+
+Test("Textliste berücksichtigt persönliche Textpriorität", function()
+    local legacy = { LEGACY_ONLY = {"Legacy"}, HELLO = {"Personal greeting"} }
+    local localized = { LOCAL_ONLY = {"Localized"}, HELLO = {"Localized greeting"} }
+    local addon, _, state = LoadAddon({outputLanguage="enUS", personalTextChance=0,
+        personalTexts=legacy, personalTextsByLocale={enUS=localized}})
+    local function list(mode)
+        state.messages = {}
+        addon.HandleCommand("list" .. mode)
+        return table.concat(state.messages, "\n")
+    end
+    local current = list("")
+    assert(not current:find("LEGACY_ONLY", 1, true))
+    assert(not current:find("LOCAL_ONLY", 1, true))
+    assert(current:find("HELLO", 1, true))
+    local all = list(" all")
+    local source = addon.Console.L("Persönlich", "Personal", "Personnel")
+    assert(all:find("LEGACY_ONLY [" .. source .. "]", 1, true))
+    assert(all:find("LOCAL_ONLY [" .. source .. "]", 1, true))
+    assert(not list(" racial"):find("LEGACY_ONLY", 1, true))
+    assert(not list(" racial"):find("LOCAL_ONLY", 1, true))
+    for _, chance in ipairs({1, 100, -1}) do
+        addon.db.personalTextChance = chance
+        current = list("")
+        assert(current:find("LEGACY_ONLY", 1, true))
+        assert(current:find("LOCAL_ONLY", 1, true))
+    end
+    Equal(addon.db.personalTexts, legacy)
+    Equal(addon.db.personalTextsByLocale.enUS, localized)
 end)
 
 local failures = 0

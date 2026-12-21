@@ -8,6 +8,52 @@
 -- Einheitliche Poolprioritaet und robuste zielabhaengige Textauswahl.
 local _, addon = ...
 
+-- A missing/invalid setting keeps the historical personal-first behavior.
+function addon.GetPersonalTextChance()
+    local chance = type(addon.db) == "table" and addon.db.personalTextChance
+    if type(chance) ~= "number" or chance ~= chance or chance < 0 or chance > 100
+        or chance ~= math.floor(chance) then return 100 end
+    return chance
+end
+
+-- Selection only: never send chat, bypass a gate or change a pool.
+-- In mixed mode, an unavailable preferred source falls back to the other.
+function addon.SelectPersonalOrStandard(personal, standard)
+    local chance = addon.GetPersonalTextChance()
+    if chance == 0 then return standard() end
+    if chance == 100 or math.random(100) <= chance then
+        local line = personal()
+        if line then return line end
+        return standard()
+    end
+    local line = standard()
+    if line then return line end
+    return personal()
+end
+
+-- Multiword command leaves existing custom PERSONAL keys callable.
+function addon.HandlePersonalChanceCommand(command, argument, slash)
+    if command ~= "personal" then return false end
+    local op, value = (argument or ""):match("^%s*(%S*)%s*(.-)%s*$")
+    if op:lower() ~= "chance" then return false end
+    if type(addon.db) ~= "table" then return true end
+    local L = addon.Console.L
+    if value ~= "" then
+        local chance = tonumber(value)
+        if not chance or chance ~= chance or chance < 0 or chance > 100
+            or chance ~= math.floor(chance) then
+            addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. slash .. " personal chance 0-100", "error")
+            return true
+        end
+        addon.db.personalTextChance = chance
+    end
+    addon.Notify(string.format(L("Persönliche Textpriorität: %d%%", "Personal text priority: %d%%",
+        "Priorité des textes personnels : %d%%"), addon.GetPersonalTextChance()))
+    return true
+end
+
+
+
 -- Optional locale-specific, per-character overrides. Do not initialize,
 -- migrate or delete stored maps: missing/malformed values simply fall back.
 function addon.GetLocalizedPersonalTexts()
@@ -169,37 +215,42 @@ function addon.BuildText(emote)
     local race = addon.GetPlayerRaceToken()
     local _, class = UnitClass("player")
     local lang = addon.GetOutputLanguage()
-    local personal = addon.GetLocalizedPersonalText(emote, name)
-    local legacy = addon.db and addon.db.personalTexts
-    if not personal and type(legacy) == "table" then personal = choosePersonalLine(legacy[emote], name) end
-    if personal then return personal end
-    -- Try specific speech pools first, but skip legacy pools containing only
-    -- *emote* descriptions. Do not override or rewrite user-authored files.
-    for _, language in ipairs(lang == "deDE" and {"deDE"} or {lang, "deDE"}) do
-        local data = addon.localeData[language]
-        if data then
-            local function Try(pool)
-                return ChooseStructured(pool, name)
-            end
-            local raceClassPool = addon.GetLocalePoolExact(language, "raceClassTexts", race, class, emote)
-            local racePool = addon.GetLocalePoolExact(language, "raceTexts", race, emote)
-            local classPool = addon.GetLocalePoolExact(language, "classTexts", class, emote)
-            local specificPool = raceClassPool or racePool
-            if specificPool and classPool
-                and (class == "ROGUE" or class == "SHAMAN")
-                and rogueShamanSocialActions[emote] then
-                specificPool = CombineStructured(specificPool, classPool)
-            end
-            local line = Try(specificPool)
-            if not line and raceClassPool then
-                line = Try(racePool)
-            end
-            line = line or Try(classPool)
-                or Try(addon.GetLocalePoolExact(language, "generalTexts", emote))
-            if line then return line end
-        end
+    local function personalText()
+        local personal = addon.GetLocalizedPersonalText(emote, name)
+        local legacy = addon.db and addon.db.personalTexts
+        if not personal and type(legacy) == "table" then personal = choosePersonalLine(legacy[emote], name) end
+        if personal then return personal end
     end
-    return nil
+    local function standardText()
+        -- Try specific speech pools first, but skip legacy pools containing only
+        -- *emote* descriptions. Do not override or rewrite user-authored files.
+        for _, language in ipairs(lang == "deDE" and {"deDE"} or {lang, "deDE"}) do
+            local data = addon.localeData[language]
+            if data then
+                local function Try(pool)
+                    return ChooseStructured(pool, name)
+                end
+                local raceClassPool = addon.GetLocalePoolExact(language, "raceClassTexts", race, class, emote)
+                local racePool = addon.GetLocalePoolExact(language, "raceTexts", race, emote)
+                local classPool = addon.GetLocalePoolExact(language, "classTexts", class, emote)
+                local specificPool = raceClassPool or racePool
+                if specificPool and classPool
+                    and (class == "ROGUE" or class == "SHAMAN")
+                    and rogueShamanSocialActions[emote] then
+                    specificPool = CombineStructured(specificPool, classPool)
+                end
+                local line = Try(specificPool)
+                if not line and raceClassPool then
+                    line = Try(racePool)
+                end
+                line = line or Try(classPool)
+                    or Try(addon.GetLocalePoolExact(language, "generalTexts", emote))
+                if line then return line end
+            end
+        end
+        return nil
+    end
+    return addon.SelectPersonalOrStandard(personalText, standardText)
 end
 
 addon.ChooseStructuredText = ChooseStructured

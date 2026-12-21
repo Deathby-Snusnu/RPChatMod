@@ -2,7 +2,7 @@
 ## Title: RPChatMod
 ## Notes: Rassen- und klassenabhängige RP-Emotes
 ## Author: Hannes
-## Version: 0.7.8
+## Version: 0.7.9
 ## SavedVariablesPerCharacter: RPChatMod_CharacterDB
 
 config\Settings.lua
