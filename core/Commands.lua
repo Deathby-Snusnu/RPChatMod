@@ -95,8 +95,10 @@ local function ShowDynamicList(mode, kind)
             else Racial(data.racial, L("Rasse", "Race", "Race")) end
         end
     end
-    if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persönlich", "Personal", "Personnel")) end
-    if mode ~= "racial" and addon.GetLocalizedPersonalTexts then Flat(addon.GetLocalizedPersonalTexts(), L("Persönlich", "Personal", "Personnel")) end
+    if mode ~= "racial" and (kind ~= "rc" or mode == "all" or addon.GetPersonalTextChance() ~= 0) then
+        if type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persönlich", "Personal", "Personnel")) end
+        if addon.GetLocalizedPersonalTexts then Flat(addon.GetLocalizedPersonalTexts(), L("Persönlich", "Personal", "Personnel")) end
+    end
     local keys = {}
     for key in pairs(found) do keys[#keys + 1] = key end
     table.sort(keys)

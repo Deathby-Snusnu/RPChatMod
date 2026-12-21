@@ -635,6 +635,36 @@ Test("Persoenliche Emotes: Sprachwahl und keine native Geste bei eigenem Schlues
     Equal(#state.timers,0)
 end)
 
+Test("Textliste berücksichtigt persönliche Textpriorität", function()
+    local legacy = { LEGACY_ONLY = {"Legacy"}, HELLO = {"Personal greeting"} }
+    local localized = { LOCAL_ONLY = {"Localized"}, HELLO = {"Localized greeting"} }
+    local addon, _, state = LoadAddon({outputLanguage="enUS", personalTextChance=0,
+        personalTexts=legacy, personalTextsByLocale={enUS=localized}})
+    local function list(mode)
+        state.messages = {}
+        addon.HandleCommand("list" .. mode)
+        return table.concat(state.messages, "\n")
+    end
+    local current = list("")
+    assert(not current:find("LEGACY_ONLY", 1, true))
+    assert(not current:find("LOCAL_ONLY", 1, true))
+    assert(current:find("HELLO", 1, true))
+    local all = list(" all")
+    local source = addon.Console.L("Persönlich", "Personal", "Personnel")
+    assert(all:find("LEGACY_ONLY [" .. source .. "]", 1, true))
+    assert(all:find("LOCAL_ONLY [" .. source .. "]", 1, true))
+    assert(not list(" racial"):find("LEGACY_ONLY", 1, true))
+    assert(not list(" racial"):find("LOCAL_ONLY", 1, true))
+    for _, chance in ipairs({1, 100, -1}) do
+        addon.db.personalTextChance = chance
+        current = list("")
+        assert(current:find("LEGACY_ONLY", 1, true))
+        assert(current:find("LOCAL_ONLY", 1, true))
+    end
+    Equal(addon.db.personalTexts, legacy)
+    Equal(addon.db.personalTextsByLocale.enUS, localized)
+end)
+
 local failures = 0
 for _, test in ipairs(tests) do
     local success, testError = pcall(test[2])
