@@ -123,6 +123,7 @@ local function ShowHelp()
         addon.Notify("/rc " .. emote)
     end
     addon.Notify("/rc chance 30")
+    addon.Notify("/rc personal chance [0-100]")
     addon.Notify("/rc cooldown 20")
     addon.Notify("/rc help | list [racial|all] | status")
     addon.Notify("/rc channel say|yell|group|party|raid|instance|auto")
@@ -346,6 +347,7 @@ function addon.HandleCommand(message)
     )
     command = command and command:lower() or "help"
     argument = argument or ""
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, argument, "/rc") then return end
     if command == "help" and argument == "" then
         ShowHelp()
         return
